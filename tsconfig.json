@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true,
+    "outDir": "lib",
+    "sourceMap": true
+  },
+}

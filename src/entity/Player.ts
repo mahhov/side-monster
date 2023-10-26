@@ -1,0 +1,32 @@
+import {Entity} from './Entity.js';
+import {Input} from '../input/Input.js';
+import * as PIXI from 'pixi.js';
+import {Camera} from '../graphics/Camera.js';
+
+export class Player extends Entity {
+  private input: Input;
+
+  constructor(input: Input) {
+    super();
+    this.input = input;
+  }
+
+  static override createGraphic() {
+    const container = new PIXI.Container();
+    const texture = PIXI.Texture.from('https://pixijs.com/assets/bunny.png');
+    const bunny = new PIXI.Sprite(texture);
+    bunny.anchor.set(.5);
+    container.addChild(bunny);
+    container.position.set(105, .5);
+    return container;
+  }
+
+  override update(camera: Camera) {
+    if (this.input.getKeyState('a').active)
+      this.position.x -= .01;
+    if (this.input.getKeyState('d').active)
+      this.position.x += .01;
+
+    super.update(camera);
+  }
+}
