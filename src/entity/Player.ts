@@ -2,12 +2,13 @@ import {Entity} from './Entity.js';
 import {Input} from '../input/Input.js';
 import * as PIXI from 'pixi.js';
 import {Camera} from '../graphics/Camera.js';
+import {Vector} from '../util/Vector.js';
 
 export class Player extends Entity {
   private input: Input;
 
-  constructor(input: Input) {
-    super();
+  constructor(position: Vector, input: Input) {
+    super(position);
     this.input = input;
   }
 
@@ -17,7 +18,6 @@ export class Player extends Entity {
     const bunny = new PIXI.Sprite(texture);
     bunny.anchor.set(.5);
     container.addChild(bunny);
-    container.position.set(105, .5);
     return container;
   }
 

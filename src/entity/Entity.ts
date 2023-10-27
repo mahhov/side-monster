@@ -4,11 +4,12 @@ import {Camera} from '../graphics/Camera.js';
 
 export class Entity {
   readonly graphic: Container;
-  protected readonly position: Vector = new Vector();
-  protected readonly size: Vector = new Vector();
-  protected readonly rotation: Vector = new Vector();
+  protected position: Vector;
+  protected size: Vector = new Vector();
+  protected rotation: Vector = new Vector();
 
-  constructor() {
+  constructor(position: Vector) {
+    this.position = position;
     this.graphic = (this.constructor as typeof Entity).createGraphic();
   }
 
