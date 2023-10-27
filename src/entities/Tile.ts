@@ -1,25 +1,24 @@
 import * as PIXI from 'pixi.js';
-import {Container} from 'pixi.js';
 import {Vector} from '../util/Vector.js';
 import {PositionalEntity} from './PositionalEntity.js';
+import {Game} from '../Game.js';
 
 export class Tile extends PositionalEntity {
-  private readonly texture: PIXI.Texture;
+  static readonly grassTexture = PIXI.Texture.from('../resources/green.png');
+
+  private texture;
 
   constructor(position: Vector, size: Vector, texture: PIXI.Texture) {
-    super(position, size);
+    super(true, position, size);
+
     this.texture = texture;
+    let sprite = new PIXI.Sprite(texture);
+    this.graphic!.addChild(sprite);
   }
 
-  static createGrassTile(position: Vector) {
-    return new Tile(position, new Vector(.1), PIXI.Texture.from('https://pixijs.com/assets/bunny.png'));
-  }
+  override update(game: Game) {
+    super.update(game);
 
-  createGraphic(): Container {
-    let container = new PIXI.Container();
-    let sprite = new PIXI.Sprite(this.texture);
-    sprite.anchor.set(.5);
-    container.addChild(sprite);
-    return container;
+    [this.graphic!.width, this.graphic!.height] = game.camera!.wh(this.size).array;
   }
 }

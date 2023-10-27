@@ -7,8 +7,8 @@ export class PositionalEntity extends Entity {
   protected size: Vector;
   protected rotation: Vector;
 
-  constructor(position: Vector = new Vector(), rotation: Vector = new Vector(), size: Vector = new Vector()) {
-    super();
+  constructor(hasGraphic: boolean = false, position: Vector = new Vector(), size: Vector = new Vector(), rotation: Vector = new Vector()) {
+    super(hasGraphic);
     this.position = position;
     this.size = size;
     this.rotation = rotation;

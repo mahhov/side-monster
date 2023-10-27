@@ -8,17 +8,13 @@ export class Player extends PositionalEntity {
   private input: Input;
 
   constructor(position: Vector, input: Input) {
-    super(position);
+    super(true, position);
     this.input = input;
-  }
 
-  override createGraphic() {
-    let container = new PIXI.Container();
     let texture = PIXI.Texture.from('https://pixijs.com/assets/bunny.png');
     let sprite = new PIXI.Sprite(texture);
     sprite.anchor.set(.5);
-    container.addChild(sprite);
-    return container;
+    this.graphic!.addChild(sprite);
   }
 
   override update(game: Game) {
