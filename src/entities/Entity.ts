@@ -5,15 +5,17 @@ import {Camera} from '../graphics/Camera.js';
 export class Entity {
   readonly graphic: Container;
   protected position: Vector;
-  protected size: Vector = new Vector();
-  protected rotation: Vector = new Vector();
+  protected size: Vector;
+  protected rotation: Vector;
 
-  constructor(position: Vector) {
+  constructor(position: Vector = new Vector(), rotation: Vector = new Vector(), size: Vector = new Vector()) {
     this.position = position;
+    this.size = size;
+    this.rotation = rotation;
     this.graphic = (this.constructor as typeof Entity).createGraphic();
   }
 
-  static createGraphic(): Container {
+  createGraphic(): Container {
     return null;
   }
 

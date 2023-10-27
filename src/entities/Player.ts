@@ -12,12 +12,12 @@ export class Player extends Entity {
     this.input = input;
   }
 
-  static override createGraphic() {
-    const container = new PIXI.Container();
-    const texture = PIXI.Texture.from('https://pixijs.com/assets/bunny.png');
-    const bunny = new PIXI.Sprite(texture);
-    bunny.anchor.set(.5);
-    container.addChild(bunny);
+  override createGraphic() {
+    let container = new PIXI.Container();
+    let texture = PIXI.Texture.from('https://pixijs.com/assets/bunny.png');
+    let sprite = new PIXI.Sprite(texture);
+    sprite.anchor.set(.5);
+    container.addChild(sprite);
     return container;
   }
 
