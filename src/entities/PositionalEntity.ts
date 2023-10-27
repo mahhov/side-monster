@@ -3,8 +3,8 @@ import {Entity} from './Entity.js';
 import {Game} from '../Game.js';
 
 export class PositionalEntity extends Entity {
-  protected position: Vector;
-  protected size: Vector;
+  position: Vector;
+  size: Vector;
   protected rotation: Vector;
 
   constructor(hasGraphic: boolean = false, position: Vector = new Vector(), size: Vector = new Vector(), rotation: Vector = new Vector()) {
