@@ -12,6 +12,15 @@ export class Input {
       this.handleBlur());
   }
 
+  // map key (e.g. 'z') to state
+  getKeyState(key: string) {
+    return this.keys[key] || (this.keys[key] = new State());
+  }
+
+  update() {
+    Object.values(this.keys).forEach(state => state.update());
+  }
+
   private handleKeyPress(key: string, e: KeyboardEvent) {
     if (key === 'tab')
       e.preventDefault();
@@ -27,14 +36,5 @@ export class Input {
     Object.values(this.keys)
       .filter(state => state.active)
       .forEach(state => state.release());
-  }
-
-  // map key (e.g. 'z') to state
-  getKeyState(key) {
-    return this.keys[key] || (this.keys[key] = new State());
-  }
-
-  update() {
-    Object.values(this.keys).forEach(state => state.update());
   }
 }

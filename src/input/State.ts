@@ -9,6 +9,14 @@ export class State {
     this.value = value;
   }
 
+  get active() {
+    return this.value === StateValue.PRESSED || this.value === StateValue.DOWN;
+  }
+
+  get pressed() {
+    return this.value === StateValue.PRESSED;
+  }
+
   press() {
     this.value = StateValue.PRESSED;
   }
@@ -22,13 +30,5 @@ export class State {
       this.value = StateValue.UP;
     else if (this.value === StateValue.PRESSED)
       this.value = StateValue.DOWN;
-  }
-
-  get active() {
-    return this.value === StateValue.PRESSED || this.value === StateValue.DOWN;
-  }
-
-  get pressed() {
-    return this.value === StateValue.PRESSED;
   }
 }

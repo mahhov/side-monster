@@ -1,11 +1,13 @@
-import {Vector} from '../util/Vector.js';
+import {Vector} from './util/Vector.js';
+import {Entity} from './entities/Entity.js';
 
-export class Camera {
+export class Camera extends Entity {
   private worldOrigin: Vector;
   private worldSize: Vector;
   private renderSize: Vector;
 
   constructor(worldOrigin: Vector, worldSize: Vector, renderSize: Vector) {
+    super();
     this.worldOrigin = worldOrigin;
     this.worldSize = worldSize;
     this.renderSize = renderSize;

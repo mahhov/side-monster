@@ -1,9 +1,9 @@
-import {Entity} from './Entity.js';
 import * as PIXI from 'pixi.js';
 import {Container} from 'pixi.js';
 import {Vector} from '../util/Vector.js';
+import {PositionalEntity} from './PositionalEntity.js';
 
-export class Tile extends Entity {
+export class Tile extends PositionalEntity {
   private readonly texture: PIXI.Texture;
 
   constructor(position: Vector, size: Vector, texture: PIXI.Texture) {

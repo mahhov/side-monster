@@ -1,10 +1,10 @@
-import {Entity} from './Entity.js';
 import {Input} from '../input/Input.js';
 import * as PIXI from 'pixi.js';
-import {Camera} from '../graphics/Camera.js';
 import {Vector} from '../util/Vector.js';
+import {PositionalEntity} from './PositionalEntity.js';
+import {Game} from '../Game.js';
 
-export class Player extends Entity {
+export class Player extends PositionalEntity {
   private input: Input;
 
   constructor(position: Vector, input: Input) {
@@ -21,12 +21,12 @@ export class Player extends Entity {
     return container;
   }
 
-  override update(camera: Camera) {
+  override update(game: Game) {
     if (this.input.getKeyState('a').active)
       this.position.x -= .01;
     if (this.input.getKeyState('d').active)
       this.position.x += .01;
 
-    super.update(camera);
+    super.update(game);
   }
 }
