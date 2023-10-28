@@ -6,18 +6,21 @@ import {Tile} from '../entities/Tile.js';
 import {PhysicsLayer} from '../physics/Physics.js';
 
 export class FlatPeaceMap extends Map {
-  private init(game: Game) {
-    game.addPlayer(new Player(new Vector(.5), game.input));
-    let thickness = .01;
-    this.addFloor(game, 0, 1 - thickness, 1, thickness, false);
-    this.addFloor(game, 0, 0, 1, thickness, false);
-    this.addFloor(game, 0, 0, thickness, 1, true);
+  static readonly size = 3;
 
-    this.addFloor(game, 0, .95, 1, thickness, false);
-    this.addFloor(game, .1, .8, .25, thickness, true);
-    this.addFloor(game, .15, .35, .1, thickness, true);
-    this.addFloor(game, .35, .65, .3, thickness, false);
-    this.addFloor(game, .45, .5, .1, thickness, false);
+  private init(game: Game) {
+    game.addPlayer(new Player(new Vector(.5 * FlatPeaceMap.size), game.input));
+
+    let thickness = .01;
+    this.addFloor(game, 0, FlatPeaceMap.size - thickness, FlatPeaceMap.size, thickness, false); // floor
+    this.addFloor(game, 0, 0, FlatPeaceMap.size, thickness, false); // ceiling
+    this.addFloor(game, 0, 0, thickness, FlatPeaceMap.size, true); // walls
+
+    this.addFloor(game, 0, .95 * FlatPeaceMap.size, FlatPeaceMap.size, thickness, false);
+    this.addFloor(game, .1 * FlatPeaceMap.size, .8 * FlatPeaceMap.size, .25 * FlatPeaceMap.size, thickness, true);
+    this.addFloor(game, .15 * FlatPeaceMap.size, .35 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, true);
+    this.addFloor(game, .35 * FlatPeaceMap.size, .65 * FlatPeaceMap.size, .3 * FlatPeaceMap.size, thickness, false);
+    this.addFloor(game, .45 * FlatPeaceMap.size, .5 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, false);
   }
 
   addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {
@@ -25,7 +28,7 @@ export class FlatPeaceMap extends Map {
     let size = new Vector(width, height);
     game.addEntity(new Tile(pos, size, Tile.grassTexture), PhysicsLayer.PASSIVE);
     if (symmetric)
-      game.addEntity(new Tile(pos.flipX(1).subtract(new Vector(width, 0)), size, Tile.grassTexture), PhysicsLayer.PASSIVE);
+      game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size).subtract(new Vector(width, 0)), size, Tile.grassTexture), PhysicsLayer.PASSIVE);
   }
 
   override update(game: Game) {

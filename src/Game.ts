@@ -1,4 +1,4 @@
-import {Camera} from './Camera.js';
+import {Camera} from './camera/Camera.js';
 import {Input} from './input/Input.js';
 import {Map} from './maps/Map.js';
 import * as PIXI from 'pixi.js';
@@ -6,6 +6,7 @@ import {Vector} from './util/Vector.js';
 import {Entity} from './entities/Entity.js';
 import {Player} from './entities/Player.js';
 import {Physics, PhysicsLayer} from './physics/Physics.js';
+import {FollowCamera} from './camera/FollowCamera.js';
 
 export class Game {
   readonly input: Input;
@@ -20,7 +21,7 @@ export class Game {
     this.entities = [];
     this.stage = stage;
     this.physics = new Physics();
-    this.camera = new Camera(new Vector(), new Vector(1, 1), screenSize);
+    this.camera = new FollowCamera(new Vector(), new Vector(1.5, 1.5), screenSize);
     this.addEntity(new MapClass());
     this.addEntity(this.physics);
     this.addEntity(this.camera);

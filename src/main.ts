@@ -4,7 +4,10 @@ import {Vector} from './util/Vector.js';
 import {Game} from './Game.js';
 import {FlatPeaceMap} from './maps/FlatPeaceMap.js';
 
-const app = new PIXI.Application<HTMLCanvasElement>({width: 600, height: 600});
+const app = new PIXI.Application<HTMLCanvasElement>({
+  width: 1000,
+  height: 1000
+});
 document.body.appendChild(app.view);
 
 let input = new Input();
