@@ -10,7 +10,7 @@ const app = new PIXI.Application<HTMLCanvasElement>({
 });
 document.body.appendChild(app.view);
 
-let input = new Input();
+let input = new Input(app.view);
 let game = new Game(FlatPeaceMap, input, app.stage, new Vector(app.view.width, app.view.height));
 
 app.ticker.add(delta => {

@@ -1,13 +1,9 @@
-export enum StateValue {
+enum StateValue {
   DOWN, UP, PRESSED, RELEASED,
 }
 
 export class State {
-  private value: StateValue;
-
-  constructor(value = StateValue.UP) {
-    this.value = value;
-  }
+  private value: StateValue = StateValue.UP;
 
   get active() {
     return this.value === StateValue.PRESSED || this.value === StateValue.DOWN;
