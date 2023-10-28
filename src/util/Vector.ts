@@ -46,6 +46,14 @@ export class Vector {
     return this.add(v.negate);
   }
 
+  flipX(x: number) {
+    return this.setX(x - this.x);
+  }
+
+  flipY(y: number) {
+    return this.setY(y - this.y);
+  }
+
   multiply(v: Vector) {
     return new Vector(this.x * v.x, this.y * v.y);
   }
