@@ -9,7 +9,7 @@ export class FlatPeaceMap extends Map {
   static readonly size = 3;
 
   private init(game: Game) {
-    game.addPlayer(new Player(new Vector(.5 * FlatPeaceMap.size), game.input));
+    game.addPlayer(new Player(new Vector(.5 * FlatPeaceMap.size)));
 
     let thickness = .01;
     this.addFloor(game, 0, FlatPeaceMap.size - thickness, FlatPeaceMap.size, thickness, false); // floor
