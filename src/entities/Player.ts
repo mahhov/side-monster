@@ -11,7 +11,6 @@ export class Player extends PositionalEntity {
     super(true, position, new Vector(.05, .05).multiply(new Vector(21, 31).scale(1 / 31)));
 
     let texture = PIXI.Texture.from('../resources/man.png');
-    // let texture = PIXI.Texture.from('../resources/green.png');
     let sprite = new PIXI.Sprite(texture);
     sprite.anchor.set(.5);
     this.graphic!.addChild(sprite);

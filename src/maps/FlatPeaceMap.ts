@@ -4,6 +4,8 @@ import {Player} from '../entities/Player.js';
 import {Vector} from '../util/Vector.js';
 import {Tile} from '../entities/Tile.js';
 import {PhysicsLayer} from '../physics/Physics.js';
+import {Monster} from '../entities/Monster.js';
+import {rand} from '../util/util.js';
 
 export class FlatPeaceMap extends Map {
   static readonly size = 3;
@@ -31,9 +33,16 @@ export class FlatPeaceMap extends Map {
       game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size).subtract(new Vector(width, 0)), size, Tile.grassTexture), PhysicsLayer.PASSIVE);
   }
 
+  private addMonster(game: Game, count: number) {
+    game.addEntity(new Monster(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size))), PhysicsLayer.HOSTILE_UNIT);
+  }
+
   override update(game: Game) {
     if (!this.timer)
       this.init(game);
+
+    if (this.timer % 200 === 50)
+      this.addMonster(game, this.timer / 100);
 
     super.update(game);
   }
