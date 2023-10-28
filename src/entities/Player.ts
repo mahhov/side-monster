@@ -6,7 +6,7 @@ import {Game} from '../Game.js';
 
 export class Player extends PositionalEntity {
   private input: Input;
-  private readonly maxJumps: number = 5;
+  private readonly maxJumps: number = 3;
   private jumps: number = this.maxJumps;
 
   constructor(position: Vector, input: Input) {
@@ -24,9 +24,10 @@ export class Player extends PositionalEntity {
     if (this.grounded)
       this.jumps = this.maxJumps;
 
-    let horizAcc = this.grounded ? .004 : .001;
-    let jumpPower = .025;
+    let horizAcc = this.grounded ? .003 : .00045;
+    let jumpPower = .0195;
     let jumpHorizBoost = 1.5;
+    let hoverPower = .00135;
 
     if (this.input.getKeyState('a').active)
       this.velocity.x -= horizAcc;
@@ -36,8 +37,12 @@ export class Player extends PositionalEntity {
       this.velocity = this.velocity.setY(-jumpPower);
       this.jumps--;
       if (this.grounded)
-        this.velocity.y *= jumpHorizBoost;
+        this.velocity.x *= jumpHorizBoost;
     }
+    if (this.input.getKeyState('w').active)
+      this.velocity.y -= hoverPower;
+    if (this.input.getKeyState('s').active)
+      this.velocity.y += hoverPower;
 
     [this.graphic!.width, this.graphic!.height] = game.camera.wh(this.size).array;
 

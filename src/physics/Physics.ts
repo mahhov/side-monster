@@ -129,7 +129,7 @@ export class Physics extends Entity {
       PhysicsLayer.HOSTILE_UNIT,
     ].forEach(layer =>
       this.layers[layer].forEach(entity =>
-        entity.velocity = entity.velocity.add(new Vector(0, .002)).scale(entity.grounded ? .72 : .97)));
+        entity.velocity = entity.velocity.add(new Vector(0, .0015)).scale(entity.grounded ? .9 : .99)));
 
     [
       PhysicsLayer.FRIENDLY_PROJECTILE,
