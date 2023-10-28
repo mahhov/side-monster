@@ -7,6 +7,7 @@ export class PositionalEntity extends Entity {
   size: Vector;
   velocity: Vector;
   protected rotation: Vector;
+  protected flipped: boolean = false;
   grounded: boolean = false;
 
   constructor(hasGraphic: boolean = false, position: Vector = new Vector(), size: Vector = new Vector(), velocity = new Vector(), rotation: Vector = new Vector()) {
@@ -18,7 +19,9 @@ export class PositionalEntity extends Entity {
   }
 
   override update(game: Game) {
-    if (this.graphic)
+    if (this.graphic) {
       this.graphic.position = game.camera.xy(this.position);
+      [this.graphic.width, this.graphic.height] = game.camera.wh(this.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
+    }
   }
 }

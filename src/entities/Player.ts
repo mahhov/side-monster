@@ -40,9 +40,7 @@ export class Player extends PositionalEntity {
     if (game.input.getKeyState('s').active)
       this.velocity.y += hoverPower;
 
-    let flip = game.input.mousePosition.x > .5 ? 1 : -1;
-    [this.graphic!.width, this.graphic!.height] = game.camera.wh(this.size).multiply(new Vector(flip, 1)).array;
-
+    this.flipped = game.input.mousePosition.x < .5;
     super.update(game);
   }
 }
