@@ -19,7 +19,7 @@ export enum Corner {
   BOTTOM_LEFT,
 }
 
-type Line = [Vector, Vector];
+export type Line = [Vector, Vector];
 
 export class Rect {
   topLeft: Vector;
