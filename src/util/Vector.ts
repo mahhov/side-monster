@@ -1,5 +1,4 @@
-let clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
+import {clamp} from './util.js';
 
 export class Vector {
   x: number;

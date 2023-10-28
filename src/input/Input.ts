@@ -16,49 +16,55 @@ export class Input {
     [MouseButton.RIGHT]: new State(),
   };
   readonly mousePosition: Vector = new Vector();
+  mouseScroll: number = 0;
 
   constructor(mouseTarget: HTMLCanvasElement) {
     this.mouseTarget = mouseTarget;
-    document.addEventListener('keydown', e => !e.repeat && this.handleKeyPress(e.key.toLowerCase(), e));
-    document.addEventListener('keyup', e => this.handleKeyRelease(e.key.toLowerCase()));
-    mouseTarget.addEventListener('mousedown', e => this.handleMousePress(e.button));
-    mouseTarget.addEventListener('mouseup', e => this.handleMouseRelease(e.button));
-    mouseTarget.addEventListener('mousemove', e => this.handleMouseMove(e.x, e.y));
+    document.addEventListener('keydown', e => this.handleKeyPress(e));
+    document.addEventListener('keyup', e => this.handleKeyRelease(e));
+    mouseTarget.addEventListener('mousedown', e => this.handleMousePress(e));
+    mouseTarget.addEventListener('mouseup', e => this.handleMouseRelease(e));
+    mouseTarget.addEventListener('mousemove', e => this.handleMouseMove(e));
+    mouseTarget.addEventListener('wheel', e => this.handleMouseWheel(e));
     window.addEventListener('blur', () => this.handleBlur());
     document.addEventListener('contextmenu', e => e.preventDefault());
   }
 
   // map key (e.g. 'z') to state
   getKeyState(key: string) {
-    return this.keys[key] ||= new State();
+    return this.keys[key.toLowerCase()] ||= new State();
   }
 
   update() {
     [...Object.values(this.keys), ...Object.values(this.mouseButtons)].forEach(state => state.update());
+    this.mouseScroll = 0;
   }
 
-  private handleKeyPress(key: string, e: KeyboardEvent) {
-    if (key === 'tab')
-      e.preventDefault();
-
-    this.getKeyState(key).press();
+  private handleKeyPress(e: KeyboardEvent) {
+    if (e.repeat)
+      return;
+    this.getKeyState(e.key).press();
   }
 
-  private handleKeyRelease(key: string) {
-    this.getKeyState(key).release();
+  private handleKeyRelease(e: KeyboardEvent) {
+    this.getKeyState(e.key).release();
   }
 
-  private handleMousePress(button: MouseButton) {
-    this.mouseButtons[button].press();
+  private handleMousePress(e: MouseEvent) {
+    this.mouseButtons[e.button as MouseButton].press();
   }
 
-  private handleMouseRelease(button: MouseButton) {
-    this.mouseButtons[button].release();
+  private handleMouseRelease(e: MouseEvent) {
+    this.mouseButtons[e.button as MouseButton].release();
   }
 
-  private handleMouseMove(x: number, y: number) {
-    this.mousePosition.x = (x - this.mouseTarget.offsetLeft) / this.mouseTarget.width;
-    this.mousePosition.y = (y - this.mouseTarget.offsetTop) / this.mouseTarget.height;
+  private handleMouseMove(e: MouseEvent) {
+    this.mousePosition.x = (e.x - this.mouseTarget.offsetLeft) / this.mouseTarget.width;
+    this.mousePosition.y = (e.y - this.mouseTarget.offsetTop) / this.mouseTarget.height;
+  }
+
+  private handleMouseWheel(e: WheelEvent) {
+    this.mouseScroll = Math.sign(e.deltaY);
   }
 
   private handleBlur() {

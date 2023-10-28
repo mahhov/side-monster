@@ -21,7 +21,7 @@ export class Game {
     this.entities = [];
     this.stage = stage;
     this.physics = new Physics();
-    this.camera = new FollowCamera(new Vector(), new Vector(1.5, 1.5), screenSize);
+    this.camera = new FollowCamera(new Vector(), screenSize);
     this.addEntity(new MapClass());
     this.addEntity(this.physics);
     this.addEntity(this.camera);
