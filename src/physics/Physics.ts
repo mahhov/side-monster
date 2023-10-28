@@ -148,7 +148,7 @@ export class Physics extends Entity {
   private moveEntity(layer: PhysicsLayer, entity: PositionalEntity, delta: Vector): number {
     let intersection = this.findIntersectionOfMovingRect(layer, new Rect(entity.position, entity.size), delta);
     let ratio = Math.min(intersection.ratio, 1);
-    entity.position = entity.position.add(delta.scale(ratio - epsilon));
+    entity.position = entity.position.add(delta.scale(Math.max(ratio - epsilon, 0)));
 
     if (ratio < 1) {
       if (intersection.orientations.includes(Orientation.VERTICAL))

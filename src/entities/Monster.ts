@@ -11,6 +11,4 @@ export class Monster extends PositionalEntity {
     sprite.anchor.set(.5);
     this.graphic!.addChild(sprite);
   }
-
-
 }

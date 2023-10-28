@@ -17,3 +17,5 @@ app.ticker.add(delta => {
   game.update();
   input.update();
 });
+
+// todo performance with 400 sprites is bad

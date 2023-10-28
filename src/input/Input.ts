@@ -43,6 +43,8 @@ export class Input {
   private handleKeyPress(e: KeyboardEvent) {
     if (e.repeat)
       return;
+    if (e.key === 'Tab')
+      e.preventDefault();
     this.getKeyState(e.key).press();
   }
 

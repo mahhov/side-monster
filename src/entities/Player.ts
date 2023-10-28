@@ -39,6 +39,8 @@ export class Player extends PositionalEntity {
       this.velocity.y -= hoverPower;
     if (game.input.getKeyState('s').active)
       this.velocity.y += hoverPower;
+    if (game.input.getKeyState(' ').pressed)
+      ;
 
     this.flipped = game.input.mousePosition.x < .5;
     super.update(game);

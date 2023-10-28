@@ -23,9 +23,11 @@ export class FlatPeaceMap extends Map {
     this.addFloor(game, .15 * FlatPeaceMap.size, .35 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, true);
     this.addFloor(game, .35 * FlatPeaceMap.size, .65 * FlatPeaceMap.size, .3 * FlatPeaceMap.size, thickness, false);
     this.addFloor(game, .45 * FlatPeaceMap.size, .5 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, false);
+
+    this.addMonster(game, 400);
   }
 
-  addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {
+  private addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {
     let pos = new Vector(left, top);
     let size = new Vector(width, height);
     game.addEntity(new Tile(pos, size, Tile.grassTexture), PhysicsLayer.PASSIVE);
@@ -34,7 +36,8 @@ export class FlatPeaceMap extends Map {
   }
 
   private addMonster(game: Game, count: number) {
-    game.addEntity(new Monster(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size))), PhysicsLayer.HOSTILE_UNIT);
+    [...Array(Math.ceil(count))].forEach(() =>
+      game.addEntity(new Monster(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size))), PhysicsLayer.HOSTILE_UNIT));
   }
 
   override update(game: Game) {
