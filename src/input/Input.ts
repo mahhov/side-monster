@@ -15,7 +15,7 @@ export class Input {
     [MouseButton.MIDDLE]: new State(),
     [MouseButton.RIGHT]: new State(),
   };
-  private readonly mousePosition: Vector = new Vector();
+  readonly mousePosition: Vector = new Vector();
 
   constructor(mouseTarget: HTMLCanvasElement) {
     this.mouseTarget = mouseTarget;
