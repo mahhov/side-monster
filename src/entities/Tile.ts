@@ -8,17 +8,18 @@ export class Tile extends PositionalEntity {
 
   private texture;
 
-  constructor(position: Vector, size: Vector, texture: PIXI.Texture) {
-    super(true, position, size);
+  constructor(topLeft: Vector, size: Vector, texture: PIXI.Texture) {
+    super(true, topLeft.add(size.scale(.5)), size);
 
     this.texture = texture;
     let sprite = new PIXI.Sprite(texture);
+    sprite.anchor.set(.5);
     this.graphic!.addChild(sprite);
   }
 
   override update(game: Game) {
     super.update(game);
 
-    [this.graphic!.width, this.graphic!.height] = game.camera!.wh(this.size).array;
+    [this.graphic!.width, this.graphic!.height] = game.camera.wh(this.size).array;
   }
 }

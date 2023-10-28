@@ -8,8 +8,7 @@ const app = new PIXI.Application<HTMLCanvasElement>({width: 600, height: 600});
 document.body.appendChild(app.view);
 
 let input = new Input();
-let game = new Game();
-game.reset(FlatPeaceMap, input, app.stage, new Vector(app.view.width, app.view.height));
+let game = new Game(FlatPeaceMap, input, app.stage, new Vector(app.view.width, app.view.height));
 
 app.ticker.add(delta => {
   game.update();

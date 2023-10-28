@@ -6,22 +6,40 @@ import {Game} from '../Game.js';
 
 export class Player extends PositionalEntity {
   private input: Input;
+  private readonly maxJumps: number = 5;
+  private jumps: number = this.maxJumps;
 
   constructor(position: Vector, input: Input) {
-    super(true, position);
+    super(true, position, new Vector(.05, .05));
     this.input = input;
 
     let texture = PIXI.Texture.from('https://pixijs.com/assets/bunny.png');
+    // let texture = PIXI.Texture.from('../resources/green.png');
     let sprite = new PIXI.Sprite(texture);
     sprite.anchor.set(.5);
     this.graphic!.addChild(sprite);
   }
 
   override update(game: Game) {
+    if (this.grounded)
+      this.jumps = this.maxJumps;
+
+    let horizAcc = this.grounded ? .004 : .001;
+    let jumpPower = .025;
+    let jumpHorizBoost = 1.5;
+
     if (this.input.getKeyState('a').active)
-      this.position.x -= .01;
+      this.velocity.x -= horizAcc;
     if (this.input.getKeyState('d').active)
-      this.position.x += .01;
+      this.velocity.x += horizAcc;
+    if (this.input.getKeyState('w').pressed && this.jumps && this.velocity.y > -jumpPower) {
+      this.velocity = this.velocity.setY(-jumpPower);
+      this.jumps--;
+      if (this.grounded)
+        this.velocity.y *= jumpHorizBoost;
+    }
+
+    [this.graphic!.width, this.graphic!.height] = game.camera.wh(this.size).array;
 
     super.update(game);
   }

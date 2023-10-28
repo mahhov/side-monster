@@ -14,6 +14,22 @@ export class Vector {
     return [this.x, this.y];
   }
 
+  get negate() {
+    return this.scale(-1);
+  }
+
+  get magnitudeSqr() {
+    return this.x ** 2 + this.y ** 2;
+  }
+
+  get magnitude() {
+    return this.magnitudeSqr ** .5;
+  }
+
+  get unit() {
+    return this.scale(1 / this.magnitude);
+  }
+
   setX(x: number) {
     return new Vector(x, this.y);
   }
@@ -27,7 +43,7 @@ export class Vector {
   }
 
   subtract(v: Vector) {
-    return this.add(v.negate());
+    return this.add(v.negate);
   }
 
   multiply(v: Vector) {
@@ -40,20 +56,6 @@ export class Vector {
 
   scale(scale: number) {
     return this.multiply(new Vector(scale));
-  }
-
-  negate() {
-    return this.scale(-1);
-  }
-
-  // Useful because the canvas coordinates has y=0 at the top, but grid
-  // coordinates has y=0 at the bottom.
-  invertY(maxY: number) {
-    return this.setY(maxY - this.y);
-  }
-
-  magnitudeSqr() {
-    return this.x ** 2 + this.y ** 2;
   }
 
   clamp(min: Vector, max: Vector) {

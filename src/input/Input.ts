@@ -14,7 +14,7 @@ export class Input {
 
   // map key (e.g. 'z') to state
   getKeyState(key: string) {
-    return this.keys[key] || (this.keys[key] = new State());
+    return this.keys[key] ||= new State();
   }
 
   update() {
