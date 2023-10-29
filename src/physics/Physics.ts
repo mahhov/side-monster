@@ -3,13 +3,13 @@ import {Game} from '../Game.js';
 import {PositionalEntity} from '../entities/PositionalEntity.js';
 import {Vector} from '../util/Vector.js';
 import {Line, Orientation, Rect, Side} from './Rect.js';
-import {epsilon} from '../util/util.js';
+import {epsilon, unique} from '../util/util.js';
 
 type Xy = 'x' | 'y';
 
 class Intersection {
   readonly ratio: number;
-  readonly sides: Side[];
+  sides: Side[];
 
   constructor(ratio: number, side: Side[]) {
     this.ratio = ratio;
@@ -20,12 +20,15 @@ class Intersection {
     return this.sides.map(s => Rect.getSideOrientation(s));
   }
 
-  static minMerge(intersections: Intersection[]) {
-    let minRatio = Math.min(...intersections.map(int => int.ratio));
-    let sides = intersections
-      .filter(int => int.ratio === minRatio)
-      .flatMap(int => int.sides);
-    return new Intersection(minRatio, sides);
+  merge(intersection: Intersection) {
+    if (this.ratio > intersection.ratio) {
+      return intersection;
+    }
+    if (this.ratio === intersection.ratio) {
+      this.sides.push(...intersection.sides);
+      this.sides = unique(this.sides);
+    }
+    return this;
   }
 }
 
@@ -42,8 +45,8 @@ export enum PhysicsLayer {
 const layers = Object.values(PhysicsLayer).filter(v => typeof v == 'number') as PhysicsLayer[];
 
 export class Physics extends Entity {
-  private layers!: Record<PhysicsLayer, PositionalEntity[]>;
-  private intersectionTable!: Record<PhysicsLayer, Record<PhysicsLayer, boolean>>;
+  private readonly layers!: Record<PhysicsLayer, PositionalEntity[]>;
+  private readonly intersectionTable!: Record<PhysicsLayer, Record<PhysicsLayer, boolean>>;
 
   constructor() {
     super();
@@ -66,10 +69,9 @@ export class Physics extends Entity {
     this.addIntersectionType(PhysicsLayer.FRIENDLY_PROJECTILE, PhysicsLayer.HOSTILE_UNIT, false);
     this.addIntersectionType(PhysicsLayer.HOSTILE_PROJECTILE, PhysicsLayer.FRIENDLY_UNIT, false);
 
-    // friendly units intersect with hostile units
+    // units intersect with units
+    this.addIntersectionType(PhysicsLayer.FRIENDLY_UNIT, PhysicsLayer.FRIENDLY_UNIT);
     this.addIntersectionType(PhysicsLayer.FRIENDLY_UNIT, PhysicsLayer.HOSTILE_UNIT);
-
-    // hostile units intersects with hostile units
     this.addIntersectionType(PhysicsLayer.HOSTILE_UNIT, PhysicsLayer.HOSTILE_UNIT);
 
     // units trackers intersect with friendly and hostile units un-symmetrically
@@ -77,29 +79,29 @@ export class Physics extends Entity {
     this.addIntersectionType(PhysicsLayer.UNIT_TRACKER, PhysicsLayer.HOSTILE_UNIT, false);
   }
 
-  private static findIntersectionOfMovingRectAndRect(rect1: Rect, delta: Vector, rect2: Rect): Intersection {
-    let intersections = [new Intersection(Infinity, [])];
-    if (delta.x < 0)
-      intersections.push(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.LEFT));
-    if (delta.y < 0)
-      intersections.push(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.TOP));
-    if (delta.x > 0)
-      intersections.push(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.RIGHT));
-    if (delta.y > 0)
-      intersections.push(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.BOTTOM));
-    return Intersection.minMerge(intersections);
+  private static findIntersectionOfMovingRectAndRect(rect1: Rect, delta: Vector, rect2: Rect, intersection: Intersection): Intersection {
+    if (delta.x < -epsilon)
+      intersection = intersection.merge(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.LEFT, intersection.ratio));
+    if (delta.y < -epsilon)
+      intersection = intersection.merge(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.TOP, intersection.ratio));
+    if (delta.x > epsilon)
+      intersection = intersection.merge(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.RIGHT, intersection.ratio));
+    if (delta.y > epsilon)
+      intersection = intersection.merge(Physics.findIntersectionOfMovingRectSideAndRect(rect1, delta, rect2, Side.BOTTOM, intersection.ratio));
+    return intersection;
   }
 
-  private static findIntersectionOfMovingRectSideAndRect(rect1: Rect, delta: Vector, rect2: Rect, side: Side): Intersection {
-    return new Intersection(Physics.findIntersectionOfMovingLineAndLine(rect1.getLine(side), delta, rect2.getLine(Rect.getOppositeSide(side)), Rect.getSideOrientation(side)), [side]);
+  private static findIntersectionOfMovingRectSideAndRect(rect1: Rect, delta: Vector, rect2: Rect, side: Side, maxRatio: number): Intersection {
+    let ratio = Physics.findIntersectionOfMovingLineAndLine(rect1.getLine(side), delta, rect2.getLine(Rect.getOppositeSide(side)), Rect.getSideOrientation(side), maxRatio);
+    return new Intersection(ratio, ratio < Infinity ? [side] : []);
   }
 
-  private static findIntersectionOfMovingLineAndLine(l1: Line, l1Delta: Vector, l2: Line, orientation: Orientation): number {
+  private static findIntersectionOfMovingLineAndLine(l1: Line, l1Delta: Vector, l2: Line, orientation: Orientation, maxRatio: number): number {
     let xy: Xy = orientation === Orientation.VERTICAL ? 'x' : 'y';
     let distance = l2[0][xy] - l1[0][xy];
     let delta = l1Delta[xy];
     let ratio = distance / delta;
-    if (ratio < 0)
+    if (ratio < 0 || ratio > 1 || ratio > maxRatio)
       return Infinity;
     l1Delta = l1Delta.scale(ratio);
 
@@ -164,11 +166,12 @@ export class Physics extends Entity {
   }
 
   private findIntersectionOfMovingRect(layer: PhysicsLayer, rect: Rect, delta: Vector): Intersection {
-    let intersections: Intersection[] = layers
+    let intersection = new Intersection(Infinity, []);
+    layers
       .filter(layer2 => this.intersectionTable[layer][layer2])
-      .flatMap(layer2 =>
-        this.layers[layer2].map(e2 =>
-          Physics.findIntersectionOfMovingRectAndRect(rect, delta, new Rect(e2.position, e2.size))));
-    return Intersection.minMerge(intersections);
+      .forEach(layer2 =>
+        this.layers[layer2].forEach(e2 =>
+          intersection = Physics.findIntersectionOfMovingRectAndRect(rect, delta, new Rect(e2.position, e2.size), intersection)));
+    return intersection;
   }
 }

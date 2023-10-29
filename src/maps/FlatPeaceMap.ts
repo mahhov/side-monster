@@ -23,8 +23,6 @@ export class FlatPeaceMap extends Map {
     this.addFloor(game, .15 * FlatPeaceMap.size, .35 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, true);
     this.addFloor(game, .35 * FlatPeaceMap.size, .65 * FlatPeaceMap.size, .3 * FlatPeaceMap.size, thickness, false);
     this.addFloor(game, .45 * FlatPeaceMap.size, .5 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, false);
-
-    this.addMonster(game, 400);
   }
 
   private addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {

@@ -4,3 +4,4 @@ export const rand = (a: number, b: number = 0) => (1 - Math.random()) * (b - a) 
 
 export const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
+export const unique = (arr: any[]) => arr.filter((v, i) => arr.indexOf(v) === i);
