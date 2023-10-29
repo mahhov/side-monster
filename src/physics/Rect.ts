@@ -22,12 +22,22 @@ export enum Corner {
 export type Line = [Vector, Vector];
 
 export class Rect {
-  topLeft: Vector;
-  bottomRight: Vector;
+  private readonly center: Vector;
+  private readonly size: Vector;
+  topLeft_?: Vector;
+  bottomRight_?: Vector;
 
   constructor(center: Vector, size: Vector) {
-    this.topLeft = center.subtract(size.scale(.5));
-    this.bottomRight = this.topLeft.add(size);
+    this.center = center;
+    this.size = size;
+  }
+
+  get topLeft() {
+    return this.topLeft_ ||= this.center.subtract(this.size.scale(.5));
+  }
+
+  get bottomRight() {
+    return this.bottomRight_ ||= this.topLeft.add(this.size);
   }
 
   get array(): [number, number, number, number] {
