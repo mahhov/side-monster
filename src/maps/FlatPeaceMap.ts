@@ -3,9 +3,9 @@ import {Game} from '../Game.js';
 import {Player} from '../entities/Player.js';
 import {Vector} from '../util/Vector.js';
 import {Tile} from '../entities/Tile.js';
-import {PhysicsLayer} from '../physics/Physics.js';
 import {Monster} from '../entities/Monster.js';
 import {rand} from '../util/util.js';
+import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 
 export class FlatPeaceMap extends Map {
   static readonly size = 3;

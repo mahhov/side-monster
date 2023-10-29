@@ -1,10 +1,10 @@
 import {Vector} from '../util/Vector.js';
 import {PositionalEntity} from './PositionalEntity.js';
 import {Game} from '../Game.js';
-import {PhysicsLayer} from '../physics/Physics.js';
 import {MouseButton} from '../input/Input.js';
 import {Timer} from '../util/Timer.js';
 import {AttackProjectile} from './AttackProjectile.js';
+import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 
 export class Player extends PositionalEntity {
   private readonly maxJumps: number = 3;

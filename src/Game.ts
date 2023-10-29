@@ -5,8 +5,9 @@ import * as PIXI from 'pixi.js';
 import {Vector} from './util/Vector.js';
 import {Entity} from './entities/Entity.js';
 import {Player} from './entities/Player.js';
-import {Physics, PhysicsLayer} from './physics/Physics.js';
+import {Physics} from './physics/Physics.js';
 import {FollowCamera} from './camera/FollowCamera.js';
+import {PhysicsLayer} from './physics/IntersectionMetadata.js';
 
 export class Game {
   readonly input: Input;
