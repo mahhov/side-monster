@@ -1,6 +1,7 @@
 import {Vector} from '../util/Vector.js';
 import {Entity} from './Entity.js';
 import {Game} from '../Game.js';
+import * as PIXI from 'pixi.js';
 
 export class PositionalEntity extends Entity {
   position: Vector;
@@ -16,6 +17,15 @@ export class PositionalEntity extends Entity {
     this.size = size;
     this.velocity = velocity;
     this.rotation = rotation;
+  }
+
+  protected async addSpriteAndAdjustSize(texturePath: string) {
+    let texture = await PIXI.Assets.load(texturePath);
+    let sprite = new PIXI.Sprite(texture);
+    sprite.anchor.set(.5);
+    this.graphic!.addChild(sprite);
+    // Shrink either width or height to match aspect ratio of texture.
+    this.size = this.size.multiply(new Vector(texture.width, texture.height)).scale(1 / Math.max(texture.width, texture.height));
   }
 
   override update(game: Game) {

@@ -1,4 +1,3 @@
-import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
 import {PositionalEntity} from './PositionalEntity.js';
 import {Game} from '../Game.js';
@@ -8,12 +7,8 @@ export class Player extends PositionalEntity {
   private jumps: number = this.maxJumps;
 
   constructor(position: Vector) {
-    super(true, position, new Vector(.05, .05).multiply(new Vector(21, 31).scale(1 / 31)));
-
-    let texture = PIXI.Texture.from('../resources/man.png');
-    let sprite = new PIXI.Sprite(texture);
-    sprite.anchor.set(.5);
-    this.graphic!.addChild(sprite);
+    super(true, position, new Vector(.05, .05));
+    this.addSpriteAndAdjustSize('../resources/man.png');
   }
 
   override update(game: Game) {
