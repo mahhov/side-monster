@@ -59,13 +59,13 @@ export class Physics extends Entity {
       layers.forEach(layer2 => this.intersectionTable[layer1][layer2] = false);
     });
 
+    // units and projectiles intersects with passives
     this.addIntersectionType(PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT);
     this.addIntersectionType(PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_PROJECTILE);
-    this.addIntersectionType(PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT);
     this.addIntersectionType(PhysicsLayer.PASSIVE, PhysicsLayer.HOSTILE_PROJECTILE);
     this.addIntersectionType(PhysicsLayer.PASSIVE, PhysicsLayer.HOSTILE_UNIT);
 
-    // Projectiles intersect with opposing units un-symmetrically
+    // projectiles intersect with opposing units un-symmetrically
     this.addIntersectionType(PhysicsLayer.FRIENDLY_PROJECTILE, PhysicsLayer.HOSTILE_UNIT, false);
     this.addIntersectionType(PhysicsLayer.HOSTILE_PROJECTILE, PhysicsLayer.FRIENDLY_UNIT, false);
 
@@ -122,6 +122,11 @@ export class Physics extends Entity {
   addEntity(layer: PhysicsLayer, entity: Entity) {
     if (layer !== PhysicsLayer.IGNORE)
       this.layers[layer]!.push(entity as PositionalEntity);
+  }
+
+  removeEntity(entity: Entity) {
+    layers.forEach(layer =>
+      this.layers[layer] = this.layers[layer].filter(e => e !== entity));
   }
 
   update(game: Game) {

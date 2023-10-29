@@ -10,7 +10,7 @@ import {FollowCamera} from './camera/FollowCamera.js';
 
 export class Game {
   readonly input: Input;
-  private readonly entities: Entity[] = [];
+  private entities: Entity[] = [];
   private readonly stage: PIXI.Container;
   private readonly physics: Physics;
   readonly camera: Camera;
@@ -37,6 +37,13 @@ export class Game {
   addPlayer(player: Player) {
     this.player = player;
     this.addEntity(player, PhysicsLayer.FRIENDLY_UNIT);
+  }
+
+  removeEntity(entity: Entity) {
+    this.entities = this.entities.filter(e => e !== entity);
+    this.physics.removeEntity(entity);
+    if (entity.graphic)
+      this.stage.removeChild(entity.graphic);
   }
 
   update() {

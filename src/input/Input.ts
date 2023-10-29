@@ -1,7 +1,7 @@
 import {State} from './State.js';
 import {Vector} from '../util/Vector.js';
 
-enum MouseButton {
+export enum MouseButton {
   LEFT,
   MIDDLE,
   RIGHT,
@@ -33,6 +33,10 @@ export class Input {
   // map key (e.g. 'z') to state
   getKeyState(key: string) {
     return this.keys[key.toLowerCase()] ||= new State();
+  }
+
+  getMouseState(mouseButton: MouseButton) {
+    return this.mouseButtons[mouseButton];
   }
 
   update() {
