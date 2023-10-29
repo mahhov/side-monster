@@ -28,14 +28,14 @@ export class FlatPeaceMap extends Map {
   private addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {
     let pos = new Vector(left, top);
     let size = new Vector(width, height);
-    game.addEntity(new Tile(pos, size, Tile.grassTexturePath), PhysicsLayer.PASSIVE);
+    game.addEntity(new Tile(pos, size, Tile.grassTexturePath));
     if (symmetric)
-      game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size).subtract(new Vector(width, 0)), size, Tile.grassTexturePath), PhysicsLayer.PASSIVE);
+      game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size).subtract(new Vector(width, 0)), size, Tile.grassTexturePath));
   }
 
   private addMonster(game: Game, count: number) {
     [...Array(Math.ceil(count))].forEach(() =>
-      game.addEntity(new Monster(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size))), PhysicsLayer.HOSTILE_UNIT));
+      game.addEntity(new Monster(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
   }
 
   override update(game: Game) {

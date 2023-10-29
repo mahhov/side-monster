@@ -18,7 +18,7 @@ export class FollowCamera extends Camera {
 
     let worldCenter = this.worldOrigin.add(this.worldSize.scale(.5));
     let mouseCenter = game.input.mousePosition.subtract(new Vector(.5)).scale(.5);
-    let newCenter = game.player.position.add(mouseCenter);
+    let newCenter = game.player.physique!.position.add(mouseCenter);
     worldCenter = worldCenter.scale(panWeight).add(newCenter.scale(1 - panWeight));
 
     this.zoom = this.zoom.scale(1 + .5 * game.input.mouseScroll).clamp(new Vector(.5), new Vector(4));

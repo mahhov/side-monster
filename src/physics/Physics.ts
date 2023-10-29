@@ -1,35 +1,21 @@
 import {Entity} from '../entities/Entity.js';
 import {Game} from '../Game.js';
-import {PositionalEntity} from '../entities/PositionalEntity.js';
 import {Vector} from '../util/Vector.js';
 import {Line, Orientation, Rect, Side} from './Rect.js';
 import {epsilon} from '../util/util.js';
 import {IntersectionInteraction, layerInteractions, PhysicsLayer} from './IntersectionMetadata.js';
+import {Intersection} from './Intersection.js';
+import {Physique} from './Physique.js';
 
 type Xy = 'x' | 'y';
 
-class Intersection {
-  readonly ratio: number;
-  readonly side: Side;
-  entity?: Entity;
-  interaction?: IntersectionInteraction;
-
-  constructor(ratio: number, side: Side, entity: Entity | undefined = undefined, interaction: IntersectionInteraction | undefined = undefined) {
-    this.ratio = ratio;
-    this.side = side;
-    this.entity = entity;
-    this.interaction = interaction;
-  }
-}
-
 export class Physics extends Entity {
-  private readonly entities: Record<PhysicsLayer, PositionalEntity[]> = {
+  private readonly physiques: Record<PhysicsLayer, Physique[]> = {
     [PhysicsLayer.PASSIVE]: [],
     [PhysicsLayer.FRIENDLY_PROJECTILE]: [],
     [PhysicsLayer.FRIENDLY_UNIT]: [],
     [PhysicsLayer.HOSTILE_PROJECTILE]: [],
     [PhysicsLayer.HOSTILE_UNIT]: [],
-    [PhysicsLayer.IGNORE]: [],
   };
 
   private static findIntersectionOfMovingRectAndRect(rect1: Rect, delta: Vector, rect2: Rect, maxRatio: number): Intersection | undefined {
@@ -67,14 +53,12 @@ export class Physics extends Entity {
     return ratio;
   }
 
-  addEntity(layer: PhysicsLayer, entity: Entity) {
-    if (layer !== PhysicsLayer.IGNORE)
-      this.entities[layer]!.push(entity as PositionalEntity);
+  addPhysique(physique: Physique) {
+    this.physiques[physique.layer]!.push(physique);
   }
 
-  removeEntity(entity: Entity) {
-    (Object.keys(this.entities) as unknown as PhysicsLayer[])
-      .forEach(layer => this.entities[layer] = this.entities[layer].filter(e => e !== entity));
+  removePhysique(physique: Physique) {
+    this.physiques[physique.layer] = this.physiques[physique.layer].filter(p => p !== physique);
   }
 
   update(game: Game) {
@@ -83,8 +67,8 @@ export class Physics extends Entity {
       PhysicsLayer.FRIENDLY_UNIT,
       PhysicsLayer.HOSTILE_UNIT,
     ].forEach(layer =>
-      this.entities[layer].forEach(entity =>
-        entity.velocity = entity.velocity.add(new Vector(0, .0015)).scale(entity.grounded ? .9 : .99)));
+      this.physiques[layer].forEach(physique =>
+        physique.velocity = physique.velocity.add(new Vector(0, .0015)).scale(physique.grounded ? .9 : .99)));
 
     [
       PhysicsLayer.FRIENDLY_PROJECTILE,
@@ -92,26 +76,26 @@ export class Physics extends Entity {
       PhysicsLayer.HOSTILE_PROJECTILE,
       PhysicsLayer.HOSTILE_UNIT,
     ].forEach(layer =>
-      this.entities[layer].forEach(entity => {
-        entity.grounded = false;
-        if (Math.abs(entity.velocity.x) < epsilon)
-          entity.velocity.x = 0;
-        if (Math.abs(entity.velocity.y) < epsilon)
-          entity.velocity.y = 0;
-        let intersections = this.partiallyMoveEntity(layer, entity, 1);
+      this.physiques[layer].forEach(physique => {
+        physique.grounded = false;
+        if (Math.abs(physique.velocity.x) < epsilon)
+          physique.velocity.x = 0;
+        if (Math.abs(physique.velocity.y) < epsilon)
+          physique.velocity.y = 0;
+        let intersections = this.partiallyMoveEntity(layer, physique, 1);
         if (intersections[0]?.interaction === IntersectionInteraction.SLIDE) {
-          let intersections2 = this.partiallyMoveEntity(layer, entity, 1 - intersections[0].ratio);
+          let intersections2 = this.partiallyMoveEntity(layer, physique, 1 - intersections[0].ratio);
           intersections.concat(intersections2);
         }
       }));
   }
 
-  private partiallyMoveEntity(layer: PhysicsLayer, entity: PositionalEntity, maxRatio: number): Intersection[] {
-    let rect = new Rect(entity.position, entity.size);
+  private partiallyMoveEntity(layer: PhysicsLayer, physique: Physique, maxRatio: number): Intersection[] {
+    let rect = new Rect(physique.position, physique.size);
     let intersections: Intersection[] = [];
     [IntersectionInteraction.STOP, IntersectionInteraction.SLIDE].forEach(interaction => {
       layerInteractions[layer][interaction].forEach(layer2 => {
-        let intersections2 = this.findIntersectionOfMovingRectAndLayer(rect, entity.velocity, layer2, maxRatio, false);
+        let intersections2 = this.findIntersectionOfMovingRectAndLayer(rect, physique.velocity, layer2, maxRatio, false);
         if (intersections2.length) {
           intersections2[0].interaction = interaction;
           intersections = intersections2;
@@ -120,21 +104,21 @@ export class Physics extends Entity {
       });
     });
     layerInteractions[layer][IntersectionInteraction.NOTIFY_ONLY].forEach(layer2 => {
-      let intersections2 = this.findIntersectionOfMovingRectAndLayer(rect, entity.velocity, layer2, maxRatio, true);
+      let intersections2 = this.findIntersectionOfMovingRectAndLayer(rect, physique.velocity, layer2, maxRatio, true);
       intersections2.forEach(intersection => intersection.interaction = IntersectionInteraction.NOTIFY_ONLY);
       intersections.concat(intersections2);
     });
-    this.moveEntity(entity, intersections[0], maxRatio);
+    this.moveEntity(physique, intersections[0], maxRatio);
     return intersections;
   }
 
   private findIntersectionOfMovingRectAndLayer(rect: Rect, delta: Vector, layer: PhysicsLayer, maxRatio: number, wantAll: boolean): Intersection[] {
     let intersections: Intersection[] = [];
-    this.entities[layer].forEach(entity => {
-      let rect2 = new Rect(entity.position, entity.size);
+    this.physiques[layer].forEach(physique => {
+      let rect2 = new Rect(physique.position, physique.size);
       let intersection = Physics.findIntersectionOfMovingRectAndRect(rect, delta, rect2, maxRatio);
       if (intersection) {
-        intersection.entity = entity;
+        intersection.physique = physique;
         if (wantAll)
           intersections.push(intersection);
         else {
@@ -146,19 +130,19 @@ export class Physics extends Entity {
     return intersections;
   }
 
-  private moveEntity(entity: PositionalEntity, intersection: Intersection | undefined, maxRatio: number) {
-    entity.position = entity.position.add(entity.velocity.scale(Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0)));
+  private moveEntity(physique: Physique, intersection: Intersection | undefined, maxRatio: number) {
+    physique.position = physique.position.add(physique.velocity.scale(Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0)));
     if (intersection?.interaction === IntersectionInteraction.STOP) {
-      entity.velocity = new Vector();
+      physique.velocity = new Vector();
       if (intersection.side === Side.BOTTOM)
-        entity.grounded = true;
+        physique.grounded = true;
     } else if (intersection?.interaction === IntersectionInteraction.SLIDE) {
       if (Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL)
-        entity.velocity = entity.velocity.setX(0);
+        physique.velocity = physique.velocity.setX(0);
       else
-        entity.velocity = entity.velocity.setY(0);
+        physique.velocity = physique.velocity.setY(0);
       if (intersection.side === Side.BOTTOM)
-        entity.grounded = true;
+        physique.grounded = true;
     }
   }
 }
