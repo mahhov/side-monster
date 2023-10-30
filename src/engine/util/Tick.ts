@@ -1,9 +1,9 @@
 import {clamp} from './util.js';
 
 export class Tick {
-  private readonly min: number;
-  private readonly max: number;
-  private readonly delta: number;
+  readonly min: number;
+  readonly max: number;
+  readonly delta: number;
   value: number;
 
   constructor(min: number, max: number, delta: number, initial: number) {

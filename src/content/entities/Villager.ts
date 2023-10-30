@@ -47,7 +47,7 @@ export class Villager extends Entity {
       game.addEntity(new Particle('../../resources/blood.png',
         this.physique!.position,
         new Vector(.01),
-        new Vector(rand(-.001, .001), rand(-.001, .001)), 100)));
+        new Vector(rand(-.001, .001), rand(-.001, .001)), 300)));
     super.death(game);
   }
 }
