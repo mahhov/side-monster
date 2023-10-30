@@ -95,10 +95,14 @@ export class Physics extends Entity {
   }
 
   private partiallyMoveEntity(layer: PhysicsLayer, physique: Physique, maxRatio: number): Intersection[] {
+    if ((!physique.velocity.x && !physique.velocity.y) || maxRatio < epsilon)
+      return [];
     physique.lastRect ||= new Rect(physique.position, physique.size);
     let intersections: Intersection[] = [];
     [IntersectionInteraction.STOP, IntersectionInteraction.SLIDE].forEach(interaction => {
+      if (maxRatio < epsilon) return;
       layerInteractions[layer][interaction].forEach(layer2 => {
+        if (maxRatio < epsilon) return;
         let intersections2 = this.findIntersectionOfMovingRectAndLayer(physique.lastRect!, physique.velocity, layer2, maxRatio, false);
         if (intersections2.length) {
           intersections2[0].interaction = interaction;
@@ -107,11 +111,12 @@ export class Physics extends Entity {
         }
       });
     });
-    layerInteractions[layer][IntersectionInteraction.NOTIFY_ONLY].forEach(layer2 => {
-      let intersections2 = this.findIntersectionOfMovingRectAndLayer(physique.lastRect!, physique.velocity, layer2, maxRatio, true);
-      intersections2.forEach(intersection => intersection.interaction = IntersectionInteraction.NOTIFY_ONLY);
-      intersections.concat(intersections2);
-    });
+    if (maxRatio > epsilon)
+      layerInteractions[layer][IntersectionInteraction.NOTIFY_ONLY].forEach(layer2 => {
+        let intersections2 = this.findIntersectionOfMovingRectAndLayer(physique.lastRect!, physique.velocity, layer2, maxRatio, true);
+        intersections2.forEach(intersection => intersection.interaction = IntersectionInteraction.NOTIFY_ONLY);
+        intersections.concat(intersections2);
+      });
     this.moveEntity(physique, intersections[0], maxRatio);
     return intersections;
   }
@@ -135,8 +140,11 @@ export class Physics extends Entity {
   }
 
   private moveEntity(physique: Physique, intersection: Intersection | undefined, maxRatio: number) {
-    physique.position = physique.position.add(physique.velocity.scale(Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0)));
-    physique.lastRect = undefined;
+    let ratio = Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0);
+    if (ratio > epsilon) {
+      physique.position = physique.position.add(physique.velocity.scale(ratio));
+      physique.lastRect = undefined;
+    }
     if (intersection?.interaction !== IntersectionInteraction.STOP && intersection?.interaction !== IntersectionInteraction.SLIDE)
       return;
     if (intersection.side === Side.BOTTOM)
