@@ -5,7 +5,7 @@ import {Line, Orientation, Rect, Side} from './Rect.js';
 import {epsilon} from '../util/util.js';
 import {IntersectionInteraction, layerInteractions, PhysicsLayer} from './IntersectionMetadata.js';
 import {Intersection} from './Intersection.js';
-import {Physique} from './Physique.js';
+import {GroundedType, Physique} from './Physique.js';
 
 type Xy = 'x' | 'y';
 
@@ -77,16 +77,20 @@ export class Physics extends Entity {
       PhysicsLayer.HOSTILE_UNIT,
     ].forEach(layer =>
       this.physiques[layer].forEach(physique => {
-        physique.grounded = false;
         if (Math.abs(physique.velocity.x) < epsilon)
           physique.velocity.x = 0;
         if (Math.abs(physique.velocity.y) < epsilon)
           physique.velocity.y = 0;
+        if (physique.grounded === GroundedType.TRUE_PASSIVE && !physique.velocity.x && physique.velocity.y > 0)
+          physique.velocity.y = 0;
+        else
+          physique.grounded = GroundedType.FALSE;
         let intersections = this.partiallyMoveEntity(layer, physique, 1);
         if (intersections[0]?.interaction === IntersectionInteraction.SLIDE) {
           let intersections2 = this.partiallyMoveEntity(layer, physique, 1 - intersections[0].ratio);
-          intersections.concat(intersections2);
+          intersections = intersections.concat(intersections2);
         }
+        physique.intersections = intersections;
       }));
   }
 
@@ -132,17 +136,15 @@ export class Physics extends Entity {
 
   private moveEntity(physique: Physique, intersection: Intersection | undefined, maxRatio: number) {
     physique.position = physique.position.add(physique.velocity.scale(Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0)));
-    if (intersection?.interaction === IntersectionInteraction.STOP) {
+    if (intersection?.interaction !== IntersectionInteraction.STOP && intersection?.interaction !== IntersectionInteraction.SLIDE)
+      return;
+    if (intersection.side === Side.BOTTOM)
+      physique.grounded = Math.max(physique.grounded, intersection.physique!.layer === PhysicsLayer.PASSIVE ? GroundedType.TRUE_PASSIVE : GroundedType.TRUE);
+    if (intersection?.interaction === IntersectionInteraction.STOP)
       physique.velocity = new Vector();
-      if (intersection.side === Side.BOTTOM)
-        physique.grounded = true;
-    } else if (intersection?.interaction === IntersectionInteraction.SLIDE) {
-      if (Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL)
-        physique.velocity = physique.velocity.setX(0);
-      else
-        physique.velocity = physique.velocity.setY(0);
-      if (intersection.side === Side.BOTTOM)
-        physique.grounded = true;
-    }
+    else if (Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL)
+      physique.velocity = physique.velocity.setX(0);
+    else
+      physique.velocity = physique.velocity.setY(0);
   }
 }
