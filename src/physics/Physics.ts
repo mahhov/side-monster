@@ -42,10 +42,10 @@ export class Physics extends Entity {
     let ratio = (l2[0][xy] - l1[0][xy]) / delta[xy];
     if (ratio < 0 || ratio > 1 || ratio > maxRatio)
       return Infinity;
-    delta.scale(ratio);
+    delta = delta.scale(ratio);
 
     xy = orientation === Orientation.VERTICAL ? 'y' : 'x';
-    let l1s = [l1[0].copy.add(delta)[xy], l1[1].copy.add(delta)[xy]];
+    let l1s = [l1[0].add(delta)[xy], l1[1].add(delta)[xy]];
     let l2s = [l2[0][xy], l2[1][xy]];
     if (Math.max(...l1s) < Math.min(...l2s) || Math.min(...l1s) > Math.max(...l2s))
       return Infinity;
@@ -68,7 +68,7 @@ export class Physics extends Entity {
       PhysicsLayer.HOSTILE_UNIT,
     ].forEach(layer =>
       this.physiques[layer].forEach(physique =>
-        physique.velocity.add(new Vector(0, .0015)).scale(physique.grounded ? .9 : .99)));
+        physique.velocity = physique.velocity.add(new Vector(0, .0015)).scale(physique.grounded ? .9 : .99)));
 
     [
       PhysicsLayer.FRIENDLY_PROJECTILE,
@@ -142,8 +142,7 @@ export class Physics extends Entity {
   private moveEntity(physique: Physique, intersection: Intersection | undefined, maxRatio: number) {
     let ratio = Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0);
     if (ratio > epsilon) {
-      if (physique.layer === PhysicsLayer.FRIENDLY_UNIT)
-      physique.position.add(physique.velocity.copy.scale(ratio));
+      physique.position = physique.position.add(physique.velocity.scale(ratio));
       physique.lastRect = undefined;
     }
     if (intersection?.interaction !== IntersectionInteraction.STOP && intersection?.interaction !== IntersectionInteraction.SLIDE)
@@ -153,8 +152,8 @@ export class Physics extends Entity {
     if (intersection?.interaction === IntersectionInteraction.STOP)
       physique.velocity = new Vector();
     else if (Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL)
-      physique.velocity.setX(0);
+      physique.velocity = physique.velocity.setX(0);
     else
-      physique.velocity.setY(0);
+      physique.velocity = physique.velocity.setY(0);
   }
 }

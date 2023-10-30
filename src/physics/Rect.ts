@@ -56,13 +56,13 @@ export class Rect {
   getCorner(corner: Corner): Vector {
     switch (corner) {
       case Corner.TOP_LEFT:
-        return this.cornerTopLeft_ ||= this.center.copy.subtract(this.size.copy.scale(.5));
+        return this.cornerTopLeft_ ||= this.center.subtract(this.size.scale(.5));
       case Corner.TOP_RIGHT:
-        return this.cornerTopRight_ ||= this.getCorner(Corner.TOP_LEFT).copy.setX(this.getCorner(Corner.BOTTOM_RIGHT).x);
+        return this.cornerTopRight_ ||= this.getCorner(Corner.TOP_LEFT).setX(this.getCorner(Corner.BOTTOM_RIGHT).x);
       case Corner.BOTTOM_RIGHT:
-        return this.cornerBottomRight_ ||= this.getCorner(Corner.TOP_LEFT).copy.add(this.size);
+        return this.cornerBottomRight_ ||= this.getCorner(Corner.TOP_LEFT).add(this.size);
       case Corner.BOTTOM_LEFT:
-        return this.cornerBottomLeft_ ||= this.getCorner(Corner.TOP_LEFT).copy.setY(this.getCorner(Corner.BOTTOM_RIGHT).y);
+        return this.cornerBottomLeft_ ||= this.getCorner(Corner.TOP_LEFT).setY(this.getCorner(Corner.BOTTOM_RIGHT).y);
     }
   }
 

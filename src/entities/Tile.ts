@@ -7,7 +7,7 @@ export class Tile extends Entity {
 
   constructor(topLeft: Vector, size: Vector, texturePath: string) {
     super(true, PhysicsLayer.PASSIVE);
-    this.physique!.position = topLeft.add(size.copy.scale(.5));
+    this.physique!.position = topLeft.add(size.scale(.5));
     this.physique!.size = size;
     this.addSpriteAndAdjustSize(texturePath);
   }

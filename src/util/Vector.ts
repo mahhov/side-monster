@@ -13,30 +13,36 @@ export class Vector {
     return [this.x, this.y];
   }
 
-  get copy() {
-    return new Vector(this.x, this.y);
+  get negate() {
+    return this.scale(-1);
+  }
+
+  get magnitudeSqr() {
+    return this.x ** 2 + this.y ** 2;
+  }
+
+  get magnitude() {
+    return this.magnitudeSqr ** .5;
+  }
+
+  get unit() {
+    return this.scale(1 / this.magnitude);
   }
 
   setX(x: number) {
-    this.x = x;
-    return this;
+    return new Vector(x, this.y);
   }
 
   setY(y: number) {
-    this.y = y;
-    return this;
+    return new Vector(this.x, y);
   }
 
   add(v: Vector) {
-    this.x += v.x;
-    this.y += v.y;
-    return this;
+    return new Vector(this.x + v.x, this.y + v.y);
   }
 
   subtract(v: Vector) {
-    this.x -= v.x;
-    this.y -= v.y;
-    return this;
+    return this.add(v.negate);
   }
 
   flipX(x: number) {
@@ -48,27 +54,19 @@ export class Vector {
   }
 
   multiply(v: Vector) {
-    this.x *= v.x;
-    this.y *= v.y;
-    return this;
+    return new Vector(this.x * v.x, this.y * v.y);
   }
 
   divide(v: Vector) {
-    this.x /= v.x;
-    this.y /= v.y;
-    return this;
+    return new Vector(this.x / v.x, this.y / v.y);
   }
 
   scale(scale: number) {
-    this.x *= scale;
-    this.y *= scale;
-    return this;
+    return this.multiply(new Vector(scale));
   }
 
   clamp(min: Vector, max: Vector) {
-    this.x = clamp(this.x, min.x, max.x);
-    this.y = clamp(this.y, min.y, max.y);
-    return this;
+    return new Vector(clamp(this.x, min.x, max.x), clamp(this.y, min.y, max.y));
   }
 
   // Transforms from coordinate system to another. Canvas <-> grid coordinates.
