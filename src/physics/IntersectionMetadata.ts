@@ -28,7 +28,7 @@ export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteract
   [PhysicsLayer.FRIENDLY_STILL_PROJECTILE]: {
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [],
-    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.PASSIVE, PhysicsLayer.HOSTILE_UNIT],
+    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.HOSTILE_UNIT],
   },
   [PhysicsLayer.FRIENDLY_UNIT]: {
     [IntersectionInteraction.STOP]: [],
@@ -43,7 +43,7 @@ export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteract
   [PhysicsLayer.HOSTILE_STILL_PROJECTILE]: {
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [],
-    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT],
+    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.FRIENDLY_UNIT],
   },
   [PhysicsLayer.HOSTILE_UNIT]: {
     [IntersectionInteraction.STOP]: [],

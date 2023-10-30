@@ -3,16 +3,21 @@ import {Container} from 'pixi.js';
 import {Game} from '../Game.js';
 import {Physique} from '../physics/Physique.js';
 import {Vector} from '../util/Vector.js';
+import {Tick} from '../util/Tick.js';
 
 export class Entity {
   readonly graphic?: Container;
   readonly physique?: Physique;
+  readonly life?: Tick;
   protected flipped: boolean = false;
 
-  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined) {
+  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined, life: Tick | undefined = undefined) {
     if (hasGraphic)
       this.graphic = new PIXI.Container();
     this.physique = physique;
+    if (this.physique)
+      this.physique.owner = this;
+    this.life = life;
   }
 
   protected async addSpriteAndAdjustSize(texturePath: string) {
@@ -26,6 +31,9 @@ export class Entity {
   }
 
   update(game: Game) {
+    if (this.life?.value === 0)
+      game.removeEntity(this);
+
     if (this.graphic && this.physique) {
       this.graphic.position = game.camera.xy(this.physique.position);
       [this.graphic.width, this.graphic.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;

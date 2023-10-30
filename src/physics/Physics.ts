@@ -24,8 +24,6 @@ export class Physics extends Entity {
     const signs = [-1, -1, 1, 1];
     let contains = [Side.LEFT, Side.TOP, Side.RIGHT, Side.BOTTOM].every((side) =>
       rect1.getEdge(side) * signs[side] > rect2.getEdge(Rect.getOppositeSide(side)) * signs[side]);
-    if (contains)
-      console.log('GOOD');
     return contains ? new Intersection(0, Side.LEFT) : undefined;
   }
 

@@ -1,23 +1,29 @@
 import {Vector} from '../util/Vector.js';
-import {Timer} from '../util/Timer.js';
+import {Tick} from '../util/Tick.js';
 import {Game} from '../Game.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Entity} from './Entity.js';
 import {Physique} from '../physics/Physique.js';
 
 export class AttackProjectile extends Entity {
-  private readonly timer: Timer;
+  private readonly duration: Tick;
+  private readonly damage: number;
 
-  constructor(layer: PhysicsLayer, position: Vector, velocity: Vector, duration: number) {
+  constructor(layer: PhysicsLayer, position: Vector, velocity: Vector, duration: number, damage: number) {
     super(true, new Physique(layer, position, new Vector(.05), velocity));
     this.addSpriteAndAdjustSize('../resources/explosion.png');
-    this.timer = new Timer(0, duration, -1, duration);
+    this.duration = new Tick(0, duration, -1, duration);
+    this.damage = damage;
   }
 
   override update(game: Game) {
     super.update(game);
-    this.timer.update();
-    if (!this.timer.value)
+    this.duration.update();
+
+    this.physique!.intersectingPhysiques.forEach(physique =>
+      physique.owner!.life?.update(-this.damage));
+
+    if (!this.duration.value)
       game.removeEntity(this);
   }
 }

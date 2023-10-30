@@ -1,6 +1,6 @@
 import {clamp} from './util.js';
 
-export class Timer {
+export class Tick {
   private readonly min: number;
   private readonly max: number;
   private readonly delta: number;

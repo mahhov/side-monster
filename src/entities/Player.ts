@@ -1,7 +1,7 @@
 import {Vector} from '../util/Vector.js';
 import {Game} from '../Game.js';
 import {MouseButton} from '../input/Input.js';
-import {Timer} from '../util/Timer.js';
+import {Tick} from '../util/Tick.js';
 import {AttackProjectile} from './AttackProjectile.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Entity} from './Entity.js';
@@ -10,7 +10,7 @@ import {Physique} from '../physics/Physique.js';
 export class Player extends Entity {
   private readonly maxJumps: number = 3;
   private jumps: number = this.maxJumps;
-  private attacks = new Timer(0, 3, .05, 3);
+  private attacks = new Tick(0, 3, .05, 3);
 
   constructor(position: Vector) {
     super(true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.05)));
@@ -46,7 +46,7 @@ export class Player extends Entity {
       this.attacks.update(-1);
       let position = this.physique!.position.add(this.physique!.size.setY(0).scale(this.flipped ? -1 : 1));
       // let velocity = game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1);
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, position, new Vector(), 20));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, position, new Vector(), 20, 1));
     }
 
     super.update(game);

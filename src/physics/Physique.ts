@@ -1,6 +1,7 @@
 import {Vector} from '../util/Vector.js';
 import {PhysicsLayer} from './IntersectionMetadata.js';
 import {Rect} from './Rect.js';
+import {Entity} from '../entities/Entity.js';
 
 export enum GroundedType {
   FALSE,
@@ -9,6 +10,7 @@ export enum GroundedType {
 }
 
 export class Physique {
+  owner?: Entity;
   layer: PhysicsLayer;
   private position_: Vector;
   private size_: Vector;
