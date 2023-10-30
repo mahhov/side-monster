@@ -1,16 +1,17 @@
 export enum PhysicsLayer {
-  PASSIVE,             // intersects with everything
-  FRIENDLY_PROJECTILE, // intersects with hostile units and passives
-  FRIENDLY_UNIT,       // intersects with hostile units, hostile projectiles, and passives
-  HOSTILE_PROJECTILE,  // intersects with friendly units and passives
-  HOSTILE_UNIT,        // intersects with friendly units, hostile units, friendly projectiles, and passives
+  PASSIVE,                   // intersects with everything
+  FRIENDLY_PROJECTILE,       // intersects with hostile units and passives
+  FRIENDLY_STILL_PROJECTILE, // intersects with hostile units and passives
+  FRIENDLY_UNIT,             // intersects with hostile units, hostile projectiles, and passives
+  HOSTILE_PROJECTILE,        // intersects with friendly units and passives
+  HOSTILE_STILL_PROJECTILE,  // intersects with friendly units and passives
+  HOSTILE_UNIT,              // intersects with friendly units, hostile units, friendly projectiles, and passives
 }
 
 export enum IntersectionInteraction {
   STOP,
   SLIDE,
   NOTIFY_ONLY,
-  IGNORE,
 }
 
 export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteraction, PhysicsLayer[]>> = {
@@ -18,30 +19,35 @@ export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteract
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [],
     [IntersectionInteraction.NOTIFY_ONLY]: [],
-    [IntersectionInteraction.IGNORE]: [],
   },
   [PhysicsLayer.FRIENDLY_PROJECTILE]: {
     [IntersectionInteraction.STOP]: [PhysicsLayer.PASSIVE, PhysicsLayer.HOSTILE_UNIT],
     [IntersectionInteraction.SLIDE]: [],
     [IntersectionInteraction.NOTIFY_ONLY]: [],
-    [IntersectionInteraction.IGNORE]: [],
+  },
+  [PhysicsLayer.FRIENDLY_STILL_PROJECTILE]: {
+    [IntersectionInteraction.STOP]: [],
+    [IntersectionInteraction.SLIDE]: [],
+    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.PASSIVE, PhysicsLayer.HOSTILE_UNIT],
   },
   [PhysicsLayer.FRIENDLY_UNIT]: {
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT, PhysicsLayer.HOSTILE_UNIT],
     [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.HOSTILE_PROJECTILE],
-    [IntersectionInteraction.IGNORE]: [],
   },
   [PhysicsLayer.HOSTILE_PROJECTILE]: {
     [IntersectionInteraction.STOP]: [PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT],
     [IntersectionInteraction.SLIDE]: [],
     [IntersectionInteraction.NOTIFY_ONLY]: [],
-    [IntersectionInteraction.IGNORE]: [],
+  },
+  [PhysicsLayer.HOSTILE_STILL_PROJECTILE]: {
+    [IntersectionInteraction.STOP]: [],
+    [IntersectionInteraction.SLIDE]: [],
+    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT],
   },
   [PhysicsLayer.HOSTILE_UNIT]: {
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT, PhysicsLayer.HOSTILE_UNIT],
     [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.FRIENDLY_PROJECTILE],
-    [IntersectionInteraction.IGNORE]: [],
   },
 };

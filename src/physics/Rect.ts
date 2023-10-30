@@ -53,16 +53,29 @@ export class Rect {
     }
   }
 
+  getEdge(side: Side): number {
+    switch (side) {
+      case Side.LEFT:
+        return this.center.x - this.size.x / 2;
+      case Side.RIGHT:
+        return this.center.x + this.size.x / 2;
+      case Side.TOP:
+        return this.center.y - this.size.y / 2;
+      case Side.BOTTOM:
+        return this.center.y + this.size.y / 2;
+    }
+  }
+
   getCorner(corner: Corner): Vector {
     switch (corner) {
       case Corner.TOP_LEFT:
-        return this.cornerTopLeft_ ||= this.center.subtract(this.size.scale(.5));
+        return this.cornerTopLeft_ ||= new Vector(this.getEdge(Side.LEFT), this.getEdge(Side.TOP));
       case Corner.TOP_RIGHT:
-        return this.cornerTopRight_ ||= this.getCorner(Corner.TOP_LEFT).setX(this.getCorner(Corner.BOTTOM_RIGHT).x);
+        return this.cornerTopRight_ ||= new Vector(this.getEdge(Side.RIGHT), this.getEdge(Side.TOP));
       case Corner.BOTTOM_RIGHT:
-        return this.cornerBottomRight_ ||= this.getCorner(Corner.TOP_LEFT).add(this.size);
+        return this.cornerBottomRight_ ||= new Vector(this.getEdge(Side.RIGHT), this.getEdge(Side.BOTTOM));
       case Corner.BOTTOM_LEFT:
-        return this.cornerBottomLeft_ ||= this.getCorner(Corner.TOP_LEFT).setY(this.getCorner(Corner.BOTTOM_RIGHT).y);
+        return this.cornerBottomLeft_ ||= new Vector(this.getEdge(Side.LEFT), this.getEdge(Side.BOTTOM));
     }
   }
 

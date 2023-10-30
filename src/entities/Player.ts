@@ -46,7 +46,7 @@ export class Player extends Entity {
       this.attacks.update(-1);
       let position = this.physique!.position.add(this.physique!.size.setY(0).scale(this.flipped ? -1 : 1));
       // let velocity = game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1);
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_PROJECTILE, position, new Vector(), 20));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, position, new Vector(), 20));
     }
 
     super.update(game);
