@@ -3,18 +3,16 @@ import {Container} from 'pixi.js';
 import {Game} from '../Game.js';
 import {Physique} from '../physics/Physique.js';
 import {Vector} from '../util/Vector.js';
-import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 
 export class Entity {
   readonly graphic?: Container;
   readonly physique?: Physique;
   protected flipped: boolean = false;
 
-  constructor(hasGraphic: boolean = false, layer: PhysicsLayer | undefined = undefined) {
+  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined) {
     if (hasGraphic)
       this.graphic = new PIXI.Container();
-    if (layer !== undefined)
-      this.physique = new Physique(layer);
+    this.physique = physique;
   }
 
   protected async addSpriteAndAdjustSize(texturePath: string) {

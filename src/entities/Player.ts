@@ -5,6 +5,7 @@ import {Timer} from '../util/Timer.js';
 import {AttackProjectile} from './AttackProjectile.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Entity} from './Entity.js';
+import {Physique} from '../physics/Physique.js';
 
 export class Player extends Entity {
   private readonly maxJumps: number = 3;
@@ -12,9 +13,7 @@ export class Player extends Entity {
   private attacks = new Timer(0, 3, .05, 3);
 
   constructor(position: Vector) {
-    super(true, PhysicsLayer.FRIENDLY_UNIT);
-    this.physique!.position = position;
-    this.physique!.size = new Vector(.05, .05);
+    super(true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.05)));
     this.addSpriteAndAdjustSize('../resources/man.png');
   }
 
