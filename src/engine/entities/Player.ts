@@ -14,7 +14,7 @@ export class Player extends Entity {
 
   constructor(position: Vector) {
     super(true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)));
-    this.addSpriteAndAdjustSize('../resources/man.png');
+    this.addSpriteAndAdjustSize('../../resources/man.png');
   }
 
   override update(game: Game) {

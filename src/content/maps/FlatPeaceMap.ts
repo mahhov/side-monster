@@ -3,8 +3,8 @@ import {Player} from '../../engine/entities/Player.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Tile} from '../../engine/entities/Tile.js';
 import {Map} from '../../engine/maps/Map.js';
-import {Villager} from '../entities/villager.js';
 import {rand} from '../../engine/util/util.js';
+import {Villager} from '../entities/Villager.js';
 
 export class FlatPeaceMap extends Map {
   static readonly size = 3;
