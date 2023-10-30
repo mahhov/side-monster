@@ -1,16 +1,18 @@
-import {Vector} from '../util/Vector.js';
-import {Entity} from './Entity.js';
-import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
-import {Physique} from '../physics/Physique.js';
-import {Game} from '../Game.js';
+import {Entity} from '../../engine/entities/Entity.js';
+import {Vector} from '../../engine/util/Vector.js';
+import {Physique} from '../../engine/physics/Physique.js';
+import {Game} from '../../engine/Game.js';
+import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 
-export class Monster extends Entity {
+export class Villager extends Entity {
   constructor(position: Vector) {
     super(true, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1, .1)), 1);
     this.addSpriteAndAdjustSize('../resources/villager.png');
   }
 
   update(game: Game) {
+    // if (game.player?.physique!.position.subtract(this.physique!.position)
+
     if (this.physique!.grounded) {
       if (!this.physique!.velocity.x)
         this.flipped = !this.flipped;

@@ -4,7 +4,6 @@ import {Game} from '../Game.js';
 import {Physique} from '../physics/Physique.js';
 import {Vector} from '../util/Vector.js';
 import {Tick} from '../util/Tick.js';
-import {Brain} from '../brain/Brain.js';
 
 export class Entity {
   readonly graphic?: Container;

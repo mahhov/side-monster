@@ -1,7 +1,7 @@
-import {Input} from './input/Input.js';
+import {Input} from '../engine/input/Input.js';
 import * as PIXI from 'pixi.js';
-import {Vector} from './util/Vector.js';
-import {Game} from './Game.js';
+import {Vector} from '../engine/util/Vector.js';
+import {Game} from '../engine/Game.js';
 import {FlatPeaceMap} from './maps/FlatPeaceMap.js';
 
 const app = new PIXI.Application<HTMLCanvasElement>({
@@ -10,7 +10,7 @@ const app = new PIXI.Application<HTMLCanvasElement>({
 });
 
 let input = new Input(app.view);
-let game = new Game(FlatPeaceMap, input, app.stage, new Vector(app.view.width, app.view.height));
+let game = new Game(input, app.stage, new Vector(app.view.width, app.view.height), FlatPeaceMap);
 
 let measure = () => {
   let sum = 0, count = 0;

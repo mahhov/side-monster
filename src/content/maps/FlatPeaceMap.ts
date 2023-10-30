@@ -1,15 +1,15 @@
-import {Map} from './Map.js';
-import {Game} from '../Game.js';
-import {Player} from '../entities/Player.js';
-import {Vector} from '../util/Vector.js';
-import {Tile} from '../entities/Tile.js';
-import {Monster} from '../entities/Monster.js';
-import {rand} from '../util/util.js';
+import {Game} from '../../engine/Game.js';
+import {Player} from '../../engine/entities/Player.js';
+import {Vector} from '../../engine/util/Vector.js';
+import {Tile} from '../../engine/entities/Tile.js';
+import {Map} from '../../engine/maps/Map.js';
+import {Villager} from '../entities/villager.js';
+import {rand} from '../../engine/util/util.js';
 
 export class FlatPeaceMap extends Map {
   static readonly size = 3;
 
-  private init(game: Game) {
+  protected override init(game: Game) {
     game.addPlayer(new Player(new Vector(.5 * FlatPeaceMap.size)));
 
     let thickness = .01;
@@ -24,6 +24,13 @@ export class FlatPeaceMap extends Map {
     this.addFloor(game, .45 * FlatPeaceMap.size, .5 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, false);
   }
 
+  override update(game: Game) {
+    if (this.timer % 200 === 50)
+      this.addVillager(game, this.timer / 100);
+
+    super.update(game);
+  }
+
   private addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {
     let pos = new Vector(left, top);
     let size = new Vector(width, height);
@@ -32,18 +39,8 @@ export class FlatPeaceMap extends Map {
       game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size).subtract(new Vector(width, 0)), size, Tile.grassTexturePath));
   }
 
-  private addMonster(game: Game, count: number) {
+  private addVillager(game: Game, count: number) {
     [...Array(Math.ceil(count))].forEach(() =>
-      game.addEntity(new Monster(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
-  }
-
-  override update(game: Game) {
-    if (!this.timer)
-      this.init(game);
-
-    if (this.timer % 200 === 50)
-      this.addMonster(game, this.timer / 100);
-
-    super.update(game);
+      game.addEntity(new Villager(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
   }
 }

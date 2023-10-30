@@ -7,6 +7,7 @@ import {Entity} from './entities/Entity.js';
 import {Player} from './entities/Player.js';
 import {Physics} from './physics/Physics.js';
 import {FollowCamera} from './camera/FollowCamera.js';
+import {Brain} from './Brain.js';
 
 export class Game {
   readonly input: Input;
@@ -15,18 +16,21 @@ export class Game {
   private readonly physics: Physics;
   readonly camera: Camera;
   readonly map: Map;
+  readonly brain: Brain;
   player?: Player;
 
-  constructor(MapClass: typeof Map, input: Input, stage: PIXI.Container, screenSize: Vector) {
+  constructor(input: Input, stage: PIXI.Container, screenSize: Vector, MapClass: typeof Map) {
     this.input = input;
     this.entities = [];
     this.stage = stage;
     this.physics = new Physics();
     this.camera = new FollowCamera(new Vector(), screenSize);
     this.map = new MapClass();
+    this.brain = new Brain;
     this.addEntity(this.physics);
     this.addEntity(this.camera);
     this.addEntity(this.map);
+    this.addEntity(this.brain);
   }
 
   addEntity(entity: Entity) {
