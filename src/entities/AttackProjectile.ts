@@ -9,21 +9,21 @@ export class AttackProjectile extends Entity {
   private readonly duration: Tick;
   private readonly damage: number;
 
-  constructor(layer: PhysicsLayer, position: Vector, velocity: Vector, duration: number, damage: number) {
-    super(true, new Physique(layer, position, new Vector(.05), velocity));
+  constructor(layer: PhysicsLayer, position: Vector, size: Vector, velocity: Vector, duration: number, damage: number) {
+    super(true, new Physique(layer, position, size, velocity));
     this.addSpriteAndAdjustSize('../resources/explosion.png');
     this.duration = new Tick(0, duration, -1, duration);
     this.damage = damage;
   }
 
   override update(game: Game) {
-    super.update(game);
-    this.duration.update();
-
     this.physique!.intersectingPhysiques.forEach(physique =>
       physique.owner!.life?.update(-this.damage));
 
+    this.duration.update();
     if (!this.duration.value)
       game.removeEntity(this);
+
+    super.update(game);
   }
 }

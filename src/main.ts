@@ -5,8 +5,8 @@ import {Game} from './Game.js';
 import {FlatPeaceMap} from './maps/FlatPeaceMap.js';
 
 const app = new PIXI.Application<HTMLCanvasElement>({
-  width: 1000,
-  height: 1000
+  width: 1400,
+  height: 1400
 });
 
 let input = new Input(app.view);

@@ -4,6 +4,7 @@ import {Game} from '../Game.js';
 import {Physique} from '../physics/Physique.js';
 import {Vector} from '../util/Vector.js';
 import {Tick} from '../util/Tick.js';
+import {Brain} from '../brain/Brain.js';
 
 export class Entity {
   readonly graphic?: Container;
@@ -11,13 +12,14 @@ export class Entity {
   readonly life?: Tick;
   protected flipped: boolean = false;
 
-  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined, life: Tick | undefined = undefined) {
+  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined, maxLife: number = 0) {
     if (hasGraphic)
       this.graphic = new PIXI.Container();
     this.physique = physique;
     if (this.physique)
       this.physique.owner = this;
-    this.life = life;
+    if (maxLife)
+      this.life = new Tick(0, maxLife, 0, maxLife);
   }
 
   protected async addSpriteAndAdjustSize(texturePath: string) {

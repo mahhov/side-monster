@@ -6,7 +6,7 @@ export class FollowCamera extends Camera {
   private zoom: Vector;
 
   constructor(worldOrigin: Vector, renderSize: Vector) {
-    super(worldOrigin, new Vector(1.5), renderSize);
+    super(worldOrigin, new Vector(3), renderSize);
     this.zoom = this.worldSize;
   }
 
@@ -21,7 +21,7 @@ export class FollowCamera extends Camera {
     let newCenter = game.player.physique!.position.add(mouseCenter);
     worldCenter = worldCenter.scale(panWeight).add(newCenter.scale(1 - panWeight));
 
-    this.zoom = this.zoom.scale(1 + .5 * game.input.mouseScroll).clamp(new Vector(.5), new Vector(4));
+    this.zoom = this.zoom.scale(1 + .5 * game.input.mouseScroll).clamp(new Vector(1), new Vector(5));
     this.worldSize = this.worldSize.scale(zoomWeight).add(this.zoom.scale(1 - zoomWeight));
     this.worldOrigin = worldCenter.subtract(this.worldSize.scale(.5));
   }
