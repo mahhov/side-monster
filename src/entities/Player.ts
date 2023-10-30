@@ -34,7 +34,7 @@ export class Player extends Entity {
     if (game.input.getKeyState('d').active)
       this.physique!.velocity.x += horizAcc;
     if (game.input.getKeyState('w').pressed && this.jumps && this.physique!.velocity.y > -jumpPower) {
-      this.physique!.velocity = this.physique!.velocity.setY(-jumpPower);
+      this.physique!.velocity.setY(-jumpPower);
       this.jumps--;
       if (this.physique!.grounded)
         this.physique!.velocity.x *= jumpHorizBoost;
@@ -45,7 +45,7 @@ export class Player extends Entity {
       this.physique!.velocity.y += hoverPower;
     if ((game.input.getKeyState(' ').pressed || game.input.getMouseState(MouseButton.LEFT).pressed) && this.attacks.value > 1) {
       this.attacks.update(-1);
-      let position = this.physique!.position.add(this.physique!.size.setY(0).scale(this.flipped ? -1 : 1));
+      let position = this.physique!.position.copy.add(this.physique!.size.copy.setY(0).scale(this.flipped ? -1 : 1));
       // let velocity = game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1);
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_PROJECTILE, position, new Vector(), 20));
     }

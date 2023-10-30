@@ -27,7 +27,7 @@ export class FlatPeaceMap extends Map {
   private addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {
     let pos = new Vector(left, top);
     let size = new Vector(width, height);
-    game.addEntity(new Tile(pos, size, Tile.grassTexturePath));
+    game.addEntity(new Tile(pos.copy, size, Tile.grassTexturePath));
     if (symmetric)
       game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size).subtract(new Vector(width, 0)), size, Tile.grassTexturePath));
   }

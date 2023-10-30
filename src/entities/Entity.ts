@@ -24,13 +24,13 @@ export class Entity {
     this.graphic!.addChild(sprite);
     // Shrink either width or height to match aspect ratio of texture.
     if (this.physique)
-      this.physique.size = this.physique.size.multiply(new Vector(texture.width, texture.height)).scale(1 / Math.max(texture.width, texture.height));
+      this.physique.size.multiply(new Vector(texture.width, texture.height)).scale(1 / Math.max(texture.width, texture.height));
   }
 
   update(game: Game) {
     if (this.graphic && this.physique) {
-      this.graphic.position = game.camera.xy(this.physique.position);
-      [this.graphic.width, this.graphic.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
+      this.graphic.position = game.camera.xy(this.physique.position.copy);
+      [this.graphic.width, this.graphic.height] = game.camera.wh(this.physique.size.copy).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
     }
   }
 }
