@@ -24,24 +24,18 @@ export type Line = [Vector, Vector];
 export class Rect {
   private readonly center: Vector;
   private readonly size: Vector;
-  topLeft_?: Vector;
-  bottomRight_?: Vector;
+  private cornerTopLeft_?: Vector;
+  private cornerTopRight_?: Vector;
+  private cornerBottomRight_?: Vector;
+  private cornerBottomLeft_?: Vector;
+  private lineLeft_?: Line;
+  private lineTop_?: Line;
+  private lineRight_?: Line;
+  private lineBottom_?: Line;
 
   constructor(center: Vector, size: Vector) {
     this.center = center;
     this.size = size;
-  }
-
-  get topLeft() {
-    return this.topLeft_ ||= this.center.subtract(this.size.scale(.5));
-  }
-
-  get bottomRight() {
-    return this.bottomRight_ ||= this.topLeft.add(this.size);
-  }
-
-  get array(): [number, number, number, number] {
-    return [...this.topLeft.array, ...this.bottomRight.array];
   }
 
   static getOppositeSide(side: Side): Side {
@@ -59,33 +53,29 @@ export class Rect {
     }
   }
 
-  getEdge(side: Side): number {
-    return this.array[side];
-  }
-
   getCorner(corner: Corner): Vector {
     switch (corner) {
       case Corner.TOP_LEFT:
-        return this.topLeft;
+        return this.cornerTopLeft_ ||= this.center.subtract(this.size.scale(.5));
       case Corner.TOP_RIGHT:
-        return this.topLeft.setX(this.bottomRight.x);
+        return this.cornerTopRight_ ||= this.getCorner(Corner.TOP_LEFT).setX(this.getCorner(Corner.BOTTOM_RIGHT).x);
       case Corner.BOTTOM_RIGHT:
-        return this.bottomRight;
+        return this.cornerBottomRight_ ||= this.getCorner(Corner.TOP_LEFT).add(this.size);
       case Corner.BOTTOM_LEFT:
-        return this.topLeft.setY(this.bottomRight.y);
+        return this.cornerBottomLeft_ ||= this.getCorner(Corner.TOP_LEFT).setY(this.getCorner(Corner.BOTTOM_RIGHT).y);
     }
   }
 
   getLine(side: Side): Line {
     switch (side) {
       case Side.LEFT:
-        return [this.getCorner(Corner.TOP_LEFT), this.getCorner(Corner.BOTTOM_LEFT)];
+        return this.lineLeft_ ||= [this.getCorner(Corner.TOP_LEFT), this.getCorner(Corner.BOTTOM_LEFT)];
       case Side.TOP:
-        return [this.getCorner(Corner.TOP_LEFT), this.getCorner(Corner.TOP_RIGHT)];
+        return this.lineTop_ ||= [this.getCorner(Corner.TOP_LEFT), this.getCorner(Corner.TOP_RIGHT)];
       case Side.RIGHT:
-        return [this.getCorner(Corner.TOP_RIGHT), this.getCorner(Corner.BOTTOM_RIGHT)];
+        return this.lineRight_ ||= [this.getCorner(Corner.TOP_RIGHT), this.getCorner(Corner.BOTTOM_RIGHT)];
       case Side.BOTTOM:
-        return [this.getCorner(Corner.BOTTOM_LEFT), this.getCorner(Corner.BOTTOM_RIGHT)];
+        return this.lineBottom_ ||= [this.getCorner(Corner.BOTTOM_LEFT), this.getCorner(Corner.BOTTOM_RIGHT)];
     }
   }
 }

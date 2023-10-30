@@ -1,6 +1,7 @@
 import {Vector} from '../util/Vector.js';
 import {Intersection} from './Intersection.js';
 import {PhysicsLayer} from './IntersectionMetadata.js';
+import {Rect} from './Rect.js';
 
 export enum GroundedType {
   FALSE,
@@ -15,6 +16,7 @@ export class Physique {
   velocity: Vector;
   grounded: GroundedType = GroundedType.FALSE;
   intersections: Intersection[] = [];
+  lastRect?: Rect;
 
   constructor(layer: PhysicsLayer, position: Vector = new Vector(), size: Vector = new Vector(), velocity = new Vector()) {
     this.layer = layer;

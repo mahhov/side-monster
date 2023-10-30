@@ -13,9 +13,14 @@ document.body.appendChild(app.view);
 let input = new Input(app.view);
 let game = new Game(FlatPeaceMap, input, app.stage, new Vector(app.view.width, app.view.height));
 
+let sum = 0, count = 0;
 app.ticker.add(delta => {
   game.update();
   input.update();
+
+  sum += delta;
+  count++;
+  // console.log(Math.round(delta * 100), Math.round(sum / count * 100));
 });
 
 // todo performance with 400 sprites is bad

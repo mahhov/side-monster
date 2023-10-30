@@ -95,11 +95,11 @@ export class Physics extends Entity {
   }
 
   private partiallyMoveEntity(layer: PhysicsLayer, physique: Physique, maxRatio: number): Intersection[] {
-    let rect = new Rect(physique.position, physique.size);
+    physique.lastRect ||= new Rect(physique.position, physique.size);
     let intersections: Intersection[] = [];
     [IntersectionInteraction.STOP, IntersectionInteraction.SLIDE].forEach(interaction => {
       layerInteractions[layer][interaction].forEach(layer2 => {
-        let intersections2 = this.findIntersectionOfMovingRectAndLayer(rect, physique.velocity, layer2, maxRatio, false);
+        let intersections2 = this.findIntersectionOfMovingRectAndLayer(physique.lastRect!, physique.velocity, layer2, maxRatio, false);
         if (intersections2.length) {
           intersections2[0].interaction = interaction;
           intersections = intersections2;
@@ -108,7 +108,7 @@ export class Physics extends Entity {
       });
     });
     layerInteractions[layer][IntersectionInteraction.NOTIFY_ONLY].forEach(layer2 => {
-      let intersections2 = this.findIntersectionOfMovingRectAndLayer(rect, physique.velocity, layer2, maxRatio, true);
+      let intersections2 = this.findIntersectionOfMovingRectAndLayer(physique.lastRect!, physique.velocity, layer2, maxRatio, true);
       intersections2.forEach(intersection => intersection.interaction = IntersectionInteraction.NOTIFY_ONLY);
       intersections.concat(intersections2);
     });
@@ -119,8 +119,8 @@ export class Physics extends Entity {
   private findIntersectionOfMovingRectAndLayer(rect: Rect, delta: Vector, layer: PhysicsLayer, maxRatio: number, wantAll: boolean): Intersection[] {
     let intersections: Intersection[] = [];
     this.physiques[layer].forEach(physique => {
-      let rect2 = new Rect(physique.position, physique.size);
-      let intersection = Physics.findIntersectionOfMovingRectAndRect(rect, delta, rect2, maxRatio);
+      physique.lastRect ||= new Rect(physique.position, physique.size);
+      let intersection = Physics.findIntersectionOfMovingRectAndRect(rect, delta, physique.lastRect, maxRatio);
       if (intersection) {
         intersection.physique = physique;
         if (wantAll)
@@ -136,6 +136,7 @@ export class Physics extends Entity {
 
   private moveEntity(physique: Physique, intersection: Intersection | undefined, maxRatio: number) {
     physique.position = physique.position.add(physique.velocity.scale(Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0)));
+    physique.lastRect = undefined;
     if (intersection?.interaction !== IntersectionInteraction.STOP && intersection?.interaction !== IntersectionInteraction.SLIDE)
       return;
     if (intersection.side === Side.BOTTOM)
