@@ -8,19 +8,32 @@ const app = new PIXI.Application<HTMLCanvasElement>({
   width: 1000,
   height: 1000
 });
-document.body.appendChild(app.view);
 
 let input = new Input(app.view);
 let game = new Game(FlatPeaceMap, input, app.stage, new Vector(app.view.width, app.view.height));
 
-let sum = 0, count = 0;
-app.ticker.add(delta => {
-  game.update();
-  input.update();
+let measure = () => {
+  let sum = 0, count = 0;
+  setInterval(() => {
+    let start = performance.now();
+    game.update();
+    input.update();
+    let passed = performance.now() - start;
+    sum += passed;
+    count++;
+    console.log(Math.round(passed), Math.round(sum / count));
+  }, 0);
+};
 
-  sum += delta;
-  count++;
-  // console.log(Math.round(delta * 100), Math.round(sum / count * 100));
-});
+let run = () => {
+  app.ticker.add(delta => {
+    document.body.appendChild(app.view);
+    game.update();
+    input.update();
+  });
+};
+
+run();
+// measure();
 
 // todo performance with 400 sprites is bad
