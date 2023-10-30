@@ -12,7 +12,7 @@ export class AttackProjectile extends Entity {
   constructor(layer: PhysicsLayer, position: Vector, size: Vector, velocity: Vector, duration: number, damage: number) {
     super(true, new Physique(layer, position, size, velocity));
     this.addSpriteAndAdjustSize('../../resources/explosion.png');
-    this.duration = new Tick(0, duration, -1, duration);
+    this.duration = Tick.countdown(duration);
     this.damage = damage;
   }
 

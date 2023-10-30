@@ -11,14 +11,14 @@ export class Entity {
   readonly life?: Tick;
   protected flipped: boolean = false;
 
-  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined, maxLife: number = 0) {
+  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0) {
     if (hasGraphic)
       this.graphic = new PIXI.Container();
     this.physique = physique;
     if (this.physique)
       this.physique.owner = this;
-    if (maxLife)
-      this.life = new Tick(0, maxLife, 0, maxLife);
+    if (life)
+      this.life = new Tick(0, life, 0, life);
   }
 
   protected async addSpriteAndAdjustSize(texturePath: string) {
@@ -33,11 +33,16 @@ export class Entity {
 
   update(game: Game) {
     if (this.life?.value === 0)
-      game.removeEntity(this);
+      this.death(game);
 
     if (this.graphic && this.physique) {
       this.graphic.position = game.camera.xy(this.physique.position);
       [this.graphic.width, this.graphic.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
     }
+  }
+
+  protected death(game: Game) {
+    /* override */
+    game.removeEntity(this);
   }
 }

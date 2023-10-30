@@ -13,6 +13,10 @@ export class Tick {
     this.value = initial;
   }
 
+  static countdown(amount: number) {
+    return new Tick(0, amount, -1, amount);
+  }
+
   update(delta = this.delta) {
     this.value = clamp(this.value + delta, this.min, this.max);
   }

@@ -18,6 +18,7 @@ export class Physics extends Entity {
     [PhysicsLayer.HOSTILE_PROJECTILE]: [],
     [PhysicsLayer.HOSTILE_STILL_PROJECTILE]: [],
     [PhysicsLayer.HOSTILE_UNIT]: [],
+    [PhysicsLayer.PARTICLE]: [],
   };
 
   private static findIntersectionOfStillRectAndRect(rect1: Rect, rect2: Rect): Intersection | undefined {
@@ -73,7 +74,6 @@ export class Physics extends Entity {
   update(game: Game) {
     // Clear intersectingPhysiques
     [
-      PhysicsLayer.PASSIVE,
       PhysicsLayer.FRIENDLY_PROJECTILE,
       PhysicsLayer.FRIENDLY_STILL_PROJECTILE,
       PhysicsLayer.FRIENDLY_UNIT,
@@ -108,6 +108,7 @@ export class Physics extends Entity {
       PhysicsLayer.FRIENDLY_UNIT,
       PhysicsLayer.HOSTILE_PROJECTILE,
       PhysicsLayer.HOSTILE_UNIT,
+      PhysicsLayer.PARTICLE,
     ].forEach(layer =>
       this.physiques[layer].forEach(physique => {
         if (Math.abs(physique.velocity.x) < epsilon)

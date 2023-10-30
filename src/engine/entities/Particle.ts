@@ -1,0 +1,24 @@
+import {Entity} from './Entity.js';
+import {Physique} from '../physics/Physique.js';
+import {Tick} from '../util/Tick.js';
+import {Game} from '../Game.js';
+import {Vector} from '../util/Vector.js';
+import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
+
+export class Particle extends Entity {
+  private readonly duration: Tick;
+
+  constructor(texturePath: string, position: Vector, size: Vector, velocity: Vector, duration: number) {
+    super(true, new Physique(PhysicsLayer.PARTICLE, position, size, velocity));
+    this.addSpriteAndAdjustSize(texturePath);
+    this.duration = Tick.countdown(duration);
+  }
+
+  override update(game: Game) {
+    this.duration.update();
+    if (!this.duration.value)
+      game.removeEntity(this);
+
+    super.update(game);
+  }
+}
