@@ -13,15 +13,14 @@ export class Player extends Entity {
   private jumps: number = this.maxJumps;
   private attacks = new Tick(0, 3, .05, 3);
 
+  private uiHealth = new PIXI.Graphics();
+
   constructor(position: Vector) {
     super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100);
     this.addSpriteAndAdjustSize('../../resources/man.png');
 
-    let graphics = new PIXI.Graphics();
-    graphics.beginFill(0xFFFF00);
-    graphics.lineStyle(5, 0xFF0000);
-    graphics.drawRect(0, 0, 300, 200);
-    this.uiGraphic!.addChild(graphics);
+    this.uiHealth = new PIXI.Graphics();
+    this.uiGraphic!.addChild(this.uiHealth);
   }
 
   override update(game: Game) {
@@ -55,6 +54,13 @@ export class Player extends Entity {
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, game.brain.inFront(this), new Vector(.1), new Vector(), 5, 1));
     }
 
+    this.uiHealth.clear();
+    this.uiHealth.beginFill(0x000000);
+    this.uiHealth.lineStyle(2, 0xFFFFFF);
+    let size = new Vector(.4, .02);
+    this.uiHealth.drawRect(...game.camera.uiXy(new Vector(.99).subtract(size)).array, ...game.camera.uiXy(size).array);
+    this.uiHealth.beginFill(0xFF0000);
+    this.uiHealth.drawRect(...game.camera.uiXy(new Vector(.99).subtract(size)).array, ...game.camera.uiXy(size.multiply(new Vector(this.life!.value / this.life!.max, 1))).array);
     super.update(game);
   }
 }

@@ -1,4 +1,5 @@
 import * as PIXI from 'pixi.js';
+import {GraphicsHolder} from '../GraphicsHolder.js';
 import {Brain} from './Brain.js';
 import {Camera} from './camera/Camera.js';
 import {FollowCamera} from './camera/FollowCamera.js';
@@ -11,8 +12,8 @@ import {Vector} from './util/Vector.js';
 
 export class Game {
   readonly input: Input;
+  private readonly graphicsHolder: GraphicsHolder;
   private entities: Entity[] = [];
-  private readonly stage: PIXI.Container;
   private readonly physics: Physics;
   readonly camera: Camera;
   readonly map: Map;
@@ -21,8 +22,8 @@ export class Game {
 
   constructor(input: Input, stage: PIXI.Container, screenSize: Vector, MapClass: typeof Map) {
     this.input = input;
+    this.graphicsHolder = new GraphicsHolder(stage);
     this.entities = [];
-    this.stage = stage;
     this.physics = new Physics();
     this.camera = new FollowCamera(new Vector(), screenSize);
     this.map = new MapClass();
@@ -35,10 +36,7 @@ export class Game {
 
   addEntity(entity: Entity) {
     this.entities.push(entity);
-    if (entity.graphic)
-      this.stage.addChild(entity.graphic);
-    if (entity.uiGraphic)
-      this.stage.addChild(entity.uiGraphic);
+    this.graphicsHolder.addEntity(entity);
     if (entity.physique)
       this.physics.addPhysique(entity.physique);
   }
@@ -52,10 +50,7 @@ export class Game {
     if (entity === this.player)
       this.player = undefined;
     this.entities = this.entities.filter(e => e !== entity);
-    if (entity.graphic)
-      this.stage.removeChild(entity.graphic);
-    if (entity.uiGraphic)
-      this.stage.removeChild(entity.uiGraphic);
+    this.graphicsHolder.removeEntity(entity);
     if (entity.physique)
       this.physics.removePhysique(entity.physique);
   }
