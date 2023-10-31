@@ -47,6 +47,8 @@ export class Game {
   }
 
   removeEntity(entity: Entity) {
+    if (entity === this.player)
+      this.player = undefined;
     this.entities = this.entities.filter(e => e !== entity);
     if (entity.graphic)
       this.stage.removeChild(entity.graphic);

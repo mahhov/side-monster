@@ -36,4 +36,15 @@ let run = () => {
 run();
 // measure();
 
-// todo performance with 400 sprites is bad
+// todo
+// extract common logic for villager and spearman into logic modules
+// blue blood on player death
+// heal on kill
+// spearman only approach if at least x delta away
+// villagers and spearman communicate
+// eat to heal which takes time
+// grappling hook
+// particles for jetpack
+// smash attack
+// more enemy types
+// brian to use last "seen" position

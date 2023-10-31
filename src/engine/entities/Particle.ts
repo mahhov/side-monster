@@ -18,12 +18,12 @@ export class Particle extends Entity {
   }
 
   override update(game: Game) {
-    this.duration.update();
     if (!this.duration.value)
       game.removeEntity(this);
     else
       this.physique!.size = this.maxSize.scale(this.duration.value / this.duration.max);
 
+    this.duration.update();
     super.update(game);
   }
 }

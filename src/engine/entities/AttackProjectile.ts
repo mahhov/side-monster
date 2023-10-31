@@ -17,13 +17,13 @@ export class AttackProjectile extends Entity {
   }
 
   override update(game: Game) {
-    this.physique!.intersectingPhysiques.forEach(physique =>
-      physique.owner!.life?.update(-this.damage));
-
-    this.duration.update();
     if (!this.duration.value)
       game.removeEntity(this);
+    else
+      this.physique!.intersectingPhysiques.forEach(physique =>
+        physique.owner!.life?.update(-this.damage));
 
+    this.duration.update();
     super.update(game);
   }
 }

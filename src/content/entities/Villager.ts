@@ -23,21 +23,24 @@ export class Villager extends Entity {
 
     if (playerDelta.magnitudeSqr < .2) {
       if (!this.fear.value)
-        game.addEntity(new Particle('../../resources/exclaim.png',
+        game.addEntity(new Particle('../../resources/fear.png',
           this.physique!.position.subtract(this.physique!.size.setX(0)),
-          new Vector(.03), new Vector(), 100));
+          new Vector(.05), new Vector(), 100));
       this.fear.update(Infinity);
     }
 
-    if (this.physique!.grounded)
+    if (this.physique!.grounded) {
+      let speed;
       if (this.fear.value) {
         this.flipped = playerDelta.x > 0;
-        this.physique!.velocity.x += .002 * (this.flipped ? -1 : 1);
+        speed = .002;
       } else {
         if (!this.physique!.velocity.x)
           this.flipped = !this.flipped;
-        this.physique!.velocity.x += .0002 * (this.flipped ? -1 : 1);
+        speed = .0002;
       }
+      this.physique!.velocity.x += speed * (this.flipped ? -1 : 1);
+    }
 
     super.update(game);
   }

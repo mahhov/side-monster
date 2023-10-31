@@ -9,7 +9,7 @@ export class Entity {
   readonly graphic?: Container;
   readonly physique?: Physique;
   readonly life?: Tick;
-  protected flipped: boolean = false;
+  flipped: boolean = false;
 
   constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0) {
     if (hasGraphic)

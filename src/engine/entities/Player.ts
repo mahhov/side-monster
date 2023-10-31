@@ -13,7 +13,7 @@ export class Player extends Entity {
   private attacks = new Tick(0, 3, .05, 3);
 
   constructor(position: Vector) {
-    super(true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)));
+    super(true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100);
     this.addSpriteAndAdjustSize('../../resources/man.png');
   }
 
@@ -44,9 +44,8 @@ export class Player extends Entity {
       this.physique!.velocity.y += hoverPower;
     if ((game.input.getKeyState(' ').pressed || game.input.getMouseState(MouseButton.LEFT).pressed) && this.attacks.value > 1) {
       this.attacks.update(-1);
-      let position = this.physique!.position.add(this.physique!.size.setY(0).scale(this.flipped ? -1 : 1));
       // let velocity = game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1);
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, position,new Vector(.1), new Vector(), 5, 1));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, game.brain.inFront(this), new Vector(.1), new Vector(), 5, 1));
     }
 
     super.update(game);

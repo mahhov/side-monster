@@ -5,6 +5,7 @@ import {Tile} from '../../engine/entities/Tile.js';
 import {Map} from '../../engine/maps/Map.js';
 import {rand} from '../../engine/util/util.js';
 import {Villager} from '../entities/Villager.js';
+import {Spearman} from '../entities/Spearman.js';
 
 export class FlatPeaceMap extends Map {
   static readonly size = 3;
@@ -22,11 +23,15 @@ export class FlatPeaceMap extends Map {
     this.addFloor(game, .15 * FlatPeaceMap.size, .35 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, true);
     this.addFloor(game, .35 * FlatPeaceMap.size, .65 * FlatPeaceMap.size, .3 * FlatPeaceMap.size, thickness, false);
     this.addFloor(game, .45 * FlatPeaceMap.size, .5 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, false);
+
+    this.addSpearman(game, 5);
   }
 
   override update(game: Game) {
-    if (this.timer % 200 === 50)
-      this.addVillager(game, this.timer / 100);
+    if (this.timer % 200 === 50) {
+      this.addVillager(game, (this.timer + 50) / 100);
+      this.addSpearman(game, (this.timer) / 500);
+    }
 
     super.update(game);
   }
@@ -40,7 +45,12 @@ export class FlatPeaceMap extends Map {
   }
 
   private addVillager(game: Game, count: number) {
-    [...Array(Math.ceil(count))].forEach(() =>
+    [...Array(Math.floor(count))].forEach(() =>
       game.addEntity(new Villager(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
+  }
+
+  private addSpearman(game: Game, count: number) {
+    [...Array(Math.floor(count))].forEach(() =>
+      game.addEntity(new Spearman(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
   }
 }
