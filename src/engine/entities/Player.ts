@@ -17,11 +17,19 @@ export class Player extends Entity {
   private uiHealth = new PIXI.Graphics();
 
   constructor(position: Vector) {
-    super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100);
+    super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100, Player.initBrain());
     this.addSpriteAndAdjustSize('../../resources/man.png');
 
     this.uiHealth = new PIXI.Graphics();
     this.uiGraphic!.addChild(this.uiHealth);
+  }
+
+  static initBrain() {
+    let brain = new Brain();
+    brain
+      .when(brain.death())
+      .then(brain.bleed(30, '../../resources/blue-blood.png'));
+    return brain;
   }
 
   override update(game: Game) {

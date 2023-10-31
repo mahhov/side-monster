@@ -37,7 +37,6 @@ run();
 // measure();
 
 // todo
-// blue blood on player death
 // heal on kill
 // spearman only approach if at least x delta away
 // villagers and spearman communicate

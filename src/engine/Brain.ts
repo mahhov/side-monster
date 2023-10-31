@@ -150,10 +150,10 @@ export class Brain {
       game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1));
   }
 
-  bleed(particleCount: number): Then {
+  bleed(particleCount: number, texturePath: string = '../../resources/blood.png'): Then {
     return (game, self) => {
       [...Array(particleCount)].forEach(() =>
-        game.addEntity(new Particle('../../resources/blood.png',
+        game.addEntity(new Particle(texturePath,
           self.physique!.position,
           new Vector(.01),
           new Vector(rand(-.001, .001), rand(-.001, .001)), 300)));
