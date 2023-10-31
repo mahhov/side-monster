@@ -71,7 +71,7 @@ export class Physics extends Entity {
     this.physiques[physique.layer] = this.physiques[physique.layer].filter(p => p !== physique);
   }
 
-  update(game: Game) {
+  override update(game: Game) {
     // Clear intersectingPhysiques
     [
       PhysicsLayer.FRIENDLY_PROJECTILE,

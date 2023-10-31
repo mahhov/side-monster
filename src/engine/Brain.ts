@@ -1,15 +1,146 @@
+import {AttackProjectile} from './entities/AttackProjectile.js';
 import {Entity} from './entities/Entity.js';
+import {Particle} from './entities/Particle.js';
 import {Game} from './Game.js';
+import {PhysicsLayer} from './physics/IntersectionMetadata.js';
+import {GroundedType} from './physics/Physique.js';
+import {Tick} from './util/Tick.js';
 import {Vector} from './util/Vector.js';
 
-export class Brain extends Entity {
-  playerDelta(game: Game, entity: Entity) {
-    if (!game.player)
-      return new Vector(Infinity);
-    return game.player.physique!.position.subtract(entity.physique!.position);
+type EntityFetcher = (game: Game) => Entity | undefined;
+type When = (game: Game, self: Entity) => boolean;
+type Then = (game: Game, self: Entity) => void;
+
+class Rule {
+  private whens: When[] = [];
+  private thens: Then[] = [];
+
+  when(when: When) {
+    this.whens.push(when);
+    return this;
   }
 
-  inFront(entity: Entity): Vector {
-    return entity.physique!.position.add(entity.physique!.size.setY(0).scale(entity.flipped ? -1 : 1));
+  then(then: Then) {
+    this.thens.push(then);
+    return this;
+  }
+
+  run(game: Game, self: Entity) {
+    if (this.whens.every(when => when(game, self)))
+      this.thens.forEach(then => then(game, self));
+  }
+}
+
+export class Brain {
+  private rules: Rule[] = [];
+  private stateChanged: boolean = false;
+  private state: string = '';
+  private stateTimer?: Tick = undefined;
+
+  // helpers
+
+  static deltaFrom(entityFetcher: EntityFetcher, game: Game, self: Entity): Vector {
+    let entity = entityFetcher(game);
+    return entity ? entity.physique!.position.subtract(self!.physique!.position) : new Vector(Infinity);
+  }
+
+  static inFront(self: Entity) {
+    return self.physique!.position.add(self.physique!.size.setY(0).scale(self.flipped ? -1 : 1));
+  }
+
+  // core
+
+  when(when: When) {
+    let rule = new Rule();
+    this.rules.push(rule);
+    return rule.when(when);
+  }
+
+  then(then: Then) {
+    let rule = new Rule();
+    this.rules.push(rule);
+    return rule.then(then);
+  }
+
+  run(game: Game, self: Entity) {
+    this.rules.forEach(rule => rule.run(game, self));
+    this.stateChanged = false;
+    if (this.stateTimer) {
+      this.stateTimer.update();
+      if (!this.stateTimer.value) {
+        this.stateChanged = true;
+        this.state = '';
+        this.stateTimer = undefined;
+      }
+    }
+  }
+
+  // EntityFetchers
+
+  player(): EntityFetcher {
+    return game =>
+      game.player;
+  }
+
+  // Whens
+
+  near(entityFetcher: EntityFetcher, distance: number): When {
+    return (game, self) =>
+      Brain.deltaFrom(entityFetcher, game, self).magnitudeSqr < distance;
+  }
+
+  stateChange(state: string): When {
+    return (game, self) =>
+      this.stateChanged && this.state === state;
+  }
+
+
+  isState(state: string): When {
+    return (game, self) => this.state === state;
+  }
+
+  isGrounded(): When {
+    return (game, self) =>
+      self.physique!.grounded !== GroundedType.FALSE;
+  }
+
+  // Thens
+
+  setStateWithTimer(state: string, duration: number): Then {
+    return (game, self) => {
+      if (this.state !== state)
+        this.stateChanged = true;
+      this.state = state;
+      this.stateTimer = Tick.countdown(duration);
+    };
+  }
+
+  emote(texturePath: string): Then {
+    return (game, self) =>
+      game.addEntity(new Particle(texturePath,
+        self.physique!.position.subtract(self.physique!.size.setX(0)),
+        new Vector(.05), new Vector(), 100));
+  }
+
+  face(entityFetcher: EntityFetcher, towards: boolean): Then {
+    return (game, self) =>
+      self.flipped = Brain.deltaFrom(entityFetcher, game, self).x > 0 !== towards;
+  }
+
+  walk(speed: number): Then {
+    return (game, self) =>
+      self.physique!.velocity.x += speed * (self.flipped ? -1 : 1);
+  }
+
+  turnOnCollision(): Then {
+    return (game, self) => {
+      if (!self.physique!.velocity.x)
+        self.flipped = !self.flipped;
+    };
+  }
+
+  attack(): Then {
+    return (game, self) =>
+      game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1));
   }
 }

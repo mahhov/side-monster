@@ -1,46 +1,44 @@
-import {AttackProjectile} from '../../engine/entities/AttackProjectile.js';
+import {Brain} from '../../engine/Brain.js';
 import {Entity} from '../../engine/entities/Entity.js';
 import {Particle} from '../../engine/entities/Particle.js';
 import {Game} from '../../engine/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
-import {Tick} from '../../engine/util/Tick.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 
 export class Spearman extends Entity {
-  private detect: Tick;
+  private brain?: Brain;
 
   constructor(position: Vector) {
     super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1);
     this.addSpriteAndAdjustSize('../../resources/spearman.png');
-    this.detect = new Tick(0, 100, -1, 0);
   }
 
-  update(game: Game) {
-    this.detect.update();
+  static initBrain(game: Game) {
+    let brain = new Brain();
+    brain
+      .when(brain.near(brain.player(), .2))
+      .then(brain.setStateWithTimer('hold', 100));
+    brain
+      .when(brain.stateChange('hold'))
+      .then(brain.emote('../../resources/exclaim.png'))
+      .then(brain.face(brain.player(), true));
+    brain
+      .when(brain.isState('hold'))
+      .when(brain.isGrounded())
+      .then(brain.attack())
+      .then(brain.walk(.0001));
+    brain
+      .when(brain.isState(''))
+      .then(brain.turnOnCollision())
+      .then(brain.walk(.0001));
+    return brain;
+  }
 
-    let playerDelta = game.brain.playerDelta(game, this);
-
-    if (playerDelta.magnitudeSqr < .2) {
-      if (!this.detect.value)
-        game.addEntity(new Particle('../../resources/exclaim.png',
-          this.physique!.position.subtract(this.physique!.size.setX(0)),
-          new Vector(.05), new Vector(), 100));
-      this.detect.update(Infinity);
-    }
-
-    if (this.physique!.grounded) {
-      if (this.detect.value) {
-        this.flipped = playerDelta.x < 0;
-        game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, game.brain.inFront(this), new Vector(.1), new Vector(), 1, 1));
-      } else {
-        if (!this.physique!.velocity.x)
-          this.flipped = !this.flipped;
-      }
-      this.physique!.velocity.x += .0001 * (this.flipped ? -1 : 1);
-    }
-
+  override update(game: Game) {
+    this.brain ||= Spearman.initBrain(game);
+    this.brain.run(game, this);
     super.update(game);
   }
 

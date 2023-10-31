@@ -37,7 +37,6 @@ run();
 // measure();
 
 // todo
-// extract common logic for villager and spearman into logic modules
 // blue blood on player death
 // heal on kill
 // spearman only approach if at least x delta away

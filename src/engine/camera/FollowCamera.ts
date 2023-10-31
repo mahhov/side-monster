@@ -10,7 +10,7 @@ export class FollowCamera extends Camera {
     this.zoom = this.worldSize;
   }
 
-  update(game: Game) {
+  override update(game: Game) {
     if (!game.player)
       return;
 

@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "strict": true,
+    "noImplicitOverride": true,
     "target": "ESNext",
     "module": "ESNext",
     "lib": [
@@ -11,5 +12,5 @@
     "esModuleInterop": true,
     "outDir": "lib",
     "sourceMap": true
-  },
+  }
 }

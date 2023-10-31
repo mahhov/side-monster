@@ -1,4 +1,5 @@
 import * as PIXI from 'pixi.js';
+import {Brain} from '../Brain.js';
 import {Game} from '../Game.js';
 import {MouseButton} from '../input/Input.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
@@ -51,7 +52,7 @@ export class Player extends Entity {
     if ((game.input.getKeyState(' ').pressed || game.input.getMouseState(MouseButton.LEFT).pressed) && this.attacks.value > 1) {
       this.attacks.update(-1);
       // let velocity = game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1);
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, game.brain.inFront(this), new Vector(.1), new Vector(), 5, 1));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, Brain.inFront(this), new Vector(.1), new Vector(), 5, 1));
     }
 
     this.uiHealth.clear();

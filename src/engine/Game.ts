@@ -1,6 +1,5 @@
 import * as PIXI from 'pixi.js';
 import {GraphicsHolder} from '../GraphicsHolder.js';
-import {Brain} from './Brain.js';
 import {Camera} from './camera/Camera.js';
 import {FollowCamera} from './camera/FollowCamera.js';
 import {Entity} from './entities/Entity.js';
@@ -17,7 +16,6 @@ export class Game {
   private readonly physics: Physics;
   readonly camera: Camera;
   readonly map: Map;
-  readonly brain: Brain;
   player?: Player;
 
   constructor(input: Input, stage: PIXI.Container, screenSize: Vector, MapClass: typeof Map) {
@@ -27,11 +25,9 @@ export class Game {
     this.physics = new Physics();
     this.camera = new FollowCamera(new Vector(), screenSize);
     this.map = new MapClass();
-    this.brain = new Brain;
     this.addEntity(this.physics);
     this.addEntity(this.camera);
     this.addEntity(this.map);
-    this.addEntity(this.brain);
   }
 
   addEntity(entity: Entity) {

@@ -24,6 +24,7 @@ export class FlatPeaceMap extends Map {
     this.addFloor(game, .35 * FlatPeaceMap.size, .65 * FlatPeaceMap.size, .3 * FlatPeaceMap.size, thickness, false);
     this.addFloor(game, .45 * FlatPeaceMap.size, .5 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, false);
 
+    this.addVillager(game, 5);
     this.addSpearman(game, 5);
   }
 
