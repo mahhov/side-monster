@@ -1,7 +1,7 @@
-import {Input} from '../engine/input/Input.js';
 import * as PIXI from 'pixi.js';
-import {Vector} from '../engine/util/Vector.js';
 import {Game} from '../engine/Game.js';
+import {Input} from '../engine/input/Input.js';
+import {Vector} from '../engine/util/Vector.js';
 import {FlatPeaceMap} from './maps/FlatPeaceMap.js';
 
 const app = new PIXI.Application<HTMLCanvasElement>({
