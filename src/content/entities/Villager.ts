@@ -8,14 +8,12 @@ import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 
 export class Villager extends Entity {
-  private brain?: Brain;
-
   constructor(position: Vector) {
-    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1);
+    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, Villager.initBrain());
     this.addSpriteAndAdjustSize('../../resources/villager.png');
   }
 
-  static initBrain(game: Game) {
+  static initBrain() {
     let brain = new Brain();
     brain
       .when(brain.near(brain.player(), .2))
@@ -32,21 +30,9 @@ export class Villager extends Entity {
       .when(brain.isState(''))
       .then(brain.turnOnCollision())
       .then(brain.walk(.0002));
+    brain
+      .when(brain.death())
+      .then(brain.bleed(3));
     return brain;
-  }
-
-  override update(game: Game) {
-    this.brain ||= Villager.initBrain(game);
-    this.brain.run(game, this);
-    super.update(game);
-  }
-
-  protected override death(game: Game) {
-    [...Array(3)].forEach(() =>
-      game.addEntity(new Particle('../../resources/blood.png',
-        this.physique!.position,
-        new Vector(.01),
-        new Vector(rand(-.001, .001), rand(-.001, .001)), 300)));
-    super.death(game);
   }
 }

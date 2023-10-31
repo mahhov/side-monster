@@ -1,5 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {Container} from 'pixi.js';
+import {Brain} from '../Brain.js';
 import {Game} from '../Game.js';
 import {Physique} from '../physics/Physique.js';
 import {Tick} from '../util/Tick.js';
@@ -10,9 +11,10 @@ export class Entity {
   readonly uiGraphic?: Container;
   readonly physique?: Physique;
   readonly life?: Tick;
+  readonly brain?: Brain;
   flipped: boolean = false;
 
-  constructor(hasGraphic: boolean = false, hasUiGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0) {
+  constructor(hasGraphic: boolean = false, hasUiGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0, brain: Brain | undefined = undefined) {
     if (hasGraphic)
       this.graphic = new PIXI.Container();
     if (hasUiGraphic)
@@ -22,6 +24,7 @@ export class Entity {
       this.physique.owner = this;
     if (life)
       this.life = new Tick(0, life, 0, life);
+    this.brain = brain;
   }
 
   protected async addSpriteAndAdjustSize(texturePath: string) {
@@ -35,17 +38,15 @@ export class Entity {
   }
 
   update(game: Game) {
-    if (this.life?.value === 0)
-      this.death(game);
+    if (this.brain)
+      this.brain.run(game, this);
 
-    if (this.graphic && this.physique) {
+    if (this.life?.value === 0)
+      game.removeEntity(this);
+
+    else if (this.graphic && this.physique) {
       this.graphic.position = game.camera.xy(this.physique.position);
       [this.graphic.width, this.graphic.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
     }
-  }
-
-  protected death(game: Game) {
-    /* override */
-    game.removeEntity(this);
   }
 }

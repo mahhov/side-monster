@@ -5,6 +5,7 @@ import {Game} from './Game.js';
 import {PhysicsLayer} from './physics/IntersectionMetadata.js';
 import {GroundedType} from './physics/Physique.js';
 import {Tick} from './util/Tick.js';
+import {rand} from './util/util.js';
 import {Vector} from './util/Vector.js';
 
 type EntityFetcher = (game: Game) => Entity | undefined;
@@ -104,6 +105,11 @@ export class Brain {
       self.physique!.grounded !== GroundedType.FALSE;
   }
 
+  death(): When {
+    return (game, self) =>
+      !self.life!.value;
+  }
+
   // Thens
 
   setStateWithTimer(state: string, duration: number): Then {
@@ -142,5 +148,15 @@ export class Brain {
   attack(): Then {
     return (game, self) =>
       game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1));
+  }
+
+  bleed(particleCount: number): Then {
+    return (game, self) => {
+      [...Array(particleCount)].forEach(() =>
+        game.addEntity(new Particle('../../resources/blood.png',
+          self.physique!.position,
+          new Vector(.01),
+          new Vector(rand(-.001, .001), rand(-.001, .001)), 300)));
+    };
   }
 }

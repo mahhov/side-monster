@@ -5,9 +5,11 @@ import {MouseButton} from '../input/Input.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
 import {Tick} from '../util/Tick.js';
+import {rand} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {AttackProjectile} from './AttackProjectile.js';
 import {Entity} from './Entity.js';
+import {Particle} from './Particle.js';
 
 export class Player extends Entity {
   private readonly maxJumps: number = 3;
