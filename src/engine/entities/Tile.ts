@@ -1,7 +1,7 @@
-import {Vector} from '../util/Vector.js';
-import {Entity} from './Entity.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
+import {Vector} from '../util/Vector.js';
+import {Entity} from './Entity.js';
 
 export class Tile extends Entity {
   static readonly grassTexturePath = '../../resources/green.png';

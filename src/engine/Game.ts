@@ -1,13 +1,13 @@
-import {Camera} from './camera/Camera.js';
-import {Input} from './input/Input.js';
-import {Map} from './maps/Map.js';
 import * as PIXI from 'pixi.js';
-import {Vector} from './util/Vector.js';
+import {Brain} from './Brain.js';
+import {Camera} from './camera/Camera.js';
+import {FollowCamera} from './camera/FollowCamera.js';
 import {Entity} from './entities/Entity.js';
 import {Player} from './entities/Player.js';
+import {Input} from './input/Input.js';
+import {Map} from './maps/Map.js';
 import {Physics} from './physics/Physics.js';
-import {FollowCamera} from './camera/FollowCamera.js';
-import {Brain} from './Brain.js';
+import {Vector} from './util/Vector.js';
 
 export class Game {
   readonly input: Input;

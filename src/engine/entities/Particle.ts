@@ -1,9 +1,9 @@
-import {Entity} from './Entity.js';
+import {Game} from '../Game.js';
+import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
 import {Tick} from '../util/Tick.js';
-import {Game} from '../Game.js';
 import {Vector} from '../util/Vector.js';
-import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
+import {Entity} from './Entity.js';
 
 export class Particle extends Entity {
   private maxSize: Vector;

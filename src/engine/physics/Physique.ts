@@ -1,7 +1,7 @@
+import {Entity} from '../entities/Entity.js';
 import {Vector} from '../util/Vector.js';
 import {PhysicsLayer} from './IntersectionMetadata.js';
 import {Rect} from './Rect.js';
-import {Entity} from '../entities/Entity.js';
 
 export enum GroundedType {
   FALSE,

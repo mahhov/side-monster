@@ -1,11 +1,11 @@
 import {Entity} from '../../engine/entities/Entity.js';
-import {Vector} from '../../engine/util/Vector.js';
-import {Physique} from '../../engine/physics/Physique.js';
+import {Particle} from '../../engine/entities/Particle.js';
 import {Game} from '../../engine/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
+import {Physique} from '../../engine/physics/Physique.js';
 import {Tick} from '../../engine/util/Tick.js';
-import {Particle} from '../../engine/entities/Particle.js';
 import {rand} from '../../engine/util/util.js';
+import {Vector} from '../../engine/util/Vector.js';
 
 export class Villager extends Entity {
   private fear: Tick;

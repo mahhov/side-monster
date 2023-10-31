@@ -1,5 +1,5 @@
-import {Vector} from '../util/Vector.js';
 import {Entity} from '../entities/Entity.js';
+import {Vector} from '../util/Vector.js';
 
 export class Camera extends Entity {
   protected worldOrigin: Vector;

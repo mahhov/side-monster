@@ -1,6 +1,6 @@
-import {Camera} from './Camera.js';
 import {Game} from '../Game.js';
 import {Vector} from '../util/Vector.js';
+import {Camera} from './Camera.js';
 
 export class FollowCamera extends Camera {
   private zoom: Vector;

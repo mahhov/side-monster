@@ -1,11 +1,11 @@
-import {Game} from '../../engine/Game.js';
 import {Player} from '../../engine/entities/Player.js';
-import {Vector} from '../../engine/util/Vector.js';
 import {Tile} from '../../engine/entities/Tile.js';
+import {Game} from '../../engine/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {rand} from '../../engine/util/util.js';
-import {Villager} from '../entities/Villager.js';
+import {Vector} from '../../engine/util/Vector.js';
 import {Spearman} from '../entities/Spearman.js';
+import {Villager} from '../entities/Villager.js';
 
 export class FlatPeaceMap extends Map {
   static readonly size = 3;

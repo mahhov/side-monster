@@ -2,8 +2,8 @@ import * as PIXI from 'pixi.js';
 import {Container} from 'pixi.js';
 import {Game} from '../Game.js';
 import {Physique} from '../physics/Physique.js';
-import {Vector} from '../util/Vector.js';
 import {Tick} from '../util/Tick.js';
+import {Vector} from '../util/Vector.js';
 
 export class Entity {
   readonly graphic?: Container;

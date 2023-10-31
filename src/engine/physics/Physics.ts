@@ -1,11 +1,11 @@
 import {Entity} from '../entities/Entity.js';
 import {Game} from '../Game.js';
-import {Vector} from '../util/Vector.js';
-import {Line, Orientation, Rect, Side} from './Rect.js';
 import {epsilon} from '../util/util.js';
-import {IntersectionInteraction, layerInteractions, PhysicsLayer} from './IntersectionMetadata.js';
+import {Vector} from '../util/Vector.js';
 import {Intersection} from './Intersection.js';
+import {IntersectionInteraction, layerInteractions, PhysicsLayer} from './IntersectionMetadata.js';
 import {GroundedType, Physique} from './Physique.js';
+import {Line, Orientation, Rect, Side} from './Rect.js';
 
 type Xy = 'x' | 'y';
 

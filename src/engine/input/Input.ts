@@ -1,5 +1,5 @@
-import {State} from './State.js';
 import {Vector} from '../util/Vector.js';
+import {State} from './State.js';
 
 export enum MouseButton {
   LEFT,

@@ -1,6 +1,6 @@
-import {Side} from './Rect.js';
 import {IntersectionInteraction} from './IntersectionMetadata.js';
 import {Physique} from './Physique.js';
+import {Side} from './Rect.js';
 
 export class Intersection {
   readonly ratio: number;
