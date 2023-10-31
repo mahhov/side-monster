@@ -1,11 +1,12 @@
-import {Vector} from '../util/Vector.js';
+import * as PIXI from 'pixi.js';
 import {Game} from '../Game.js';
 import {MouseButton} from '../input/Input.js';
-import {Tick} from '../util/Tick.js';
-import {AttackProjectile} from './AttackProjectile.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
-import {Entity} from './Entity.js';
 import {Physique} from '../physics/Physique.js';
+import {Tick} from '../util/Tick.js';
+import {Vector} from '../util/Vector.js';
+import {AttackProjectile} from './AttackProjectile.js';
+import {Entity} from './Entity.js';
 
 export class Player extends Entity {
   private readonly maxJumps: number = 3;
@@ -13,8 +14,14 @@ export class Player extends Entity {
   private attacks = new Tick(0, 3, .05, 3);
 
   constructor(position: Vector) {
-    super(true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100);
+    super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100);
     this.addSpriteAndAdjustSize('../../resources/man.png');
+
+    let graphics = new PIXI.Graphics();
+    graphics.beginFill(0xFFFF00);
+    graphics.lineStyle(5, 0xFF0000);
+    graphics.drawRect(0, 0, 300, 200);
+    this.uiGraphic!.addChild(graphics);
   }
 
   override update(game: Game) {

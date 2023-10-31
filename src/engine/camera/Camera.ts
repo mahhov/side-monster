@@ -32,4 +32,12 @@ export class Camera extends Entity {
   invWh(v: Vector): Vector {
     return v.transformScale(this.renderSize, this.worldSize);
   };
+
+  uiXy(v: Vector) {
+    return v.transform(new Vector(), new Vector(1), new Vector(), this.renderSize);
+  }
+
+  uiWh(v: Vector) {
+    return v.transformScale(new Vector(1), this.renderSize);
+  }
 }

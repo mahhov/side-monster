@@ -11,7 +11,7 @@ export class Villager extends Entity {
   private fear: Tick;
 
   constructor(position: Vector) {
-    super(true, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1);
+    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1);
     this.addSpriteAndAdjustSize('../../resources/villager.png');
     this.fear = new Tick(0, 100, -1, 0);
   }

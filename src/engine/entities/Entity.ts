@@ -7,13 +7,16 @@ import {Tick} from '../util/Tick.js';
 
 export class Entity {
   readonly graphic?: Container;
+  readonly uiGraphic?: Container;
   readonly physique?: Physique;
   readonly life?: Tick;
   flipped: boolean = false;
 
-  constructor(hasGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0) {
+  constructor(hasGraphic: boolean = false, hasUiGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0) {
     if (hasGraphic)
       this.graphic = new PIXI.Container();
+    if (hasUiGraphic)
+      this.uiGraphic = new PIXI.Container();
     this.physique = physique;
     if (this.physique)
       this.physique.owner = this;

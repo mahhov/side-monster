@@ -10,7 +10,7 @@ export class Particle extends Entity {
   private readonly duration: Tick;
 
   constructor(texturePath: string, position: Vector, size: Vector, velocity: Vector, duration: number) {
-    super(true, new Physique(PhysicsLayer.PARTICLE, position, size, velocity));
+    super(true, false, new Physique(PhysicsLayer.PARTICLE, position, size, velocity));
     this.maxSize = size;
     this.addSpriteAndAdjustSize(texturePath).then(() =>
       this.maxSize = this.physique!.size);

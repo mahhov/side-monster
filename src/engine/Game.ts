@@ -37,6 +37,8 @@ export class Game {
     this.entities.push(entity);
     if (entity.graphic)
       this.stage.addChild(entity.graphic);
+    if (entity.uiGraphic)
+      this.stage.addChild(entity.uiGraphic);
     if (entity.physique)
       this.physics.addPhysique(entity.physique);
   }
@@ -52,6 +54,8 @@ export class Game {
     this.entities = this.entities.filter(e => e !== entity);
     if (entity.graphic)
       this.stage.removeChild(entity.graphic);
+    if (entity.uiGraphic)
+      this.stage.removeChild(entity.uiGraphic);
     if (entity.physique)
       this.physics.removePhysique(entity.physique);
   }
