@@ -13,6 +13,9 @@ export class Spearman extends Entity {
   static initBrain() {
     let brain = new Brain();
     brain
+      .then(brain.gravity())
+      .then(brain.friction());
+    brain
       .when(brain.isState(''))
       .when(brain.near(brain.player(), .2))
       .then(brain.setStateWithTimer('attack', 100));

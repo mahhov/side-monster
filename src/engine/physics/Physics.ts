@@ -84,22 +84,6 @@ export class Physics extends Entity {
       PhysicsLayer.NEUTRAL_PROJECTILE,
     ].forEach(layer => this.physiques[layer].forEach(physique => physique.intersectingPhysiques = []));
 
-    // todo move gravity and friciton to brain
-    // Gravity & friction
-    [
-      PhysicsLayer.FRIENDLY_UNIT,
-      PhysicsLayer.HOSTILE_UNIT,
-    ].forEach(layer =>
-      this.physiques[layer].forEach(physique =>
-        physique.velocity = physique.velocity.add(new Vector(0, .0015)).scale(physique.grounded ? .9 : .99)));
-
-    // Friction only
-    [
-      PhysicsLayer.PARTICLE,
-    ].forEach(layer =>
-      this.physiques[layer].forEach(physique =>
-        physique.velocity = physique.velocity.scale(.98)));
-
     // Check still positions of projectiles
     [
       PhysicsLayer.FRIENDLY_STILL_PROJECTILE,
@@ -117,6 +101,7 @@ export class Physics extends Entity {
       PhysicsLayer.HOSTILE_PROJECTILE,
       PhysicsLayer.HOSTILE_UNIT,
       PhysicsLayer.NEUTRAL_PROJECTILE,
+      PhysicsLayer.PARTICLE,
     ].forEach(layer =>
       this.physiques[layer].forEach(physique => {
         if (Math.abs(physique.velocity.x) < epsilon)

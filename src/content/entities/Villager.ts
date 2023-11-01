@@ -13,6 +13,9 @@ export class Villager extends Entity {
   static initBrain() {
     let brain = new Brain();
     brain
+      .then(brain.gravity())
+      .then(brain.friction());
+    brain
       .when(brain.near(brain.player(), .2))
       .then(brain.setStateWithTimer('fear', 100));
     brain

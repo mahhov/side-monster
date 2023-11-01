@@ -158,6 +158,16 @@ export class Brain {
     };
   }
 
+  gravity(fg: number = .0015): Then {
+    return (game, self) =>
+      self.physique!.velocity.y += fg;
+  }
+
+  friction(groundedFk: number = .9, fk: number = .99): Then {
+    return (game, self) =>
+      self.physique!.velocity = self.physique!.velocity.scale(self.physique!.grounded ? groundedFk : fk);
+  }
+
   face(entityFetcher: EntityFetcher, towards: boolean): Then {
     return (game, self) =>
       self.flipped = Brain.deltaFrom(entityFetcher, game, self).x > 0 !== towards;

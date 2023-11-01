@@ -31,6 +31,9 @@ export class Player extends Entity {
   static initBrain() {
     let brain = new Brain();
     brain
+      .then(brain.gravity())
+      .then(brain.friction());
+    brain
       .when(brain.death())
       .then(brain.emitParticle(30, '../../resources/blue-blood.png'));
     return brain;

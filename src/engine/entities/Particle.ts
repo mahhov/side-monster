@@ -17,6 +17,8 @@ export class Particle extends Entity {
   static initBrain(duration: number) {
     let brain = new Brain();
     brain
+      .then(brain.friction(0, .98));
+    brain
       .when(brain.delay(duration))
       .then(brain.removeSelf());
     brain
