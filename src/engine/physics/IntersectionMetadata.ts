@@ -6,6 +6,7 @@ export enum PhysicsLayer {
   HOSTILE_PROJECTILE,        // intersects with friendly units and passives
   HOSTILE_STILL_PROJECTILE,  // intersects with friendly units and passives
   HOSTILE_UNIT,              // intersects with friendly units, hostile units, friendly projectiles, and passives
+  NEUTRAL_PROJECTILE,
   PARTICLE,
 }
 
@@ -50,6 +51,11 @@ export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteract
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [PhysicsLayer.PASSIVE, PhysicsLayer.FRIENDLY_UNIT],
     [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.FRIENDLY_PROJECTILE],
+  },
+  [PhysicsLayer.NEUTRAL_PROJECTILE]: {
+    [IntersectionInteraction.STOP]: [PhysicsLayer.PASSIVE],
+    [IntersectionInteraction.SLIDE]: [],
+    [IntersectionInteraction.NOTIFY_ONLY]: [],
   },
   [PhysicsLayer.PARTICLE]: {
     [IntersectionInteraction.STOP]: [],

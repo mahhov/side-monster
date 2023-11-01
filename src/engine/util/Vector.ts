@@ -29,6 +29,10 @@ export class Vector {
     return this.scale(1 / this.magnitude);
   }
 
+  get zero() {
+    return !this.x && !this.y;
+  }
+
   setX(x: number) {
     return new Vector(x, this.y);
   }

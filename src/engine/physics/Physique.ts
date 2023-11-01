@@ -16,6 +16,7 @@ export class Physique {
   private size_: Vector;
   velocity: Vector;
   grounded: GroundedType = GroundedType.FALSE;
+  climbing: boolean = false;
   intersectingPhysiques: Physique[] = [];
   rect_?: Rect;
 

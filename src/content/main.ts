@@ -41,8 +41,6 @@ run();
 // spearman only approach if at least x delta away
 // villagers and spearman communicate
 // eat to heal which takes time
-// grappling hook
-// particles for jetpack
 // smash attack
 // more enemy types
 // brian to use last "seen" position

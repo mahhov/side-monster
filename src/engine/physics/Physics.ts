@@ -18,6 +18,7 @@ export class Physics extends Entity {
     [PhysicsLayer.HOSTILE_PROJECTILE]: [],
     [PhysicsLayer.HOSTILE_STILL_PROJECTILE]: [],
     [PhysicsLayer.HOSTILE_UNIT]: [],
+    [PhysicsLayer.NEUTRAL_PROJECTILE]: [],
     [PhysicsLayer.PARTICLE]: [],
   };
 
@@ -80,6 +81,7 @@ export class Physics extends Entity {
       PhysicsLayer.HOSTILE_PROJECTILE,
       PhysicsLayer.HOSTILE_STILL_PROJECTILE,
       PhysicsLayer.HOSTILE_UNIT,
+      PhysicsLayer.NEUTRAL_PROJECTILE,
     ].forEach(layer => this.physiques[layer].forEach(physique => physique.intersectingPhysiques = []));
 
     // Gravity & friction
@@ -90,16 +92,21 @@ export class Physics extends Entity {
       this.physiques[layer].forEach(physique =>
         physique.velocity = physique.velocity.add(new Vector(0, .0015)).scale(physique.grounded ? .9 : .99)));
 
+    // Friction only
+    [
+      PhysicsLayer.PARTICLE,
+    ].forEach(layer =>
+      this.physiques[layer].forEach(physique =>
+        physique.velocity = physique.velocity.scale(.98)));
+
     // Check still positions of projectiles
     [
       PhysicsLayer.FRIENDLY_STILL_PROJECTILE,
       PhysicsLayer.HOSTILE_STILL_PROJECTILE,
     ].forEach(layer =>
       this.physiques[layer].forEach(physique => {
-        if (!physique.velocity.x && !physique.velocity.y) {
-          let intersections = this.findIntersectionAndPartiallyMove(physique, 0, true);
-          this.addIntersections(physique, intersections);
-        }
+        let intersections = this.findIntersectionAndPartiallyMove(physique, 0, true);
+        this.addIntersections(physique, intersections);
       }));
 
     // Check movements
@@ -108,7 +115,7 @@ export class Physics extends Entity {
       PhysicsLayer.FRIENDLY_UNIT,
       PhysicsLayer.HOSTILE_PROJECTILE,
       PhysicsLayer.HOSTILE_UNIT,
-      PhysicsLayer.PARTICLE,
+      PhysicsLayer.NEUTRAL_PROJECTILE,
     ].forEach(layer =>
       this.physiques[layer].forEach(physique => {
         if (Math.abs(physique.velocity.x) < epsilon)
@@ -119,6 +126,7 @@ export class Physics extends Entity {
           physique.velocity.y = 0;
         else
           physique.grounded = GroundedType.FALSE;
+        physique.climbing = false;
         let intersections = this.findIntersectionAndPartiallyMove(physique, 1, false);
         if (intersections[0]?.interaction === IntersectionInteraction.SLIDE) {
           let intersections2 = this.findIntersectionAndPartiallyMove(physique, 1 - intersections[0].ratio, false);
@@ -174,6 +182,7 @@ export class Physics extends Entity {
       return;
     if (intersection.side === Side.BOTTOM)
       physique.grounded = Math.max(physique.grounded, intersection.physique!.layer === PhysicsLayer.PASSIVE ? GroundedType.TRUE_PASSIVE : GroundedType.TRUE);
+    physique.climbing = Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL;
     if (intersection?.interaction === IntersectionInteraction.STOP)
       physique.velocity = new Vector();
     else if (Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL)

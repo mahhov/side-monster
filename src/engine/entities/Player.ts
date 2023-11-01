@@ -5,13 +5,17 @@ import {MouseButton} from '../input/Input.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
 import {Tick} from '../util/Tick.js';
+import {rand} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {AttackProjectile} from './AttackProjectile.js';
 import {Entity} from './Entity.js';
+import {HookProjectile} from './HookProjectile.js';
+import {Particle} from './Particle.js';
 
 export class Player extends Entity {
   private readonly maxJumps: number = 3;
   private jumps: number = this.maxJumps;
+  private hook?: HookProjectile;
   private attacks = new Tick(0, 3, .05, 3);
 
   private uiHealth = new PIXI.Graphics();
@@ -34,32 +38,63 @@ export class Player extends Entity {
 
   override update(game: Game) {
     this.flipped = game.input.mousePosition.x < .5;
-    if (this.physique!.grounded)
+    if (this.physique!.grounded || this.physique!.climbing)
       this.jumps = this.maxJumps;
     this.attacks.update();
 
     let horizAcc = this.physique!.grounded ? .003 : .00045;
     let jumpPower = .0195;
     let jumpHorizBoost = 1.5;
+    let climbJumpHorizBoost = 50;
     let hoverPower = .00135;
+    let hookPower = .0015;
+    let hookPullback = .15;
 
+    // walk
     if (game.input.getKeyState('a').active)
       this.physique!.velocity.x -= horizAcc;
     if (game.input.getKeyState('d').active)
       this.physique!.velocity.x += horizAcc;
+    // jump
     if (game.input.getKeyState('w').pressed && this.jumps && this.physique!.velocity.y > -jumpPower) {
       this.physique!.velocity = this.physique!.velocity.setY(-jumpPower);
       this.jumps--;
       if (this.physique!.grounded)
         this.physique!.velocity.x *= jumpHorizBoost;
+      if (this.physique!.climbing)
+        this.physique!.velocity.x *= -climbJumpHorizBoost;
+      [...Array(50)].forEach(() =>
+        game.addEntity(new Particle('../../resources/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100)));
     }
-    if (game.input.getKeyState('w').active)
+    // hover
+    if (game.input.getKeyState('w').active) {
       this.physique!.velocity.y -= hoverPower;
+      if (rand() > .5)
+        game.addEntity(new Particle('../../resources/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100));
+    }
     if (game.input.getKeyState('s').active)
       this.physique!.velocity.y += hoverPower;
+    // hook
+    if (game.input.getKeyState('shift').active || game.input.getMouseState(MouseButton.RIGHT).active) {
+      if (!this.hook) {
+        this.hook = new HookProjectile(this.physique!.position, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1));
+        game.addEntity(this.hook);
+      }
+    } else if (this.hook) {
+      game.removeEntity(this.hook);
+      this.hook = undefined;
+    }
+    if (this.hook && this.hook.physique!.velocity.zero) {
+      let delta = this.hook.physique!.position.subtract(this.physique!.position).unit;
+      let dot = this.physique!.velocity.multiply(delta);
+      let project = dot.x + dot.y;
+      if (project < 0)
+        this.physique!.velocity = this.physique!.velocity.subtract(delta.scale(project * hookPullback));
+      this.physique!.velocity = this.physique!.velocity.add(delta.scale(hookPower));
+    }
+    // attack
     if ((game.input.getKeyState(' ').pressed || game.input.getMouseState(MouseButton.LEFT).pressed) && this.attacks.value > 1) {
       this.attacks.update(-1);
-      // let velocity = game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1);
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, Brain.inFront(this), new Vector(.1), new Vector(), 5, 1));
     }
 
