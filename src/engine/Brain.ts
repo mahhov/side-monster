@@ -2,6 +2,7 @@ import {AttackProjectile} from './entities/AttackProjectile.js';
 import {BloodProjectile} from './entities/BloodProjectile.js';
 import {Entity} from './entities/Entity.js';
 import {Particle} from './entities/Particle.js';
+import {Player} from './entities/Player.js';
 import {Game} from './Game.js';
 import {PhysicsLayer} from './physics/IntersectionMetadata.js';
 import {GroundedType} from './physics/Physique.js';
@@ -9,7 +10,7 @@ import {Tick} from './util/Tick.js';
 import {rand} from './util/util.js';
 import {Vector} from './util/Vector.js';
 
-type EntityFetcher = (game: Game, self: Entity) => Entity | undefined;
+type EntityFetcher = (game: Game, self: Entity) => Entity[];
 type When = (game: Game, self: Entity) => boolean;
 type Then = (game: Game, self: Entity) => void;
 
@@ -42,7 +43,7 @@ export class Brain {
   // helpers
 
   static deltaFrom(entityFetcher: EntityFetcher, game: Game, self: Entity): Vector {
-    let entity = entityFetcher(game, self);
+    let entity = entityFetcher(game, self)[0];
     return entity ? entity.physique!.position.subtract(self!.physique!.position) : new Vector(Infinity);
   }
 
@@ -81,12 +82,19 @@ export class Brain {
 
   player(): EntityFetcher {
     return (game, self) =>
-      game.player;
+      [game.player].filter(e => e) as Player[];
   }
 
   firstIntersection(): EntityFetcher {
     return (game, self) =>
-      self.physique!.intersectingPhysiques[0]?.owner;
+      [self.physique!.intersectingPhysiques[0]?.owner!];
+  }
+
+  getIntersectionsWithLife(firstIntersectionOnly: boolean): EntityFetcher {
+    return (game, self) =>
+      self.physique!.intersectingPhysiques
+        .filter((physique, i) => physique.owner!.life && (!i || !firstIntersectionOnly))
+        .map(physique => physique.owner!);
   }
 
   // Whens
@@ -102,7 +110,8 @@ export class Brain {
   }
 
   isState(state: string): When {
-    return (game, self) => this.state === state;
+    return (game, self) =>
+      this.state === state;
   }
 
   delay(duration: number): When {
@@ -128,9 +137,9 @@ export class Brain {
       Brain.deltaFrom(entityFetcher, game, self).x > 0 !== self.flipped;
   }
 
-  entityHasLife(entityFetcher: EntityFetcher): When {
+  entityExists(entityFetcher: EntityFetcher): When {
     return (game, self) =>
-      entityFetcher(game, self)?.life !== undefined;
+      entityFetcher(game, self).length > 0;
   }
 
   death(): When {
@@ -161,6 +170,7 @@ export class Brain {
 
   gravitateTowards(entityFetcher: EntityFetcher, speed: number): Then {
     return (game, self) => {
+      console.log('gra');
       let delta = Brain.deltaFrom(entityFetcher, game, self);
       self.physique!.velocity = self.physique!.velocity.add(delta.scale(speed / delta.magnitudeSqr));
     };
@@ -180,7 +190,7 @@ export class Brain {
 
   updateLife(entityFetcher: EntityFetcher, amount: number): Then {
     return (game, self) =>
-      entityFetcher(game, self)!.life!.update(amount);
+      entityFetcher(game, self).forEach(entity => entity.life!.update(amount));
   }
 
   emote(texturePath: string): Then {
@@ -205,7 +215,7 @@ export class Brain {
       [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position)));
   }
 
-  removeEntity(): Then {
+  removeSelf(): Then {
     return (game, self) =>
       game.removeEntity(self);
   }
