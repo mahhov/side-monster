@@ -139,6 +139,11 @@ export class Brain {
       self.physique!.velocity.zero;
   }
 
+  zeroXVelocity(): When {
+    return (game, self) =>
+      !self.physique!.velocity.x;
+  }
+
   isFacing(entityFetcher: EntityFetcher): When {
     return (game, self) =>
       Brain.deltaFrom(entityFetcher, game, self).x > 0 !== self.flipped;
@@ -212,11 +217,16 @@ export class Brain {
     };
   }
 
-  turnOnCollision(): Then {
+  jump(power: number): Then {
     return (game, self) => {
-      if (!self.physique!.velocity.x)
-        self.flipped = !self.flipped;
+      if (self.physique!.grounded)
+        self.physique!.velocity.y = -power;
     };
+  }
+
+  turn(): Then {
+    return (game, self) =>
+      self.flipped = !self.flipped;
   }
 
   attack(): Then {

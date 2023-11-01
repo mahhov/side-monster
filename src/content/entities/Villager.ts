@@ -20,15 +20,17 @@ export class Villager extends Entity {
       .then(brain.setStateWithTimer('fear', 100));
     brain
       .when(brain.stateChange('fear'))
-      .then(brain.emote('../../resources/fear.png'));
+      .then(brain.emote('../../resources/fear.png'))
+      .then(brain.face(brain.getPlayer(), false))
+      .then(brain.jump(.017));
+    brain
+      .when(brain.zeroXVelocity())
+      .then(brain.turn());
     brain
       .when(brain.isState('fear'))
-      .when(brain.isGrounded())
-      .then(brain.face(brain.getPlayer(), false))
       .then(brain.walk(.002));
     brain
       .when(brain.isState(''))
-      .then(brain.turnOnCollision())
       .then(brain.walk(.0002));
     brain
       .when(brain.death())

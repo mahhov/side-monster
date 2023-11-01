@@ -39,7 +39,8 @@ export class Spearman extends Entity {
       .then(brain.walk(.0001));
     brain
       .when(brain.isState(''))
-      .then(brain.turnOnCollision())
+      .when(brain.zeroXVelocity())
+      .then(brain.turn())
       .then(brain.walk(.0001));
     brain
       .when(brain.death())
