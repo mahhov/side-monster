@@ -81,7 +81,7 @@ export class Player extends Entity {
     // hook
     if (game.input.getKeyState('shift').active || game.input.getMouseState(MouseButton.RIGHT).active) {
       if (!this.hook) {
-        this.hook = new HookProjectile(this, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1));
+        this.hook = new HookProjectile(this, game.input.mousePosition.subtract(new Vector(.5)).unit);
         game.addEntity(this.hook);
       }
     } else if (this.hook) {

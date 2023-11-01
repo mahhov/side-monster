@@ -80,14 +80,16 @@ export class Brain {
 
   // EntityFetchers
 
-  player(): EntityFetcher {
+  getPlayer(): EntityFetcher {
     return (game, self) =>
       [game.player].filter(e => e) as Player[];
   }
 
-  firstIntersection(): EntityFetcher {
+  getIntersections(firstIntersectionOnly: boolean): EntityFetcher {
     return (game, self) =>
-      [self.physique!.intersectingPhysiques[0]?.owner!];
+      self.physique!.intersectingPhysiques
+        .filter((physique, i) => !i || !firstIntersectionOnly)
+        .map(physique => physique.owner!);
   }
 
   getIntersectionsWithLife(firstIntersectionOnly: boolean): EntityFetcher {
@@ -132,6 +134,11 @@ export class Brain {
       self.physique!.grounded !== GroundedType.FALSE;
   }
 
+  zeroVelocity(): When {
+    return (game, self) =>
+      self.physique!.velocity.zero;
+  }
+
   isFacing(entityFetcher: EntityFetcher): When {
     return (game, self) =>
       Brain.deltaFrom(entityFetcher, game, self).x > 0 !== self.flipped;
@@ -148,6 +155,14 @@ export class Brain {
   }
 
   // Thens
+
+  setState(state: string): Then {
+    return (game, self) => {
+      if (this.state !== state)
+        this.stateChanged = true;
+      this.state = state;
+    };
+  }
 
   setStateWithTimer(state: string, duration: number): Then {
     return (game, self) => {
@@ -166,6 +181,18 @@ export class Brain {
   friction(groundedFk: number = .9, fk: number = .99): Then {
     return (game, self) =>
       self.physique!.velocity = self.physique!.velocity.scale(self.physique!.grounded ? groundedFk : fk);
+  }
+
+  setVelocity(velocity: Vector): Then {
+    return (game, self) =>
+      self.physique!.velocity = velocity;
+  }
+
+  computeSize(compute: (game: Game, self: Entity, i: number) => Vector): Then {
+    let i = 0;
+    return (game, self) => {
+      self.physique!.size = compute(game, self, i++);
+    };
   }
 
   face(entityFetcher: EntityFetcher, towards: boolean): Then {
@@ -216,13 +243,6 @@ export class Brain {
           self.physique!.position,
           new Vector(.01),
           new Vector(rand(-.001, .001), rand(-.001, .001)), 300)));
-    };
-  }
-
-  computeSize(compute: (game: Game, self: Entity, i: number) => Vector): Then {
-    let i = 0;
-    return (game, self) => {
-      self.physique!.size = compute(game, self, i++);
     };
   }
 

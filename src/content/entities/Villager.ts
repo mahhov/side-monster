@@ -16,7 +16,7 @@ export class Villager extends Entity {
       .then(brain.gravity())
       .then(brain.friction());
     brain
-      .when(brain.near(brain.player(), .2))
+      .when(brain.near(brain.getPlayer(), .2))
       .then(brain.setStateWithTimer('fear', 100));
     brain
       .when(brain.stateChange('fear'))
@@ -24,7 +24,7 @@ export class Villager extends Entity {
     brain
       .when(brain.isState('fear'))
       .when(brain.isGrounded())
-      .then(brain.face(brain.player(), false))
+      .then(brain.face(brain.getPlayer(), false))
       .then(brain.walk(.002));
     brain
       .when(brain.isState(''))
