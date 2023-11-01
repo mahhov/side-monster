@@ -158,6 +158,11 @@ export class Brain {
       entityFetcher(game, self).length > 0;
   }
 
+  lifeBelow(entityFetcher: EntityFetcher, percent: number): When {
+    return (game, self) =>
+      entityFetcher(game, self)[0].life!.value / entityFetcher(game, self)[0].life!.max < percent;
+  }
+
   death(): When {
     return (game, self) =>
       !self.life!.value;
