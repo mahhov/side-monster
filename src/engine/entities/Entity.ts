@@ -26,10 +26,11 @@ export class Entity {
     this.brain = brain;
   }
 
-  protected async addSpriteAndAdjustSize(texturePath: string) {
+  protected async addSpriteAndAdjustSize(texturePath: string, centerAnchor: boolean = true) {
     let texture = await PIXI.Assets.load(texturePath);
     let sprite = new PIXI.Sprite(texture);
-    sprite.anchor.set(.5);
+    if (centerAnchor)
+      sprite.anchor.set(.5);
     this.graphic!.addChild(sprite);
     // Shrink either width or height to match aspect ratio of texture.
     if (this.physique)

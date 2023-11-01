@@ -77,7 +77,7 @@ export class Player extends Entity {
     // hook
     if (game.input.getKeyState('shift').active || game.input.getMouseState(MouseButton.RIGHT).active) {
       if (!this.hook) {
-        this.hook = new HookProjectile(this.physique!.position, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1));
+        this.hook = new HookProjectile(this, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(.1));
         game.addEntity(this.hook);
       }
     } else if (this.hook) {
@@ -108,3 +108,5 @@ export class Player extends Entity {
     super.update(game);
   }
 }
+
+// todo bug when jumping in corner sends you flying

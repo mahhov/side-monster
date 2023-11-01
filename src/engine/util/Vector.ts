@@ -33,6 +33,10 @@ export class Vector {
     return !this.x && !this.y;
   }
 
+  get rotation() {
+    return Math.atan2(this.y, this.x);
+  }
+
   setX(x: number) {
     return new Vector(x, this.y);
   }
