@@ -163,15 +163,16 @@ export class Physics extends Entity {
   }
 
   private move(physique: Physique, intersection: Intersection | undefined, maxRatio: number) {
-    physique.position = physique.position.add(physique.velocity.scale(Math.max((intersection?.ratio ?? maxRatio) - epsilon, 0)));
-    if (intersection?.interaction !== IntersectionInteraction.STOP && intersection?.interaction !== IntersectionInteraction.SLIDE)
+    let hinder = intersection?.interaction === IntersectionInteraction.STOP || intersection?.interaction === IntersectionInteraction.SLIDE;
+    physique.position = physique.position.add(physique.velocity.scale(Math.max((hinder ? intersection!.ratio : maxRatio) - epsilon, 0)));
+    if (!hinder)
       return;
-    if (intersection.side === Side.BOTTOM)
-      physique.grounded = Math.max(physique.grounded, intersection.physique!.layer === PhysicsLayer.PASSIVE ? GroundedType.TRUE_PASSIVE : GroundedType.TRUE);
-    physique.climbing = Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL;
-    if (intersection?.interaction === IntersectionInteraction.STOP)
+    if (intersection!.side === Side.BOTTOM)
+      physique.grounded = Math.max(physique.grounded, intersection!.physique!.layer === PhysicsLayer.PASSIVE ? GroundedType.TRUE_PASSIVE : GroundedType.TRUE);
+    physique.climbing = Rect.getSideOrientation(intersection!.side) === Orientation.VERTICAL;
+    if (intersection!.interaction === IntersectionInteraction.STOP)
       physique.velocity = new Vector();
-    else if (Rect.getSideOrientation(intersection.side) === Orientation.VERTICAL)
+    else if (Rect.getSideOrientation(intersection!.side) === Orientation.VERTICAL)
       physique.velocity = physique.velocity.setX(0);
     else
       physique.velocity = physique.velocity.setY(0);
