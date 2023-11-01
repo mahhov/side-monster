@@ -5,7 +5,7 @@ import {Physique} from '../physics/Physique.js';
 import {Tick} from '../util/Tick.js';
 import {Vector} from '../util/Vector.js';
 
-export class Entity {
+export abstract class Entity {
   readonly graphic?: PIXI.Container;
   readonly uiGraphic?: PIXI.Container;
   readonly physique?: Physique;

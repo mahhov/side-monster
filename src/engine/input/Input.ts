@@ -1,5 +1,5 @@
 import {Vector} from '../util/Vector.js';
-import {State} from './State.js';
+import {InputState} from './InputState.js';
 
 export enum MouseButton {
   LEFT,
@@ -9,11 +9,11 @@ export enum MouseButton {
 
 export class Input {
   private readonly mouseTarget: HTMLCanvasElement;
-  private readonly keys: Record<string, State> = {};
-  private readonly mouseButtons: Record<MouseButton, State> = {
-    [MouseButton.LEFT]: new State(),
-    [MouseButton.MIDDLE]: new State(),
-    [MouseButton.RIGHT]: new State(),
+  private readonly keys: Record<string, InputState> = {};
+  private readonly mouseButtons: Record<MouseButton, InputState> = {
+    [MouseButton.LEFT]: new InputState(),
+    [MouseButton.MIDDLE]: new InputState(),
+    [MouseButton.RIGHT]: new InputState(),
   };
   readonly mousePosition: Vector = new Vector();
   mouseScroll: number = 0;
@@ -32,7 +32,7 @@ export class Input {
 
   // map key (e.g. 'z') to state
   getKeyState(key: string) {
-    return this.keys[key.toLowerCase()] ||= new State();
+    return this.keys[key.toLowerCase()] ||= new InputState();
   }
 
   getMouseState(mouseButton: MouseButton) {
