@@ -27,8 +27,16 @@ let measure = () => {
 
 
 let run = () => {
+  let frames = 0;
+  let start = performance.now();
+  document.body.appendChild(app.view);
   app.ticker.add(delta => {
-    document.body.appendChild(app.view);
+    frames++;
+    if (performance.now() - start > 1000) {
+      console.log('FPS', frames);
+      frames = 0;
+      start = performance.now();
+    }
     game.update();
     input.update();
   });
