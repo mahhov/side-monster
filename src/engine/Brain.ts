@@ -9,7 +9,7 @@ import {Tick} from './util/Tick.js';
 import {rand} from './util/util.js';
 import {Vector} from './util/Vector.js';
 
-type EntityFetcher = (game: Game) => Entity | undefined;
+type EntityFetcher = (game: Game, self: Entity) => Entity | undefined;
 type When = (game: Game, self: Entity) => boolean;
 type Then = (game: Game, self: Entity) => void;
 
@@ -42,7 +42,7 @@ export class Brain {
   // helpers
 
   static deltaFrom(entityFetcher: EntityFetcher, game: Game, self: Entity): Vector {
-    let entity = entityFetcher(game);
+    let entity = entityFetcher(game, self);
     return entity ? entity.physique!.position.subtract(self!.physique!.position) : new Vector(Infinity);
   }
 
@@ -80,11 +80,21 @@ export class Brain {
   // EntityFetchers
 
   player(): EntityFetcher {
-    return game =>
+    return (game, self) =>
       game.player;
   }
 
+  firstIntersection(): EntityFetcher {
+    return (game, self) =>
+      self.physique!.intersectingPhysiques[0]?.owner;
+  }
+
   // Whens
+
+  not(when: When): When {
+    return (game, self) =>
+      !when(game, self);
+  }
 
   stateChange(state: string): When {
     return (game, self) =>
@@ -96,7 +106,7 @@ export class Brain {
   }
 
   delay(duration: number): When {
-    let delay = Tick.countdown(duration);
+    let delay = Tick.countdown(duration + 1);
     return (game, self) => {
       delay.update();
       return !delay.value;
@@ -116,6 +126,11 @@ export class Brain {
   isFacing(entityFetcher: EntityFetcher): When {
     return (game, self) =>
       Brain.deltaFrom(entityFetcher, game, self).x > 0 !== self.flipped;
+  }
+
+  entityHasLife(entityFetcher: EntityFetcher): When {
+    return (game, self) =>
+      entityFetcher(game, self)?.life !== undefined;
   }
 
   death(): When {
@@ -163,6 +178,11 @@ export class Brain {
       game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1));
   }
 
+  updateLife(entityFetcher: EntityFetcher, amount: number): Then {
+    return (game, self) =>
+      entityFetcher(game, self)!.life!.update(amount);
+  }
+
   emote(texturePath: string): Then {
     return (game, self) =>
       game.addEntity(new Particle(texturePath,
@@ -181,8 +201,12 @@ export class Brain {
   }
 
   bleed(bloodCount: number): Then {
-    return (game, self) => {
-      [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position));
-    };
+    return (game, self) =>
+      [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position)));
+  }
+
+  removeEntity(): Then {
+    return (game, self) =>
+      game.removeEntity(self);
   }
 }
