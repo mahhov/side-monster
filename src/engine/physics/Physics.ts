@@ -84,6 +84,7 @@ export class Physics extends Entity {
       PhysicsLayer.NEUTRAL_PROJECTILE,
     ].forEach(layer => this.physiques[layer].forEach(physique => physique.intersectingPhysiques = []));
 
+    // todo move gravity and friciton to brain
     // Gravity & friction
     [
       PhysicsLayer.FRIENDLY_UNIT,

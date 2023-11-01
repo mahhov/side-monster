@@ -61,8 +61,9 @@ export class Player extends Entity {
       this.jumps--;
       if (this.physique!.grounded)
         this.physique!.velocity.x *= jumpHorizBoost;
-      if (this.physique!.climbing)
-        this.physique!.velocity.x *= -climbJumpHorizBoost;
+      // todo climbing logic isn't accurate
+      // if (this.physique!.climbing)
+      //   this.physique!.velocity.x *= -climbJumpHorizBoost;
       [...Array(50)].forEach(() =>
         game.addEntity(new Particle('../../resources/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100)));
     }
@@ -108,5 +109,3 @@ export class Player extends Entity {
     super.update(game);
   }
 }
-
-// todo bug when jumping in corner sends you flying
