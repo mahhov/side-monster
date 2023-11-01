@@ -41,7 +41,7 @@ export class Entity {
     if (this.brain)
       this.brain.run(game, this);
 
-    // todo make life, graphic update, and physics a part of brain
+    // todo make life & graphic update a part of brain
     if (this.life?.value === 0)
       game.removeEntity(this);
 

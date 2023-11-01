@@ -44,13 +44,3 @@ let run = () => {
 
 run();
 // measure();
-
-// todo
-// heal on kill
-// spearman only approach if at least x delta away
-// villagers and spearman communicate
-// eat to heal which takes time
-// smash attack
-// more enemy types
-// brian to use last "seen" position
-// migrate all entities to brain
