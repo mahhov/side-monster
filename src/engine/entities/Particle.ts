@@ -1,29 +1,27 @@
-import {Game} from '../Game.js';
+import {Brain} from '../Brain.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
-import {Tick} from '../util/Tick.js';
 import {Vector} from '../util/Vector.js';
 import {Entity} from './Entity.js';
 
 export class Particle extends Entity {
   private maxSize: Vector;
-  private readonly duration: Tick;
 
   constructor(texturePath: string, position: Vector, size: Vector, velocity: Vector, duration: number) {
-    super(true, false, new Physique(PhysicsLayer.PARTICLE, position, size, velocity));
+    super(true, false, new Physique(PhysicsLayer.PARTICLE, position, size, velocity), 0, Particle.initBrain(duration));
     this.maxSize = size;
     this.addSpriteAndAdjustSize(texturePath).then(() =>
       this.maxSize = this.physique!.size);
-    this.duration = Tick.countdown(duration);
   }
 
-  override update(game: Game) {
-    if (!this.duration.value)
-      game.removeEntity(this);
-    else
-      this.physique!.size = this.maxSize.scale(this.duration.value / this.duration.max);
-
-    this.duration.update();
-    super.update(game);
+  static initBrain(duration: number) {
+    let brain = new Brain();
+    brain
+      .when(brain.delay(duration))
+      .then(brain.removeSelf());
+    brain
+      .then(brain.computeSize((game, self, i) =>
+        (self as Particle).maxSize.scale((duration - i) / duration)));
+    return brain;
   }
 }

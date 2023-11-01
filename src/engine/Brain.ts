@@ -170,7 +170,6 @@ export class Brain {
 
   gravitateTowards(entityFetcher: EntityFetcher, speed: number): Then {
     return (game, self) => {
-      console.log('gra');
       let delta = Brain.deltaFrom(entityFetcher, game, self);
       self.physique!.velocity = self.physique!.velocity.add(delta.scale(speed / delta.magnitudeSqr));
     };
@@ -207,6 +206,13 @@ export class Brain {
           self.physique!.position,
           new Vector(.01),
           new Vector(rand(-.001, .001), rand(-.001, .001)), 300)));
+    };
+  }
+
+  computeSize(compute: (game: Game, self: Entity, i: number) => Vector): Then {
+    let i = 0;
+    return (game, self) => {
+      self.physique!.size = compute(game, self, i++);
     };
   }
 

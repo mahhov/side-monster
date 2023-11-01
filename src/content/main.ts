@@ -53,3 +53,4 @@ run();
 // smash attack
 // more enemy types
 // brian to use last "seen" position
+// migrate all entities to brain
