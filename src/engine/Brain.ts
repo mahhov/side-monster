@@ -1,4 +1,5 @@
 import {AttackProjectile} from './entities/AttackProjectile.js';
+import {BloodProjectile} from './entities/BloodProjectile.js';
 import {Entity} from './entities/Entity.js';
 import {Particle} from './entities/Particle.js';
 import {Game} from './Game.js';
@@ -155,13 +156,19 @@ export class Brain {
       game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1));
   }
 
-  bleed(particleCount: number, texturePath: string = '../../resources/blood.png'): Then {
+  emitParticle(particleCount: number, texturePath: string): Then {
     return (game, self) => {
       [...Array(particleCount)].forEach(() =>
         game.addEntity(new Particle(texturePath,
           self.physique!.position,
           new Vector(.01),
           new Vector(rand(-.001, .001), rand(-.001, .001)), 300)));
+    };
+  }
+
+  bleed(bloodCount: number): Then {
+    return (game, self) => {
+      [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position, new Vector(rand(-.003, .003), rand(-.003, .003))));
     };
   }
 }

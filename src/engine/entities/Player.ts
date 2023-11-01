@@ -32,7 +32,7 @@ export class Player extends Entity {
     let brain = new Brain();
     brain
       .when(brain.death())
-      .then(brain.bleed(30, '../../resources/blue-blood.png'));
+      .then(brain.emitParticle(30, '../../resources/blue-blood.png'));
     return brain;
   }
 

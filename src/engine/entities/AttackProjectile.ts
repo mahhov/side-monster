@@ -6,7 +6,9 @@ import {Vector} from '../util/Vector.js';
 import {Entity} from './Entity.js';
 
 export class AttackProjectile extends Entity {
+  // todo make duration part of brain
   private readonly duration: Tick;
+  // todo make damage part of brain
   private readonly damage: number;
 
   constructor(layer: PhysicsLayer, position: Vector, size: Vector, velocity: Vector, duration: number, damage: number) {
