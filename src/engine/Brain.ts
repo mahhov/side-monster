@@ -110,6 +110,11 @@ export class Brain {
       !self.life!.value;
   }
 
+  isFacing(entityFetcher: EntityFetcher): When {
+    return (game, self) =>
+      Brain.deltaFrom(entityFetcher, game, self).x > 0 !== self.flipped;
+  }
+
   // Thens
 
   setStateWithTimer(state: string, duration: number): Then {

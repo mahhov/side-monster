@@ -13,16 +13,26 @@ export class Spearman extends Entity {
   static initBrain() {
     let brain = new Brain();
     brain
+      .when(brain.isState(''))
       .when(brain.near(brain.player(), .2))
-      .then(brain.setStateWithTimer('hold', 100));
+      .then(brain.setStateWithTimer('attack', 100));
     brain
-      .when(brain.stateChange('hold'))
+      .when(brain.isState('attack'))
+      .when(brain.near(brain.player(), .2))
+      .when(brain.isFacing(brain.player()))
+      .then(brain.setStateWithTimer('attack', 100));
+    brain
+      .when(brain.stateChange('attack'))
       .then(brain.emote('../../resources/exclaim.png'))
       .then(brain.face(brain.player(), true));
     brain
-      .when(brain.isState('hold'))
+      .when(brain.isState('attack'))
       .when(brain.isGrounded())
-      .then(brain.attack())
+      .then(brain.attack());
+    brain
+      .when(brain.isState('attack'))
+      .when(brain.isGrounded())
+      .when(brain.isFacing(brain.player()))
       .then(brain.walk(.0001));
     brain
       .when(brain.isState(''))
