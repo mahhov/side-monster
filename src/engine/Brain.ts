@@ -51,6 +51,10 @@ export class Brain {
     return self.physique!.position.add(self.physique!.size.setY(0).scale(self.flipped ? -1 : 1));
   }
 
+  static under(self: Entity) {
+    return self.physique!.position.add(self.physique!.size.setX(0));
+  }
+
   // core
 
   when(when: When) {

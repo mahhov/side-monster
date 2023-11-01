@@ -6,7 +6,7 @@ import {Vector} from '../../engine/util/Vector.js';
 
 export class Spearman extends Entity {
   constructor(position: Vector) {
-    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, Spearman.initBrain());
+    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Spearman.initBrain());
     this.addSpriteAndAdjustSize('../../resources/spearman.png');
   }
 

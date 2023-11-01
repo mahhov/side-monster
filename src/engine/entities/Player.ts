@@ -4,7 +4,6 @@ import {Game} from '../Game.js';
 import {MouseButton} from '../input/Input.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
-import {Tick} from '../util/Tick.js';
 import {rand} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {AttackProjectile} from './AttackProjectile.js';
@@ -16,7 +15,7 @@ export class Player extends Entity {
   private readonly maxJumps: number = 3;
   private jumps: number = this.maxJumps;
   private hook?: HookProjectile;
-  private attacks = new Tick(0, 3, .05, 3);
+  private wasGrounded: boolean = false;
 
   private uiHealth = new PIXI.Graphics();
 
@@ -26,6 +25,7 @@ export class Player extends Entity {
 
     this.uiHealth = new PIXI.Graphics();
     this.uiGraphic!.addChild(this.uiHealth);
+    this.uiGraphic!.addChild(this.uiAttack);
   }
 
   static initBrain() {
@@ -37,6 +37,20 @@ export class Player extends Entity {
       .when(brain.death())
       .then(brain.emitParticle(30, '../../resources/blue-blood.png'));
     return brain;
+  }
+
+  private static drawUiBar(game: Game, graphic: PIXI.Graphics, rowUp: number, color: number, fill: number) {
+    let margin = new Vector(.01);
+    let size = new Vector(.4, .02);
+    let position = new Vector(1)
+      .subtract(size.multiply(new Vector(1, rowUp + 1)))
+      .subtract(margin.multiply(new Vector(1, rowUp + 1)));
+    graphic.clear();
+    graphic.beginFill(0x000000);
+    graphic.lineStyle(2, 0xFFFFFF);
+    graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size).array);
+    graphic.beginFill(color);
+    graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size.multiply(new Vector(fill, 1))).array);
   }
 
   override update(game: Game) {
@@ -79,7 +93,7 @@ export class Player extends Entity {
     if (game.input.getKeyState('s').active)
       this.physique!.velocity.y += hoverPower;
     // hook
-    if (game.input.getKeyState('shift').active || game.input.getMouseState(MouseButton.RIGHT).active) {
+    if (game.input.getKeyState('shift').active || game.input.getMouseState(MouseButton.LEFT).active) {
       if (!this.hook) {
         this.hook = new HookProjectile(this, game.input.mousePosition.subtract(new Vector(.5)).unit);
         game.addEntity(this.hook);
@@ -97,18 +111,12 @@ export class Player extends Entity {
       this.physique!.velocity = this.physique!.velocity.add(delta.scale(hookPower));
     }
     // attack
-    if ((game.input.getKeyState(' ').pressed || game.input.getMouseState(MouseButton.LEFT).pressed) && this.attacks.value > 1) {
-      this.attacks.update(-1);
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, Brain.inFront(this), new Vector(.1), new Vector(), 5, 1));
-    }
+    if (this.physique!.grounded && !this.wasGrounded)
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, Brain.under(this), this.physique!.size.multiply(new Vector(3, 1.5)), new Vector(), 1, 10));
+    this.wasGrounded = !!this.physique!.grounded;
 
-    this.uiHealth.clear();
-    this.uiHealth.beginFill(0x000000);
-    this.uiHealth.lineStyle(2, 0xFFFFFF);
-    let size = new Vector(.4, .02);
-    this.uiHealth.drawRect(...game.camera.uiXy(new Vector(.99).subtract(size)).array, ...game.camera.uiXy(size).array);
-    this.uiHealth.beginFill(0xFF0000);
-    this.uiHealth.drawRect(...game.camera.uiXy(new Vector(.99).subtract(size)).array, ...game.camera.uiXy(size.multiply(new Vector(this.life!.value / this.life!.max, 1))).array);
+    Player.drawUiBar(game, this.uiHealth, 1, 0xff0000, this.life!.value / this.life!.max);
+    Player.drawUiBar(game, this.uiAttack, 0, 0x008800, this.attacks!.value / this.attacks!.max);
     super.update(game);
   }
 }
