@@ -25,6 +25,7 @@ let measure = () => {
   }, 0);
 };
 
+
 let run = () => {
   app.ticker.add(delta => {
     document.body.appendChild(app.view);

@@ -35,7 +35,7 @@ class Rule {
 
 export class Brain {
   private rules: Rule[] = [];
-  private stateChanged: boolean = false;
+  private stateChanged: boolean = true;
   private state: string = '';
   private stateTimer?: Tick = undefined;
 
@@ -86,19 +86,26 @@ export class Brain {
 
   // Whens
 
-  near(entityFetcher: EntityFetcher, distance: number): When {
-    return (game, self) =>
-      Brain.deltaFrom(entityFetcher, game, self).magnitudeSqr < distance;
-  }
-
   stateChange(state: string): When {
     return (game, self) =>
       this.stateChanged && this.state === state;
   }
 
-
   isState(state: string): When {
     return (game, self) => this.state === state;
+  }
+
+  delay(duration: number): When {
+    let delay = Tick.countdown(duration);
+    return (game, self) => {
+      delay.update();
+      return !delay.value;
+    };
+  }
+
+  near(entityFetcher: EntityFetcher, distance: number): When {
+    return (game, self) =>
+      Brain.deltaFrom(entityFetcher, game, self).magnitudeSqr < distance;
   }
 
   isGrounded(): When {
@@ -106,14 +113,14 @@ export class Brain {
       self.physique!.grounded !== GroundedType.FALSE;
   }
 
-  death(): When {
-    return (game, self) =>
-      !self.life!.value;
-  }
-
   isFacing(entityFetcher: EntityFetcher): When {
     return (game, self) =>
       Brain.deltaFrom(entityFetcher, game, self).x > 0 !== self.flipped;
+  }
+
+  death(): When {
+    return (game, self) =>
+      !self.life!.value;
   }
 
   // Thens
@@ -127,13 +134,6 @@ export class Brain {
     };
   }
 
-  emote(texturePath: string): Then {
-    return (game, self) =>
-      game.addEntity(new Particle(texturePath,
-        self.physique!.position.subtract(self.physique!.size.setX(0)),
-        new Vector(.05), new Vector(), 100));
-  }
-
   face(entityFetcher: EntityFetcher, towards: boolean): Then {
     return (game, self) =>
       self.flipped = Brain.deltaFrom(entityFetcher, game, self).x > 0 !== towards;
@@ -142,6 +142,13 @@ export class Brain {
   walk(speed: number): Then {
     return (game, self) =>
       self.physique!.velocity.x += speed * (self.flipped ? -1 : 1);
+  }
+
+  gravitateTowards(entityFetcher: EntityFetcher, speed: number): Then {
+    return (game, self) => {
+      let delta = Brain.deltaFrom(entityFetcher, game, self);
+      self.physique!.velocity = self.physique!.velocity.add(delta.scale(speed / delta.magnitudeSqr));
+    };
   }
 
   turnOnCollision(): Then {
@@ -156,6 +163,13 @@ export class Brain {
       game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1));
   }
 
+  emote(texturePath: string): Then {
+    return (game, self) =>
+      game.addEntity(new Particle(texturePath,
+        self.physique!.position.subtract(self.physique!.size.setX(0)),
+        new Vector(.05), new Vector(), 100));
+  }
+
   emitParticle(particleCount: number, texturePath: string): Then {
     return (game, self) => {
       [...Array(particleCount)].forEach(() =>
@@ -168,7 +182,7 @@ export class Brain {
 
   bleed(bloodCount: number): Then {
     return (game, self) => {
-      [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position, new Vector(rand(-.003, .003), rand(-.003, .003))));
+      [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position));
     };
   }
 }
