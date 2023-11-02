@@ -1,4 +1,5 @@
 import {Brain} from '../../engine/Brain.js';
+import {AttackProjectile} from '../../engine/entities/AttackProjectile.js';
 import {Entity} from '../../engine/entities/Entity.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
@@ -31,7 +32,8 @@ export class Spearman extends Entity {
     brain
       .when(brain.isState('attack'))
       .when(brain.isGrounded())
-      .then(brain.attack());
+      .then(brain.addEntity((game, self) =>
+        new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1)));
     brain
       .when(brain.isState('attack'))
       .when(brain.isGrounded())

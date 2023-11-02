@@ -4,6 +4,7 @@ import {Game} from '../../engine/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {Archer} from '../entities/Archer.js';
 import {JumpyVillager} from '../entities/JumpyVillager.js';
 import {Spearman} from '../entities/Spearman.js';
 import {Villager} from '../entities/Villager.js';
@@ -28,6 +29,7 @@ export class FlatPeaceMap extends Map {
     this.addVillager(game, 5);
     this.addJumpyVillager(game, 5);
     this.addSpearman(game, 5);
+    this.addArcher(game, 5);
 
     // this.timer = 360 * 60;
   }
@@ -37,6 +39,7 @@ export class FlatPeaceMap extends Map {
       this.addVillager(game, (this.timer + 50) / 100);
       this.addJumpyVillager(game, (this.timer + 50) / 400);
       this.addSpearman(game, (this.timer) / 500);
+      this.addArcher(game, (this.timer) / 500);
     }
 
     super.update(game);
@@ -63,5 +66,10 @@ export class FlatPeaceMap extends Map {
   private addSpearman(game: Game, count: number) {
     [...Array(Math.floor(count))].forEach(() =>
       game.addEntity(new Spearman(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
+  }
+
+  private addArcher(game: Game, count: number) {
+    [...Array(Math.floor(count))].forEach(() =>
+      game.addEntity(new Archer(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
   }
 }

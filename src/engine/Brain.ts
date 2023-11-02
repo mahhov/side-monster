@@ -1,10 +1,8 @@
-import {AttackProjectile} from './entities/AttackProjectile.js';
 import {BloodProjectile} from './entities/BloodProjectile.js';
 import {Entity} from './entities/Entity.js';
 import {Particle} from './entities/Particle.js';
 import {Player} from './entities/Player.js';
 import {Game} from './Game.js';
-import {PhysicsLayer} from './physics/IntersectionMetadata.js';
 import {GroundedType} from './physics/Physique.js';
 import {Tick} from './util/Tick.js';
 import {rand} from './util/util.js';
@@ -43,6 +41,7 @@ class Rule {
 export class Brain {
   private rules: Rule[] = [];
   private stateChanged: boolean = true;
+  private previousState: string = '';
   private state: string = '';
   private stateTimer?: Tick = undefined;
 
@@ -109,6 +108,7 @@ export class Brain {
       this.stateTimer.update();
       if (!this.stateTimer.value) {
         this.stateChanged = true;
+        this.previousState = this.state;
         this.state = '';
         this.stateTimer = undefined;
       }
@@ -146,6 +146,11 @@ export class Brain {
   stateChange(state: string): When {
     return (game, self) =>
       this.stateChanged && this.state === state;
+  }
+
+  stateChangeFrom(state: string): When {
+    return (game, self) =>
+      this.stateChanged && this.previousState === state;
   }
 
   isState(state: string): When {
@@ -207,6 +212,7 @@ export class Brain {
     return (game, self) => {
       if (this.state !== state)
         this.stateChanged = true;
+      this.previousState = this.state;
       this.state = state;
     };
   }
@@ -215,6 +221,7 @@ export class Brain {
     return (game, self) => {
       if (this.state !== state)
         this.stateChanged = true;
+      this.previousState = this.state;
       this.state = state;
       this.stateTimer = Tick.countdown(duration);
     };
@@ -271,9 +278,9 @@ export class Brain {
       self.flipped = !self.flipped;
   }
 
-  attack(): Then {
+  addEntity(entityCreator: (game: Game, self: Entity) => Entity): Then {
     return (game, self) =>
-      game.addEntity(new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1));
+      game.addEntity(entityCreator(game, self));
   }
 
   updateLife(entityFetcher: EntityFetcher, amount: number): Then {

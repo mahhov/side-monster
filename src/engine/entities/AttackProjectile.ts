@@ -13,12 +13,15 @@ export class AttackProjectile extends Entity {
   static initBrain(duration: number, damage: number) {
     let brain = new Brain();
     brain
-      .when(brain.delay(duration))
-      .then(brain.removeSelf());
+      .then(brain.gravity())
+      .then(brain.friction());
     brain
       .when(brain.not(brain.delay(duration)))
       .when(brain.entityExists(brain.getIntersectionsWithLife(false)))
       .then(brain.updateLife(brain.getIntersectionsWithLife(false), -damage));
+    brain
+      .when(brain.delay(duration))
+      .then(brain.removeSelf());
     return brain;
   }
 }

@@ -33,7 +33,7 @@ let run = () => {
   app.ticker.add(delta => {
     frames++;
     if (performance.now() - start > 1000) {
-      console.log('FPS', frames);
+      // console.log('FPS', frames);
       frames = 0;
       start = performance.now();
     }
