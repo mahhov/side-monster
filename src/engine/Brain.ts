@@ -18,12 +18,18 @@ class Rule {
   private whens: When[] = [];
   private thens: Then[] = [];
 
-  when(when: When) {
+  rule(rule: Rule): Rule {
+    this.whens = this.whens.concat(rule.whens);
+    this.thens = this.thens.concat(rule.thens);
+    return this;
+  }
+
+  when(when: When): Rule {
     this.whens.push(when);
     return this;
   }
 
-  then(then: Then) {
+  then(then: Then): Rule {
     this.thens.push(then);
     return this;
   }
@@ -39,6 +45,21 @@ export class Brain {
   private stateChanged: boolean = true;
   private state: string = '';
   private stateTimer?: Tick = undefined;
+
+  // brains
+
+  static baseUnit(bleedCount: number): Brain {
+    let brain = new Brain();
+    brain
+      .then(brain.gravity())
+      .then(brain.friction());
+    brain
+      .when(brain.death())
+      .then(brain.bleed(bleedCount));
+    return brain;
+  }
+
+  // rules
 
   // helpers
 
@@ -57,17 +78,29 @@ export class Brain {
 
   // core
 
-  when(when: When) {
+  brain(brain: Brain) {
+    this.rules = this.rules.concat(brain.rules);
+  }
+
+  rule(rule: Rule): Rule {
+    rule = new Rule().rule(rule);
+    this.rules.push(rule);
+    return rule;
+  }
+
+  when(when: When): Rule {
     let rule = new Rule();
     this.rules.push(rule);
     return rule.when(when);
   }
 
-  then(then: Then) {
+  then(then: Then): Rule {
     let rule = new Rule();
     this.rules.push(rule);
     return rule.then(then);
   }
+
+  // EntityFetchers
 
   run(game: Game, self: Entity) {
     this.rules.forEach(rule => rule.run(game, self));
