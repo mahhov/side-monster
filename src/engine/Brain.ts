@@ -8,6 +8,12 @@ import {Tick} from './util/Tick.js';
 import {rand} from './util/util.js';
 import {Vector} from './util/Vector.js';
 
+export enum DelayRepeat {
+  ONCE_AFTER_N,
+  EVERY_N,
+  CONTINUOUS_AFTER_N,
+}
+
 type EntityFetcher = (game: Game, self: Entity) => Entity[];
 type When = (game: Game, self: Entity) => boolean;
 type Then = (game: Game, self: Entity) => void;
@@ -40,7 +46,6 @@ class Rule {
 
 export class Brain {
   private rules: Rule[] = [];
-  private stateChanged: boolean = true;
   private previousState: string = '';
   private state: string = '';
   private stateTimer?: Tick = undefined;
@@ -102,13 +107,13 @@ export class Brain {
   // EntityFetchers
 
   run(game: Game, self: Entity) {
+    let state = this.state;
     this.rules.forEach(rule => rule.run(game, self));
-    this.stateChanged = false;
+    this.previousState = state;
+
     if (this.stateTimer) {
       this.stateTimer.update();
       if (!this.stateTimer.value) {
-        this.stateChanged = true;
-        this.previousState = this.state;
         this.state = '';
         this.stateTimer = undefined;
       }
@@ -145,12 +150,12 @@ export class Brain {
 
   stateChange(state: string): When {
     return (game, self) =>
-      this.stateChanged && this.state === state;
+      this.previousState !== this.state && this.state === state;
   }
 
   stateChangeFrom(state: string): When {
     return (game, self) =>
-      this.stateChanged && this.previousState === state;
+      this.previousState !== this.state && this.previousState === state;
   }
 
   isState(state: string): When {
@@ -158,11 +163,17 @@ export class Brain {
       this.state === state;
   }
 
-  delay(duration: number): When {
-    let delay = Tick.countdown(duration + 1);
+  delay(duration: number, repeat: DelayRepeat): When {
+    let delay = Tick.countdown(duration);
+    let stop = false;
     return (game, self) => {
+      let done = !delay.value && !stop;
       delay.update();
-      return !delay.value;
+      if (done && repeat === DelayRepeat.EVERY_N)
+        delay.update(Infinity);
+      if (done && repeat === DelayRepeat.ONCE_AFTER_N)
+        stop = true;
+      return done;
     };
   }
 
@@ -209,19 +220,12 @@ export class Brain {
   // Thens
 
   setState(state: string): Then {
-    return (game, self) => {
-      if (this.state !== state)
-        this.stateChanged = true;
-      this.previousState = this.state;
+    return (game, self) =>
       this.state = state;
-    };
   }
 
   setStateWithTimer(state: string, duration: number): Then {
     return (game, self) => {
-      if (this.state !== state)
-        this.stateChanged = true;
-      this.previousState = this.state;
       this.state = state;
       this.stateTimer = Tick.countdown(duration);
     };

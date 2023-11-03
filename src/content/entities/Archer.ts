@@ -1,4 +1,4 @@
-import {Brain} from '../../engine/Brain.js';
+import {Brain, DelayRepeat} from '../../engine/Brain.js';
 import {AttackProjectile} from '../../engine/entities/AttackProjectile.js';
 import {Entity} from '../../engine/entities/Entity.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
@@ -25,20 +25,27 @@ export class Archer extends Entity {
       .when(brain.isState(''))
       .then(brain.walk(.0001));
     brain
-      .when(brain.stateChangeFrom('aim'))
-      .then((game, self) => console.log('FIRE', self.flipped))
+      .when(brain.near(brain.getPlayer(), .2))
+      .then(brain.setState('aim'));
+    brain
+      .when(brain.stateChange('aim'))
+      .then(brain.emote('../../resources/exclaim.png'))
+      .then(brain.face(brain.getPlayer(), true));
+    brain
+      .when(brain.isState('aim'))
+      .when(brain.delay(100, DelayRepeat.EVERY_N))
       .then(brain.addEntity((game, self) =>
         new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(self.flipped ? -1 : 1, -1).unit.scale(.05), 100, 1)));
     brain
-      .when(brain.isState(''))
+      .when(brain.isState('aim'))
+      .when(brain.delay(100, DelayRepeat.EVERY_N))
       .when(brain.near(brain.getPlayer(), .2))
-      .then(brain.setStateWithTimer('aim', 100));
+      .then(brain.face(brain.getPlayer(), true));
     brain
-      .when(brain.stateChange('aim'))
-      .then((game, self) => console.log('AIM START', self.flipped))
-      .then(brain.emote('../../resources/exclaim.png'))
-      .then(brain.face(brain.getPlayer(), true))
-      .then((game, self) => console.log('AIM END', self.flipped));
+      .when(brain.isState('aim'))
+      .when(brain.delay(100, DelayRepeat.EVERY_N))
+      .when(brain.not(brain.near(brain.getPlayer(), .2)))
+      .then(brain.setState(''))
     brain
       .when(brain.death())
       .then(brain.bleed(6));

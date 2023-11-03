@@ -22,10 +22,6 @@ export class HookProjectile extends Entity {
     brain
       .when(brain.zeroVelocity())
       .then(brain.setState('attached'));
-    brain
-      .when(brain.not(brain.zeroVelocity()))
-      .then(brain.gravity(.01))
-      .then(brain.friction());
     return brain;
   }
 

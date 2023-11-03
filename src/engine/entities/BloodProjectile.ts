@@ -1,4 +1,4 @@
-import {Brain} from '../Brain.js';
+import {Brain, DelayRepeat} from '../Brain.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
 import {rand} from '../util/util.js';
@@ -15,10 +15,10 @@ export class BloodProjectile extends Entity {
   static initBrain() {
     let brain = new Brain();
     brain
-      .when(brain.delay(300))
+      .when(brain.delay(300, DelayRepeat.CONTINUOUS_AFTER_N))
       .then(brain.removeSelf());
     brain
-      .when(brain.delay(30))
+      .when(brain.delay(30, DelayRepeat.CONTINUOUS_AFTER_N))
       .when(brain.near(brain.getPlayer(), .2))
       .then(brain.gravitateTowards(brain.getPlayer(), .00001));
     brain

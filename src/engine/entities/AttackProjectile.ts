@@ -1,4 +1,4 @@
-import {Brain} from '../Brain.js';
+import {Brain, DelayRepeat} from '../Brain.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
 import {Vector} from '../util/Vector.js';
@@ -16,11 +16,12 @@ export class AttackProjectile extends Entity {
       .then(brain.gravity())
       .then(brain.friction());
     brain
-      .when(brain.not(brain.delay(duration)))
+      .when(brain.not(brain.delay(duration, DelayRepeat.ONCE_AFTER_N)))
       .when(brain.entityExists(brain.getIntersectionsWithLife(false)))
-      .then(brain.updateLife(brain.getIntersectionsWithLife(false), -damage));
+      .then(brain.updateLife(brain.getIntersectionsWithLife(false), -damage))
+      .then(brain.removeSelf());
     brain
-      .when(brain.delay(duration))
+      .when(brain.delay(duration, DelayRepeat.ONCE_AFTER_N))
       .then(brain.removeSelf());
     return brain;
   }

@@ -1,4 +1,4 @@
-import {Brain} from '../Brain.js';
+import {Brain, DelayRepeat} from '../Brain.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
 import {Vector} from '../util/Vector.js';
@@ -19,7 +19,7 @@ export class Particle extends Entity {
     brain
       .then(brain.friction(0, .98));
     brain
-      .when(brain.delay(duration))
+      .when(brain.delay(duration, DelayRepeat.ONCE_AFTER_N))
       .then(brain.removeSelf());
     brain
       .then(brain.computeSize((game, self, i) =>

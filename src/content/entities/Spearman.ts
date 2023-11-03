@@ -18,17 +18,25 @@ export class Spearman extends Entity {
       .then(brain.friction());
     brain
       .when(brain.isState(''))
-      .when(brain.near(brain.getPlayer(), .2))
-      .then(brain.setStateWithTimer('attack', 100));
+      .when(brain.not(brain.stateChangeFrom('attack')))
+      .when(brain.zeroXVelocity())
+      .then(brain.turn());
     brain
-      .when(brain.isState('attack'))
+      .when(brain.isState(''))
+      .then(brain.walk(.0001));
+    brain
+      .when(brain.isState(''))
       .when(brain.near(brain.getPlayer(), .2))
-      .when(brain.isFacing(brain.getPlayer()))
       .then(brain.setStateWithTimer('attack', 100));
     brain
       .when(brain.stateChange('attack'))
       .then(brain.emote('../../resources/exclaim.png'))
       .then(brain.face(brain.getPlayer(), true));
+    brain
+      .when(brain.isState('attack'))
+      .when(brain.near(brain.getPlayer(), .2))
+      .when(brain.isFacing(brain.getPlayer()))
+      .then(brain.setStateWithTimer('attack', 100));
     brain
       .when(brain.isState('attack'))
       .when(brain.isGrounded())
@@ -38,13 +46,6 @@ export class Spearman extends Entity {
       .when(brain.isState('attack'))
       .when(brain.isGrounded())
       .when(brain.isFacing(brain.getPlayer()))
-      .then(brain.walk(.0001));
-    brain
-      .when(brain.isState(''))
-      .when(brain.zeroXVelocity())
-      .then(brain.turn());
-    brain
-      .when(brain.isState(''))
       .then(brain.walk(.0001));
     brain
       .when(brain.death())
