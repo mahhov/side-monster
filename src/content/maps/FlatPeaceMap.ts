@@ -10,21 +10,26 @@ import {Spearman} from '../entities/Spearman.js';
 import {Villager} from '../entities/Villager.js';
 
 export class FlatPeaceMap extends Map {
-  static readonly size = 3;
+  private static readonly size = new Vector(3, 3);
+
+  static get randPosition() {
+    return FlatPeaceMap.size.multiply(new Vector(rand(), rand()));
+  }
 
   protected override init(game: Game) {
-    game.addPlayer(new Player(new Vector(.5 * FlatPeaceMap.size)));
+    game.addPlayer(new Player(FlatPeaceMap.size.scale(.5)));
 
     let thickness = .01;
-    this.addFloor(game, 0, FlatPeaceMap.size - thickness, FlatPeaceMap.size, thickness, false); // floor
-    this.addFloor(game, 0, 0, FlatPeaceMap.size, thickness, false); // ceiling
-    this.addFloor(game, 0, 0, thickness, FlatPeaceMap.size, true); // walls
+    let thicknessV = new Vector(.01);
+    this.addFloorV(game, FlatPeaceMap.size.subtract(thicknessV).setX(0), FlatPeaceMap.size.setY(thicknessV.y), false); // floor
+    this.addFloorV(game, new Vector(), FlatPeaceMap.size.setY(thicknessV.y), false); // ceiling
+    this.addFloorV(game, new Vector(), FlatPeaceMap.size.setX(thicknessV.x), true);
 
-    this.addFloor(game, 0, .95 * FlatPeaceMap.size, FlatPeaceMap.size, thickness, false);
-    this.addFloor(game, .1 * FlatPeaceMap.size, .8 * FlatPeaceMap.size, .25 * FlatPeaceMap.size, thickness, true);
-    this.addFloor(game, .15 * FlatPeaceMap.size, .35 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, true);
-    this.addFloor(game, .35 * FlatPeaceMap.size, .65 * FlatPeaceMap.size, .3 * FlatPeaceMap.size, thickness, false);
-    this.addFloor(game, .45 * FlatPeaceMap.size, .5 * FlatPeaceMap.size, .1 * FlatPeaceMap.size, thickness, false);
+    this.addFloor(game, 0, .95 * FlatPeaceMap.size.x, FlatPeaceMap.size.y, thickness, false);
+    this.addFloor(game, .1 * FlatPeaceMap.size.x, .8 * FlatPeaceMap.size.y, .25 * FlatPeaceMap.size.x, thickness, true);
+    this.addFloor(game, .15 * FlatPeaceMap.size.x, .35 * FlatPeaceMap.size.y, .1 * FlatPeaceMap.size.x, thickness, true);
+    this.addFloor(game, .35 * FlatPeaceMap.size.x, .65 * FlatPeaceMap.size.y, .3 * FlatPeaceMap.size.x, thickness, false);
+    this.addFloor(game, .45 * FlatPeaceMap.size.x, .5 * FlatPeaceMap.size.y, .1 * FlatPeaceMap.size.x, thickness, false);
 
     this.addVillager(game, 5);
     this.addJumpyVillager(game, 5);
@@ -50,26 +55,32 @@ export class FlatPeaceMap extends Map {
     let size = new Vector(width, height);
     game.addEntity(new Tile(pos, size, Tile.grassTexturePath));
     if (symmetric)
-      game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size).subtract(new Vector(width, 0)), size, Tile.grassTexturePath));
+      game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size.x).subtract(new Vector(width, 0)), size, Tile.grassTexturePath));
+  }
+
+  private addFloorV(game: Game, topLeft: Vector, size: Vector, symmetric: boolean) {
+    game.addEntity(new Tile(topLeft, size, Tile.grassTexturePath));
+    if (symmetric)
+      game.addEntity(new Tile(topLeft.flipX(FlatPeaceMap.size.x).subtract(size.setY(0)), size, Tile.grassTexturePath));
   }
 
   private addVillager(game: Game, count: number) {
     [...Array(Math.floor(count))].forEach(() =>
-      game.addEntity(new Villager(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
+      game.addEntity(new Villager(FlatPeaceMap.randPosition)));
   }
 
   private addJumpyVillager(game: Game, count: number) {
     [...Array(Math.floor(count))].forEach(() =>
-      game.addEntity(new JumpyVillager(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
+      game.addEntity(new JumpyVillager(FlatPeaceMap.randPosition)));
   }
 
   private addSpearman(game: Game, count: number) {
     [...Array(Math.floor(count))].forEach(() =>
-      game.addEntity(new Spearman(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
+      game.addEntity(new Spearman(FlatPeaceMap.randPosition)));
   }
 
   private addArcher(game: Game, count: number) {
     [...Array(Math.floor(count))].forEach(() =>
-      game.addEntity(new Archer(new Vector(rand(FlatPeaceMap.size), rand(FlatPeaceMap.size)))));
+      game.addEntity(new Archer(FlatPeaceMap.randPosition)));
   }
 }
