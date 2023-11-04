@@ -1,3 +1,4 @@
+import {DelayRepeat} from '../../engine/Brain.js';
 import {Entity} from '../../engine/entities/Entity.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
@@ -14,6 +15,7 @@ export class JumpyVillager extends Entity {
     let brain = Villager.initBrain();
     brain
       .when(brain.near(brain.getPlayer(), .2))
+      .when(brain.delay(80, DelayRepeat.EVERY_N))
       .then(brain.jump(.017));
     return brain;
   }

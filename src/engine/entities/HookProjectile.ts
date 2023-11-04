@@ -1,4 +1,4 @@
-import {Brain} from '../Brain.js';
+import {Brain, DelayRepeat} from '../Brain.js';
 import {Game} from '../Game.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
@@ -9,7 +9,7 @@ export class HookProjectile extends Entity {
   private anchor: Entity;
 
   constructor(anchor: Entity, direction: Vector) {
-    super(true, false, new Physique(PhysicsLayer.NEUTRAL_PROJECTILE, anchor.physique!.position, new Vector(.02), direction.scale(.2)), 0, HookProjectile.initBrain());
+    super(true, false, new Physique(PhysicsLayer.NEUTRAL_PROJECTILE, anchor.physique!.position, new Vector(.02), direction.scale(.1)), 0, HookProjectile.initBrain());
     this.addSpriteAndAdjustSize('../../resources/hook.png', false);
     this.anchor = anchor;
   }
@@ -22,6 +22,10 @@ export class HookProjectile extends Entity {
     brain
       .when(brain.zeroVelocity())
       .then(brain.setState('attached'));
+    brain
+      .when(brain.not(brain.isState('attached')))
+      .when(brain.delay(10, DelayRepeat.ONCE_AFTER_N))
+      .then(brain.removeSelf());
     return brain;
   }
 

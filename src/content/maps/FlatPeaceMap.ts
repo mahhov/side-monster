@@ -31,20 +31,20 @@ export class FlatPeaceMap extends Map {
     this.addFloor(game, .35 * FlatPeaceMap.size.x, .65 * FlatPeaceMap.size.y, .3 * FlatPeaceMap.size.x, thickness, false);
     this.addFloor(game, .45 * FlatPeaceMap.size.x, .5 * FlatPeaceMap.size.y, .1 * FlatPeaceMap.size.x, thickness, false);
 
-    this.addVillager(game, 5);
-    this.addJumpyVillager(game, 5);
-    this.addSpearman(game, 5);
-    this.addArcher(game, 5);
+    this.addVillager(game, 0);
+    this.addJumpyVillager(game, 0);
+    this.addSpearman(game, 0);
+    this.addArcher(game, 0);
 
     // this.timer = 360 * 60;
   }
 
   override update(game: Game) {
     if (this.timer % 200 === 50) {
-      this.addVillager(game, (this.timer + 50) / 100);
-      this.addJumpyVillager(game, (this.timer + 50) / 400);
-      this.addSpearman(game, (this.timer) / 500);
-      this.addArcher(game, (this.timer) / 500);
+      this.addVillager(game, (this.timer + 50) / 300);
+      this.addJumpyVillager(game, (this.timer + 50) / 600);
+      this.addSpearman(game, (this.timer) / 1000);
+      this.addArcher(game, (this.timer) / 1000);
     }
 
     super.update(game);
