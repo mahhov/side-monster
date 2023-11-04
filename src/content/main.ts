@@ -2,7 +2,7 @@ import * as PIXI from 'pixi.js';
 import {Game} from '../engine/Game.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
-import {FlatPeaceMap} from './maps/FlatPeaceMap.js';
+import {LoadedMap} from './maps/LoadedMap.js';
 
 const app = new PIXI.Application<HTMLCanvasElement>({
   width: 1200,
@@ -10,7 +10,7 @@ const app = new PIXI.Application<HTMLCanvasElement>({
 });
 
 let input = new Input(app.view);
-let game = new Game(input, app.stage, new Vector(app.view.width, app.view.height), FlatPeaceMap);
+let game = new Game(input, app.stage, new Vector(app.view.width, app.view.height), LoadedMap);
 
 let measure = () => {
   let sum = 0, count = 0;
@@ -24,7 +24,6 @@ let measure = () => {
     console.log(Math.round(passed), Math.round(sum / count));
   }, 0);
 };
-
 
 let run = () => {
   let frames = 0;

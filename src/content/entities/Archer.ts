@@ -8,7 +8,7 @@ import {AttackProjectile} from './AttackProjectile.js';
 export class Archer extends Entity {
   constructor(position: Vector) {
     super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Archer.initBrain());
-    this.addSpriteAndAdjustSize('../../resources/archer.png');
+    this.addSpriteAndAdjustSize('../../resources/images/archer.png');
   }
 
   static initBrain() {
@@ -29,7 +29,7 @@ export class Archer extends Entity {
       .then(brain.setState('aim'));
     brain
       .when(brain.stateChange('aim'))
-      .then(brain.emote('../../resources/exclaim.png'))
+      .then(brain.emote('../../resources/images/exclaim.png'))
       .then(brain.face(brain.getPlayer(), true));
     brain
       .when(brain.isState('aim'))

@@ -21,7 +21,7 @@ export class Player extends Entity {
 
   constructor(position: Vector) {
     super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100, Player.initBrain());
-    this.addSpriteAndAdjustSize('../../resources/man.png');
+    this.addSpriteAndAdjustSize('../../resources/images/man.png');
 
     this.uiHealth = new PIXI.Graphics();
     this.uiGraphic!.addChild(this.uiHealth);
@@ -34,7 +34,7 @@ export class Player extends Entity {
       .then(brain.friction());
     brain
       .when(brain.death())
-      .then(brain.emitParticle(30, '../../resources/blue-blood.png'));
+      .then(brain.emitParticle(30, '../../resources/images/blue-blood.png'));
     return brain;
   }
 
@@ -80,13 +80,13 @@ export class Player extends Entity {
       // if (this.physique!.climbing)
       //   this.physique!.velocity.x *= -climbJumpHorizBoost;
       [...Array(50)].forEach(() =>
-        game.addEntity(new Particle('../../resources/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100)));
+        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100)));
     }
     // hover
     if (controls.hover.get(game.input)) {
       this.physique!.velocity.y -= hoverPower;
       if (rand() > .5)
-        game.addEntity(new Particle('../../resources/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100));
+        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100));
     }
     if (controls.hoverDown.get(game.input))
       this.physique!.velocity.y += hoverPower;

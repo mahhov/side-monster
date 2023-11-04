@@ -9,9 +9,8 @@ import {Player} from '../entities/Player.js';
 import {Spearman} from '../entities/Spearman.js';
 import {Villager} from '../entities/Villager.js';
 
-
 export class FlatPeaceMap extends Map {
-  private static readonly grassTexturePath = '../../resources/green.png';
+  private static readonly grassTexturePath = '../../resources/images/green.png';
   private static readonly size = new Vector(3, 3);
 
   static get randPosition() {
@@ -42,11 +41,11 @@ export class FlatPeaceMap extends Map {
   }
 
   override update(game: Game) {
-    if (this.timer % 200 === 50) {
-      this.addVillager(game, (this.timer + 50) / 300);
-      this.addJumpyVillager(game, (this.timer + 50) / 600);
-      this.addSpearman(game, (this.timer) / 1000);
-      this.addArcher(game, (this.timer) / 1000);
+    if (this.timer.value % 200 === 50) {
+      this.addVillager(game, (this.timer.value + 50) / 300);
+      this.addJumpyVillager(game, (this.timer.value + 50) / 600);
+      this.addSpearman(game, (this.timer.value) / 1000);
+      this.addArcher(game, (this.timer.value) / 1000);
     }
 
     super.update(game);

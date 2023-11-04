@@ -7,7 +7,7 @@ import {Vector} from '../../engine/util/Vector.js';
 export class Villager extends Entity {
   constructor(position: Vector) {
     super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, Villager.initBrain());
-    this.addSpriteAndAdjustSize('../../resources/villager.png');
+    this.addSpriteAndAdjustSize('../../resources/images/villager.png');
   }
 
   static initBrain() {
@@ -26,7 +26,7 @@ export class Villager extends Entity {
       .then(brain.setStateWithTimer('fear', 100));
     brain
       .when(brain.stateChange('fear'))
-      .then(brain.emote('../../resources/fear.png'))
+      .then(brain.emote('../../resources/images/fear.png'))
       .then(brain.face(brain.getPlayer(), false));
     brain
       .when(brain.isState('fear'))
