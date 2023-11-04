@@ -1,15 +1,15 @@
 import * as PIXI from 'pixi.js';
-import {Brain} from '../Brain.js';
-import {Game} from '../Game.js';
-import {controls} from '../input/Control.js';
-import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
-import {Physique} from '../physics/Physique.js';
-import {rand} from '../util/util.js';
-import {Vector} from '../util/Vector.js';
+import {Brain} from '../../engine/Brain.js';
+import {Entity} from '../../engine/entities/Entity.js';
+import {Particle} from '../../engine/entities/Particle.js';
+import {Game} from '../../engine/Game.js';
+import {controls} from '../../engine/input/Control.js';
+import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
+import {Physique} from '../../engine/physics/Physique.js';
+import {rand} from '../../engine/util/util.js';
+import {Vector} from '../../engine/util/Vector.js';
 import {AttackProjectile} from './AttackProjectile.js';
-import {Entity} from './Entity.js';
 import {HookProjectile} from './HookProjectile.js';
-import {Particle} from './Particle.js';
 
 export class Player extends Entity {
   private readonly maxJumps: number = 3;

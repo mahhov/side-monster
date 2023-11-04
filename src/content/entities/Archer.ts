@@ -1,9 +1,9 @@
 import {Brain, DelayRepeat} from '../../engine/Brain.js';
-import {AttackProjectile} from '../../engine/entities/AttackProjectile.js';
 import {Entity} from '../../engine/entities/Entity.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {AttackProjectile} from './AttackProjectile.js';
 
 export class Archer extends Entity {
   constructor(position: Vector) {

@@ -1,9 +1,9 @@
-import {Brain, DelayRepeat} from '../Brain.js';
-import {Game} from '../Game.js';
-import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
-import {Physique} from '../physics/Physique.js';
-import {Vector} from '../util/Vector.js';
-import {Entity} from './Entity.js';
+import {Brain, DelayRepeat} from '../../engine/Brain.js';
+import {Entity} from '../../engine/entities/Entity.js';
+import {Game} from '../../engine/Game.js';
+import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
+import {Physique} from '../../engine/physics/Physique.js';
+import {Vector} from '../../engine/util/Vector.js';
 
 export class HookProjectile extends Entity {
   private anchor: Entity;

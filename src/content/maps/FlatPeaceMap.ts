@@ -1,4 +1,3 @@
-import {Player} from '../../engine/entities/Player.js';
 import {Tile} from '../../engine/entities/Tile.js';
 import {Game} from '../../engine/Game.js';
 import {Map} from '../../engine/maps/Map.js';
@@ -6,10 +5,13 @@ import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Archer} from '../entities/Archer.js';
 import {JumpyVillager} from '../entities/JumpyVillager.js';
+import {Player} from '../entities/Player.js';
 import {Spearman} from '../entities/Spearman.js';
 import {Villager} from '../entities/Villager.js';
 
+
 export class FlatPeaceMap extends Map {
+  private static readonly grassTexturePath = '../../resources/green.png';
   private static readonly size = new Vector(3, 3);
 
   static get randPosition() {
@@ -53,15 +55,15 @@ export class FlatPeaceMap extends Map {
   private addFloor(game: Game, left: number, top: number, width: number, height: number, symmetric: boolean) {
     let pos = new Vector(left, top);
     let size = new Vector(width, height);
-    game.addEntity(new Tile(pos, size, Tile.grassTexturePath));
+    game.addEntity(new Tile(pos, size, FlatPeaceMap.grassTexturePath));
     if (symmetric)
-      game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size.x).subtract(new Vector(width, 0)), size, Tile.grassTexturePath));
+      game.addEntity(new Tile(pos.flipX(FlatPeaceMap.size.x).subtract(new Vector(width, 0)), size, FlatPeaceMap.grassTexturePath));
   }
 
   private addFloorV(game: Game, topLeft: Vector, size: Vector, symmetric: boolean) {
-    game.addEntity(new Tile(topLeft, size, Tile.grassTexturePath));
+    game.addEntity(new Tile(topLeft, size, FlatPeaceMap.grassTexturePath));
     if (symmetric)
-      game.addEntity(new Tile(topLeft.flipX(FlatPeaceMap.size.x).subtract(size.setY(0)), size, Tile.grassTexturePath));
+      game.addEntity(new Tile(topLeft.flipX(FlatPeaceMap.size.x).subtract(size.setY(0)), size, FlatPeaceMap.grassTexturePath));
   }
 
   private addVillager(game: Game, count: number) {
