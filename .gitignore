@@ -3,3 +3,4 @@ node_modules
 lib
 package-lock.json
 side-monster.iml
+resources/maps/*.csv
