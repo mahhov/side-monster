@@ -236,7 +236,7 @@ export class Brain {
       self.physique!.velocity.y += fg;
   }
 
-  friction(groundedFk: number = .9, fk: number = .99): Then {
+  friction(groundedFk: number = .9, fk: number = .97): Then {
     return (game, self) =>
       self.physique!.velocity = self.physique!.velocity.scale(self.physique!.grounded ? groundedFk : fk);
   }

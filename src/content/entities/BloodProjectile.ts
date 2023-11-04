@@ -20,7 +20,7 @@ export class BloodProjectile extends Entity {
     brain
       .when(brain.delay(30, DelayRepeat.CONTINUOUS_AFTER_N))
       .when(brain.near(brain.getPlayer(), .2))
-      .then(brain.gravitateTowards(brain.getPlayer(), .00001));
+      .then(brain.gravitateTowards(brain.getPlayer(), .00005));
     brain
       .when(brain.entityExists(brain.getIntersectionsWithLife(true)))
       .when(brain.lifeBelow(brain.getIntersectionsWithLife(true), 1))

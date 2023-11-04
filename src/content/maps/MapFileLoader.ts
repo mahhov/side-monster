@@ -4,8 +4,8 @@ export enum TileType {
 }
 
 const tileMap: Record<string, TileType> = {
-  [0x000000]: TileType.TILE,
   [0xffffff]: TileType.EMPTY,
+  [0x000000]: TileType.TILE,
 };
 
 export type Chunk = TileType[][];

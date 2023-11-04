@@ -57,7 +57,7 @@ export class Player extends Entity {
     if (this.physique!.grounded || this.physique!.climbing)
       this.jumps = this.maxJumps;
 
-    let horizAcc = this.physique!.grounded ? .003 : .00045;
+    let horizAcc = this.physique!.grounded ? .003 : 0.0014;
     let jumpPower = .0195;
     let jumpHorizBoost = 1.5;
     let climbJumpHorizBoost = 50;

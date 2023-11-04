@@ -45,7 +45,7 @@ export class Archer extends Entity {
       .when(brain.isState('aim'))
       .when(brain.delay(100, DelayRepeat.EVERY_N))
       .when(brain.not(brain.near(brain.getPlayer(), .2)))
-      .then(brain.setState(''))
+      .then(brain.setState(''));
     brain
       .when(brain.death())
       .then(brain.bleed(6));
