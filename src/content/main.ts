@@ -5,8 +5,8 @@ import {Vector} from '../engine/util/Vector.js';
 import {FlatPeaceMap} from './maps/FlatPeaceMap.js';
 
 const app = new PIXI.Application<HTMLCanvasElement>({
-  width: 1400,
-  height: 1400
+  width: 1200,
+  height: 1200
 });
 
 let input = new Input(app.view);
