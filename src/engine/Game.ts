@@ -1,9 +1,9 @@
 import * as PIXI from 'pixi.js';
 import {Player} from '../content/entities/Player.js';
-import {GraphicsHolder} from '../GraphicsHolder.js';
 import {Camera} from './camera/Camera.js';
 import {FollowCamera} from './camera/FollowCamera.js';
 import {Entity} from './entities/Entity.js';
+import {GraphicsHolder} from './GraphicsHolder.js';
 import {Input} from './input/Input.js';
 import {Map} from './maps/Map.js';
 import {Physics} from './physics/Physics.js';

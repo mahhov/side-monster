@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js';
-import {Entity} from './engine/entities/Entity.js';
+import {Entity} from './entities/Entity.js';
 
 export class GraphicsHolder {
   private readonly graphics = new PIXI.Container();
