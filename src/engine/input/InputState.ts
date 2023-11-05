@@ -5,12 +5,16 @@ enum State {
 export class InputState {
   private value: State = State.UP;
 
-  get active() {
+  get active(): boolean {
     return this.value === State.PRESSED || this.value === State.DOWN;
   }
 
-  get pressed() {
+  get pressed(): boolean {
     return this.value === State.PRESSED;
+  }
+
+  get released(): boolean {
+    return this.value === State.RELEASED;
   }
 
   press() {

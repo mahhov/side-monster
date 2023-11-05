@@ -17,6 +17,7 @@ export class Input {
   };
   readonly mousePosition: Vector = new Vector();
   mouseScroll: number = 0;
+  readonly blurState = new InputState();
 
   constructor(mouseTarget: HTMLCanvasElement) {
     this.mouseTarget = mouseTarget;
@@ -27,6 +28,7 @@ export class Input {
     mouseTarget.addEventListener('mousemove', e => this.handleMouseMove(e));
     mouseTarget.addEventListener('wheel', e => this.handleMouseWheel(e));
     window.addEventListener('blur', () => this.handleBlur());
+    window.addEventListener('focus', () => this.handleFocus());
     document.addEventListener('contextmenu', e => e.preventDefault());
   }
 
@@ -77,5 +79,10 @@ export class Input {
     Object.values(this.keys)
       .filter(state => state.active)
       .forEach(state => state.release());
+    this.blurState.press();
+  }
+
+  private handleFocus() {
+    this.blurState.release();
   }
 }

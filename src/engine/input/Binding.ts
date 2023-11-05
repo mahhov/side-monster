@@ -46,6 +46,19 @@ export class MouseBinding extends SingleBinding {
   }
 }
 
+export class BlurBinding extends Binding {
+  private readonly onBlur: boolean;
+
+  constructor(onBlur: boolean) {
+    super();
+    this.onBlur = onBlur;
+  }
+
+  override get(input: Input): boolean {
+    return this.onBlur ? input.blurState.pressed : input.blurState.released;
+  }
+}
+
 export class MultiBinding extends Binding {
   private readonly bindings: Binding[];
 

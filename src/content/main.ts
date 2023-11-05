@@ -1,45 +1,46 @@
 import * as PIXI from 'pixi.js';
-import {Game} from '../engine/Game.js';
+import {Frame} from '../engine/frame/Frame.js';
+import {GameFrame} from '../engine/frame/GameFrame.js';
+import {PauseFrame} from '../engine/frame/PauseFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
 import {LoadedMap} from './maps/LoadedMap.js';
 
-const app = new PIXI.Application<HTMLCanvasElement>({
-  width: 1200,
-  height: 1200
-});
+class Main {
+  private readonly app: PIXI.Application<HTMLCanvasElement>;
+  private readonly input: Input;
+  private readonly gameFrame: GameFrame;
+  private readonly pauseFrame: PauseFrame;
+  private activeFrame: Frame;
 
-let input = new Input(app.view);
-let game = new Game(input, app.stage, new Vector(app.view.width, app.view.height), LoadedMap);
+  constructor() {
+    this.app = new PIXI.Application<HTMLCanvasElement>({
+      width: 1200,
+      height: 1200
+    });
+    let screenSize = new Vector(this.app.view.width, this.app.view.height);
+    document.body.appendChild(this.app.view);
 
-let measure = () => {
-  let sum = 0, count = 0;
-  setInterval(() => {
-    let start = performance.now();
-    game.update();
-    input.update();
-    let passed = performance.now() - start;
-    sum += passed;
-    count++;
-    console.log(Math.round(passed), Math.round(sum / count));
-  }, 0);
-};
+    this.input = new Input(this.app.view);
+    this.gameFrame = new GameFrame(this.input, this.app.stage, screenSize, LoadedMap);
+    this.pauseFrame = new PauseFrame(this.input, this.app.stage, screenSize);
+    this.activeFrame = this.gameFrame;
 
-let run = () => {
-  let frames = 0;
-  let start = performance.now();
-  document.body.appendChild(app.view);
-  app.ticker.add(delta => {
-    frames++;
-    if (performance.now() - start > 1000) {
-      // console.log('FPS', frames);
-      frames = 0;
-      start = performance.now();
-    }
-    game.update();
-    input.update();
-  });
-};
+    this.gameFrame.addListener('pause', () => this.activeFrame = this.pauseFrame);
+    this.pauseFrame.addListener('pause', () => this.activeFrame = this.gameFrame);
 
-run();
-// measure();
+    this.app.ticker.add(delta => {
+      this.activeFrame.update();
+      this.input.update();
+    });
+  }
+}
+
+new Main();
+
+// todo
+// experience and upgrades
+// spawn in stages
+// bosses
+// random landmarks in maps
+// animations, particles, sounds, parallel scrolling, other effects
