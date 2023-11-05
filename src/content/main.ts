@@ -1,4 +1,5 @@
 import * as PIXI from 'pixi.js';
+import {UiCamera} from '../engine/camera/UiCamera.js';
 import {Frame} from '../engine/frame/Frame.js';
 import {GameFrame} from '../engine/frame/GameFrame.js';
 import {PauseFrame} from '../engine/frame/PauseFrame.js';
@@ -11,34 +12,37 @@ class Main {
   private readonly input: Input;
   private readonly gameFrame: GameFrame;
   private readonly pauseFrame: PauseFrame;
-  private activeFrame: Frame;
+  private activeFrame!: Frame;
 
   constructor() {
     this.app = new PIXI.Application<HTMLCanvasElement>({
       width: 1200,
-      height: 1200
+      height: 1200,
+      eventMode: 'passive',
     });
     let screenSize = new Vector(this.app.view.width, this.app.view.height);
     document.body.appendChild(this.app.view);
 
     this.input = new Input(this.app.view);
+    let camera = new UiCamera(screenSize);
     this.gameFrame = new GameFrame(this.input, screenSize, LoadedMap);
-    this.pauseFrame = new PauseFrame(this.input, screenSize);
+    this.pauseFrame = new PauseFrame(camera, this.gameFrame);
     this.activateFrame(this.gameFrame);
 
     this.gameFrame.addListener('pause', () => this.activateFrame(this.pauseFrame));
-    this.pauseFrame.addListener('pause', () => this.activateFrame(this.gameFrame));
+    this.pauseFrame.addListener('unpause', () => this.activateFrame(this.gameFrame));
 
     this.app.ticker.add(delta => {
-      this.activeFrame.update();
+      this.activeFrame.update(this.input);
       this.input.update();
     });
   }
 
   private activateFrame(frame: Frame) {
     this.activeFrame = frame;
+    frame.onActivate();
     this.app.stage.removeChildren();
-    this.app.stage.addChild(frame.frameStage);
+    this.app.stage.addChild(frame.container);
   }
 }
 

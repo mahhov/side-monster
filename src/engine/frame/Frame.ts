@@ -1,15 +1,7 @@
-import * as PIXI from 'pixi.js';
-import {Input} from '../input/Input.js';
-import {Emitter} from '../util/Emitter.js';
+import {Ui} from '../ui/Ui.js';
 
-export abstract class Frame extends Emitter {
-  protected readonly input: Input;
-  readonly frameStage: PIXI.Container = new PIXI.Container;
-
-  constructor(input: Input) {
-    super();
-    this.input = input;
+export abstract class Frame extends Ui {
+  onActivate() {
+    /* override */
   }
-
-  abstract update(): void;
 }

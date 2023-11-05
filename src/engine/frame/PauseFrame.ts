@@ -1,15 +1,39 @@
+import * as PIXI from 'pixi.js';
+import {UiCamera} from '../camera/UiCamera.js';
 import {controls} from '../input/Control.js';
 import {Input} from '../input/Input.js';
+import {Button} from '../ui/Button.js';
+import {Rect} from '../ui/Rect.js';
 import {Vector} from '../util/Vector.js';
 import {Frame} from './Frame.js';
+import {GameFrame} from './GameFrame.js';
 
 export class PauseFrame extends Frame {
-  constructor(input: Input, screenSize: Vector) {
-    super(input);
+  private readonly gameFrame: GameFrame;
+
+  constructor(camera: UiCamera, gameFrame: GameFrame) {
+    super();
+    this.gameFrame = gameFrame;
+
+    let background = new Rect(camera.xy(new Vector()), camera.xy(new Vector(1)), '#000a');
+    this.container.addChild(background.container);
+
+    let text = new PIXI.Text('Paused', {fill: 0xffffff});
+    text.anchor.set(.5);
+    text.position = camera.xy(new Vector(.5, .3));
+    this.container.addChild(text);
+
+    let button = new Button('Resume', camera.xy(new Vector(.5, .4)), camera.xy(new Vector(.14, .03)));
+    button.addListener('down', () => this.emit('unpause'));
+    this.container.addChild(button.container);
   }
 
-  override update() {
-    if (controls.unpause.get(this.input))
-      this.emit('pause');
+  override onActivate() {
+    this.container.addChildAt(this.gameFrame.container, 0);
+  }
+
+  override update(input: Input) {
+    if (controls.unpause.get(input))
+      this.emit('unpause');
   }
 }

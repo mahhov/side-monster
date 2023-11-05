@@ -50,8 +50,8 @@ export class Player extends Entity {
       .subtract(size.multiply(new Vector(1, rowUp + 1)))
       .subtract(margin.multiply(new Vector(1, rowUp + 1)));
     graphic.clear();
-    graphic.beginFill(bgColor);
     graphic.lineStyle(2, 0x333333);
+    graphic.beginFill(bgColor);
     graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size).array);
     graphic.beginFill(color);
     graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size.multiply(new Vector(fill, 1))).array);
@@ -126,8 +126,8 @@ export class Player extends Entity {
     }
     this.wasGrounded = !!this.physique!.grounded;
 
-    Player.drawUiBar(game, this.uiHealth, 2, 0xcc0000, 0x330000, this.life!.value / this.life!.max);
-    Player.drawUiBar(game, this.uiExperience, 1, 0x00cc00, 0x003300, this.experience / 20);
+    Player.drawUiBar(game, this.uiHealth, 1, 0xcc0000, 0x330000, this.life!.value / this.life!.max);
+    Player.drawUiBar(game, this.uiExperience, 0, 0x00cc00, 0x003300, this.experience / 20);
     super.update(game);
   }
 

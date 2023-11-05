@@ -9,12 +9,12 @@ export class GameFrame extends Frame {
   private readonly game: Game;
 
   constructor(input: Input, screenSize: Vector, MapClass: typeof Map) {
-    super(input);
-    this.game = new Game(input, this.frameStage, screenSize, MapClass);
+    super();
+    this.game = new Game(input, this.container, screenSize, MapClass);
   }
 
-  override update() {
-    if (controls.pause.get(this.input))
+  override update(input: Input) {
+    if (controls.pause.get(input))
       this.emit('pause');
     else
       this.game.update();
