@@ -3,7 +3,9 @@ import {Player} from '../content/entities/Player.js';
 import {Entity} from './entities/Entity.js';
 import {Particle} from './entities/Particle.js';
 import {Game} from './Game.js';
+import {PhysicsLayer} from './physics/IntersectionMetadata.js';
 import {GroundedType} from './physics/Physique.js';
+import {Rect} from './physics/Rect.js';
 import {Tick} from './util/Tick.js';
 import {rand} from './util/util.js';
 import {Vector} from './util/Vector.js';
@@ -72,8 +74,8 @@ export class Brain {
     return entity ? entity.physique!.position.subtract(self!.physique!.position) : new Vector(Infinity);
   }
 
-  static inFront(self: Entity) {
-    return self.physique!.position.add(self.physique!.size.setY(0).scale(self.flipped ? -1 : 1));
+  static inFront(self: Entity, scale: number) {
+    return self.physique!.position.add(self.physique!.size.setY(0).scale(self.flipped ? -scale : scale));
   }
 
   static under(self: Entity) {
@@ -182,6 +184,14 @@ export class Brain {
       Brain.deltaFrom(entityFetcher, game, self).magnitudeSqr < distance;
   }
 
+  canSee(entityFetcher: EntityFetcher, bothDirections: boolean = false, distance: number = .5): When {
+    return (game, self) => {
+      let delta = Brain.deltaFrom(entityFetcher, game, self);
+      return Math.abs(delta.x) < distance && (delta.x < 0 === self.flipped || bothDirections) && Math.abs(delta.y) < self.physique!.size.y;
+    };
+  }
+
+
   isGrounded(): When {
     return (game, self) =>
       self.physique!.grounded !== GroundedType.FALSE;
@@ -195,6 +205,13 @@ export class Brain {
   zeroXVelocity(): When {
     return (game, self) =>
       !self.physique!.velocity.x;
+  }
+
+  atCliff(): When {
+    return (game, self) => {
+      let rect = new Rect(Brain.inFront(self, 2).add(new Vector(0, .1)), self.physique!.size);
+      return !game.physics.findIntersectionOfRectAndLayer(rect, new Vector(), PhysicsLayer.PASSIVE, 1, false, true).length;
+    };
   }
 
   isFacing(entityFetcher: EntityFetcher): When {

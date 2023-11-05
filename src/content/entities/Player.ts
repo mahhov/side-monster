@@ -110,7 +110,7 @@ export class Player extends Entity {
     }
     // attack
     if (this.physique!.grounded && !this.wasGrounded)
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, Brain.under(this), this.physique!.size.multiply(new Vector(4, 1.5)), new Vector(), 1, 10));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(4, 1.5)), new Vector(), 1, 10));
     this.wasGrounded = !!this.physique!.grounded;
 
     Player.drawUiBar(game, this.uiHealth, 1, 0xff0000, this.life!.value / this.life!.max);

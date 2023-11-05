@@ -13,7 +13,7 @@ export class Game {
   readonly input: Input;
   private readonly graphicsHolder: GraphicsHolder;
   private entities: Entity[] = [];
-  private readonly physics: Physics;
+  readonly physics: Physics;
   readonly camera: Camera;
   readonly map: Map;
   player?: Player;

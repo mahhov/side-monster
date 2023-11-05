@@ -143,7 +143,7 @@ export class Physics extends Entity {
     return intersections;
   }
 
-  private findIntersectionOfRectAndLayer(rect: Rect, delta: Vector, layer: PhysicsLayer, maxRatio: number, wantAll: boolean, wantStill: boolean): Intersection[] {
+  findIntersectionOfRectAndLayer(rect: Rect, delta: Vector, layer: PhysicsLayer, maxRatio: number, wantAll: boolean, wantStill: boolean): Intersection[] {
     let intersections: Intersection[] = [];
     this.physiques[layer].forEach(physique => {
       let intersection = wantStill ?

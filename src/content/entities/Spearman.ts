@@ -41,7 +41,7 @@ export class Spearman extends Entity {
       .when(brain.isState('attack'))
       .when(brain.isGrounded())
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self), new Vector(.1), new Vector(), 1, 1)));
+        new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self, 1), new Vector(.1), new Vector(), 1, 1)));
     brain
       .when(brain.isState('attack'))
       .when(brain.isGrounded())
