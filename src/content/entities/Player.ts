@@ -16,8 +16,10 @@ export class Player extends Entity {
   private jumps: number = this.maxJumps;
   private hook?: HookProjectile;
   private wasGrounded: boolean = false;
+  private experience: number = 0;
 
   private uiHealth = new PIXI.Graphics();
+  private uiExperience = new PIXI.Graphics();
 
   constructor(position: Vector) {
     super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100, Player.initBrain());
@@ -25,6 +27,8 @@ export class Player extends Entity {
 
     this.uiHealth = new PIXI.Graphics();
     this.uiGraphic!.addChild(this.uiHealth);
+    this.uiExperience = new PIXI.Graphics();
+    this.uiGraphic!.addChild(this.uiExperience);
   }
 
   static initBrain() {
@@ -38,15 +42,15 @@ export class Player extends Entity {
     return brain;
   }
 
-  private static drawUiBar(game: Game, graphic: PIXI.Graphics, rowUp: number, color: number, fill: number) {
+  private static drawUiBar(game: Game, graphic: PIXI.Graphics, rowUp: number, color: number, bgColor: number, fill: number) {
     let margin = new Vector(.01);
     let size = new Vector(.4, .02);
     let position = new Vector(1)
       .subtract(size.multiply(new Vector(1, rowUp + 1)))
       .subtract(margin.multiply(new Vector(1, rowUp + 1)));
     graphic.clear();
-    graphic.beginFill(0x000000);
-    graphic.lineStyle(2, 0xFFFFFF);
+    graphic.beginFill(bgColor);
+    graphic.lineStyle(2, 0x333333);
     graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size).array);
     graphic.beginFill(color);
     graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size.multiply(new Vector(fill, 1))).array);
@@ -113,7 +117,13 @@ export class Player extends Entity {
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(4, 1.5)), new Vector(), 1, 10));
     this.wasGrounded = !!this.physique!.grounded;
 
-    Player.drawUiBar(game, this.uiHealth, 1, 0xff0000, this.life!.value / this.life!.max);
+    Player.drawUiBar(game, this.uiHealth, 2, 0xcc0000, 0x330000, this.life!.value / this.life!.max);
+    Player.drawUiBar(game, this.uiExperience, 1, 0x00cc00, 0x003300, this.experience / 20);
     super.update(game);
+  }
+  addExperience(amount: number) {
+    this.experience += amount;
+    // todo level up
+    this.experience = this.experience % 20;
   }
 }
