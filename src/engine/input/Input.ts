@@ -42,7 +42,8 @@ export class Input {
   }
 
   update() {
-    [...Object.values(this.keys), ...Object.values(this.mouseButtons)].forEach(state => state.update());
+    [...Object.values(this.keys), ...Object.values(this.mouseButtons), this.blurState]
+      .forEach(state => state.update());
     this.mouseScroll = 0;
   }
 

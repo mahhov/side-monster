@@ -41,7 +41,7 @@ export class Villager extends Entity {
       .then(brain.walk(.002));
     brain
       .when(brain.death())
-      .then(brain.bleed(3))
+      .then(brain.bleed(3));
     return brain;
   }
 }
