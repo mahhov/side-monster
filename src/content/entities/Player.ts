@@ -17,6 +17,7 @@ export class Player extends Entity {
   private hook?: HookProjectile;
   private wasGrounded: boolean = false;
   private experience: number = 0;
+  private lastVelocity: Vector = new Vector();
 
   private uiHealth = new PIXI.Graphics();
   private uiExperience = new PIXI.Graphics();
@@ -57,6 +58,9 @@ export class Player extends Entity {
   }
 
   override update(game: Game) {
+    let velocityChange = this.physique!.velocity.subtract(this.lastVelocity);
+    this.lastVelocity = this.physique!.velocity;
+
     this.flipped = game.input.mousePosition.x < .5;
     if (this.physique!.grounded || this.physique!.climbing)
       this.jumps = this.maxJumps;
@@ -66,6 +70,7 @@ export class Player extends Entity {
     let jumpHorizBoost = 1.5;
     let climbJumpHorizBoost = 50;
     let hoverPower = .00135;
+    let downHoverPower = hoverPower * 3;
     let hookPower = .0015;
     let hookPullback = .15;
 
@@ -93,7 +98,7 @@ export class Player extends Entity {
         game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100));
     }
     if (controls.hoverDown.get(game.input))
-      this.physique!.velocity.y += hoverPower;
+      this.physique!.velocity.y += downHoverPower;
     // hook
     if (controls.hook.get(game.input)) {
       if (!this.hook) {
@@ -113,14 +118,19 @@ export class Player extends Entity {
       this.physique!.velocity = this.physique!.velocity.add(delta.scale(hookPower));
     }
     // attack
-    if (this.physique!.grounded && !this.wasGrounded)
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(4, 1.5)), new Vector(), 1, 10));
+    if (this.physique!.grounded && !this.wasGrounded) {
+      let scale = Math.max(-velocityChange.y * 100 - 4, 1);
+      [...Array(Math.ceil(50 * scale))].forEach(() =>
+        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(scale), 100)));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(4, 1.5)).scale(scale), new Vector(), 1, 10));
+    }
     this.wasGrounded = !!this.physique!.grounded;
 
     Player.drawUiBar(game, this.uiHealth, 2, 0xcc0000, 0x330000, this.life!.value / this.life!.max);
     Player.drawUiBar(game, this.uiExperience, 1, 0x00cc00, 0x003300, this.experience / 20);
     super.update(game);
   }
+
   addExperience(amount: number) {
     this.experience += amount;
     // todo level up
