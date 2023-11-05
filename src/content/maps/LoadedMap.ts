@@ -34,9 +34,6 @@ export class LoadedMap extends Map {
     let chunkArray = [chunk1, chunk2, chunk3, chunk4].flatMap(chunk => [chunk, LoadedMap.flip(chunk)]);
     let layout: Layout = [
       [chunkArray, chunkArray, chunkArray, chunkArray],
-      [chunkArray, chunkArray, chunkArray, chunkArray],
-      [chunkArray, chunkArray, chunkArray, chunkArray],
-      [chunkArray, chunkArray, chunkArray, chunkArray],
     ];
 
     let layoutSize = new Vector(layout[0].length, layout.length);
@@ -55,11 +52,11 @@ export class LoadedMap extends Map {
   }
 
   override update(game: Game) {
-    if (this.scaledSize && this.timer.value % 200 === 50) {
-      this.addVillager(game, (this.timer.value + 50) / 300);
-      this.addJumpyVillager(game, (this.timer.value + 50) / 600);
-      this.addSpearman(game, (this.timer.value) / 1000);
-      this.addArcher(game, (this.timer.value) / 1000);
+    if (this.scaledSize && this.timer.value % 600 === 50) {
+      this.addVillager(game, 1 + (this.timer.value + 50) / 1000);
+      this.addJumpyVillager(game, (this.timer.value + 50) / 4000);
+      this.addSpearman(game, (this.timer.value) / 3000);
+      this.addArcher(game, (this.timer.value) / 4000);
     }
 
     super.update(game);
