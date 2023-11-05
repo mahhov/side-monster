@@ -283,7 +283,7 @@ export class Brain {
   gravitateTowards(entityFetcher: EntityFetcher, speed: number): Then {
     return (game, self) => {
       let delta = Brain.deltaFrom(entityFetcher, game, self);
-      self.physique!.velocity = self.physique!.velocity.add(delta.scale(speed / delta.magnitudeSqr));
+      self.physique!.velocity = self.physique!.velocity.add(delta.scale(speed / Math.max(delta.magnitudeSqr, .05)));
     };
   }
 

@@ -15,12 +15,12 @@ export class BloodProjectile extends Entity {
   static initBrain() {
     let brain = new Brain();
     brain
-      .when(brain.delay(300, DelayRepeat.CONTINUOUS_AFTER_N))
+      .when(brain.delay(700, DelayRepeat.CONTINUOUS_AFTER_N))
       .then(brain.removeSelf());
     brain
       .when(brain.delay(30, DelayRepeat.CONTINUOUS_AFTER_N))
       .when(brain.near(brain.getPlayer(), .2))
-      .then(brain.gravitateTowards(brain.getPlayer(), .00005));
+      .then(brain.gravitateTowards(brain.getPlayer(), .0001));
     brain
       .when(brain.entityExists(brain.getIntersectionsWithLife(true)))
       .when(brain.lifeBelow(brain.getIntersectionsWithLife(true), 1))
