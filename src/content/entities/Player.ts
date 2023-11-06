@@ -6,6 +6,7 @@ import {Game} from '../../engine/Game.js';
 import {controls} from '../../engine/input/Control.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
+import {Bar} from '../../engine/ui/Bar.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {AttackProjectile} from './AttackProjectile.js';
@@ -19,17 +20,17 @@ export class Player extends Entity {
   private experience: number = 0;
   private lastVelocity: Vector = new Vector();
 
-  private uiHealth = new PIXI.Graphics();
-  private uiExperience = new PIXI.Graphics();
+  private readonly uiHealth: Bar;
+  private readonly uiExperience: Bar;
 
-  constructor(position: Vector) {
+  constructor(position: Vector, game: Game) {
     super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100, Player.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/man.png');
+    this.uiHealth = Player.createUiBar(game, 1, 0xcc0000, 0x330000);
+    this.uiContainer!.addChild(this.uiHealth.container);
+    this.uiExperience = Player.createUiBar(game, 0, 0x00cc00, 0x003300);
+    this.uiContainer!.addChild(this.uiExperience.container);
 
-    this.uiHealth = new PIXI.Graphics();
-    this.uiGraphic!.addChild(this.uiHealth);
-    this.uiExperience = new PIXI.Graphics();
-    this.uiGraphic!.addChild(this.uiExperience);
   }
 
   static initBrain() {
@@ -43,18 +44,13 @@ export class Player extends Entity {
     return brain;
   }
 
-  private static drawUiBar(game: Game, graphic: PIXI.Graphics, rowUp: number, color: number, bgColor: number, fill: number) {
+  private static createUiBar(game: Game, rowUp: number, color: PIXI.ColorSource, bgColor: PIXI.ColorSource) {
     let margin = new Vector(.01);
     let size = new Vector(.4, .02);
     let position = new Vector(1)
       .subtract(size.multiply(new Vector(1, rowUp + 1)))
       .subtract(margin.multiply(new Vector(1, rowUp + 1)));
-    graphic.clear();
-    graphic.lineStyle(2, 0x333333);
-    graphic.beginFill(bgColor);
-    graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size).array);
-    graphic.beginFill(color);
-    graphic.drawRect(...game.camera.uiXy(position).array, ...game.camera.uiXy(size.multiply(new Vector(fill, 1))).array);
+    return new Bar(game.camera.uiXy(position), game.camera.uiXy(size), 0x333333, bgColor, color);
   }
 
   override update(game: Game) {
@@ -126,8 +122,8 @@ export class Player extends Entity {
     }
     this.wasGrounded = !!this.physique!.grounded;
 
-    Player.drawUiBar(game, this.uiHealth, 1, 0xcc0000, 0x330000, this.life!.value / this.life!.max);
-    Player.drawUiBar(game, this.uiExperience, 0, 0x00cc00, 0x003300, this.experience / 20);
+    this.uiHealth.fill = this.life!.value / this.life!.max;
+    this.uiExperience.fill = this.experience / 20;
     super.update(game);
   }
 

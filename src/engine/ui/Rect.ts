@@ -3,7 +3,6 @@ import {Vector} from '../util/Vector.js';
 import {Ui} from './Ui.js';
 
 export class Rect extends Ui {
-
   constructor(position: Vector, size: Vector, color: PIXI.ColorSource) {
     super();
     let graphics = new PIXI.Graphics();

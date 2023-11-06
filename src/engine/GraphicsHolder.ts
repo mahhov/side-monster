@@ -11,16 +11,16 @@ export class GraphicsHolder {
   }
 
   addEntity(entity: Entity) {
-    if (entity.graphic)
-      this.graphics.addChild(entity.graphic);
-    if (entity.uiGraphic)
-      this.uiGraphics.addChild(entity.uiGraphic);
+    if (entity.container)
+      this.graphics.addChild(entity.container);
+    if (entity.uiContainer)
+      this.uiGraphics.addChild(entity.uiContainer);
   }
 
   removeEntity(entity: Entity) {
-    if (entity.graphic)
-      this.graphics.removeChild(entity.graphic);
-    if (entity.uiGraphic)
-      this.uiGraphics.removeChild(entity.uiGraphic);
+    if (entity.container)
+      this.graphics.removeChild(entity.container);
+    if (entity.uiContainer)
+      this.uiGraphics.removeChild(entity.uiContainer);
   }
 }

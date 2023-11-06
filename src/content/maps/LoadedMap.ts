@@ -48,7 +48,9 @@ export class LoadedMap extends Map {
     this.addFloorV(game, new Vector(), this.scaledSize.setX(scale.x)); // left wall
     this.addFloorV(game, this.scaledSize.setY(0), this.scaledSize.setX(scale.x)); // right wall
 
-    game.addPlayer(new Player(this.scaledSize.scale(.5)));
+    game.addPlayer(new Player(this.scaledSize.scale(.5), game));
+
+    this.timer.update(50000);
   }
 
   override update(game: Game) {
