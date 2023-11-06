@@ -18,7 +18,7 @@ export class PauseFrame extends Frame {
     let background = new Rect(camera.xy(new Vector()), camera.xy(new Vector(1)), '#000a');
     this.container.addChild(background.container);
 
-    let text = new PIXI.Text('Paused', {fill: 0xffffff});
+    let text = new PIXI.Text('Paused', {fill: '#fff'});
     text.anchor.set(.5);
     text.position = camera.xy(new Vector(.5, .3));
     this.container.addChild(text);

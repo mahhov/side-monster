@@ -18,7 +18,7 @@ export class FlatPeaceMap extends Map {
   }
 
   protected override init(game: Game) {
-    game.addPlayer(new Player(FlatPeaceMap.size.scale(.5)));
+    game.addPlayer(new Player(FlatPeaceMap.size.scale(.5), game));
 
     let thickness = .01;
     let thicknessV = new Vector(.01);

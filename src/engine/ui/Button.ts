@@ -1,26 +1,28 @@
 import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
+import {Rect} from './Rect.js';
 import {Ui} from './Ui.js';
 
 export class Button extends Ui {
-  private readonly coords: [number, number, number, number];
-  private readonly outline: PIXI.Graphics;
+  private readonly bg: Rect;
+  private readonly hoverBg: Rect;
 
-  constructor(string: string, position: Vector, size: Vector) {
+  constructor(string: string, center: Vector, size: Vector) {
     super();
-    this.coords = [...position.subtract(size.scale(.5)).array, ...size.array];
 
-    this.outline = new PIXI.Graphics();
+    let topLeft = center.subtract(size.scale(.5));
+
+    this.bg = new Rect(topLeft, size, '#fff', '#0000');
+    this.hoverBg = new Rect(topLeft, size, '#fff', '#444');
     this.hover = false;
-    this.container.addChild(this.outline);
 
-    let text = new PIXI.Text(string, {fill: 0xffffff});
+    let text = new PIXI.Text(string, {fill: '#fff'});
     text.anchor.set(.5);
-    text.position = position;
+    text.position = center;
     this.container.addChild(text);
 
     this.container.eventMode = 'static';
-    this.container.hitArea = new PIXI.Rectangle(...this.coords);
+    this.container.hitArea = new PIXI.Rectangle(...topLeft.array, ...size.array);
     this.container.on('pointerdown', () => {
       this.hover = false;
       this.emit('down');
@@ -30,9 +32,7 @@ export class Button extends Ui {
   }
 
   private set hover(hover: boolean) {
-    this.outline.clear();
-    this.outline.lineStyle(2, 0x333333);
-    this.outline.beginFill(hover ? 0x33333 : 0x000000);
-    this.outline.drawRect(...this.coords);
+    this.container.removeChild(hover ? this.bg.container : this.hoverBg.container);
+    this.container.addChildAt(hover ? this.hoverBg.container : this.bg.container, 0);
   }
 }

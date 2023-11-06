@@ -26,11 +26,10 @@ export class Player extends Entity {
   constructor(position: Vector, game: Game) {
     super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100, Player.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/man.png');
-    this.uiHealth = Player.createUiBar(game, 1, 0xcc0000, 0x330000);
+    this.uiHealth = Player.createUiBar(game, 1, '#c00', '#300');
     this.uiContainer!.addChild(this.uiHealth.container);
-    this.uiExperience = Player.createUiBar(game, 0, 0x00cc00, 0x003300);
+    this.uiExperience = Player.createUiBar(game, 0, '#0c0', '#030');
     this.uiContainer!.addChild(this.uiExperience.container);
-
   }
 
   static initBrain() {
@@ -50,7 +49,7 @@ export class Player extends Entity {
     let position = new Vector(1)
       .subtract(size.multiply(new Vector(1, rowUp + 1)))
       .subtract(margin.multiply(new Vector(1, rowUp + 1)));
-    return new Bar(game.camera.uiXy(position), game.camera.uiXy(size), 0x333333, bgColor, color);
+    return new Bar(game.camera.uiXy(position), game.camera.uiXy(size), '#aaa', bgColor, color);
   }
 
   override update(game: Game) {

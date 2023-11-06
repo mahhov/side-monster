@@ -1,33 +1,23 @@
 import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
+import {Rect} from './Rect.js';
 import {Ui} from './Ui.js';
 
 export class Bar extends Ui {
-  private readonly position: Vector;
-  private readonly size: Vector;
-  private readonly outlineColor: PIXI.ColorSource;
-  private readonly bgColor: PIXI.ColorSource;
-  private readonly fillColor: PIXI.ColorSource;
-  private readonly graphics: PIXI.Graphics;
+  private readonly backgroundRect: Rect;
+  private readonly fillRect: Rect;
 
   constructor(position: Vector, size: Vector, outlineColor: PIXI.ColorSource, bgColor: PIXI.ColorSource, fillColor: PIXI.ColorSource) {
     super();
-    this.position = position;
-    this.size = size;
-    this.outlineColor = outlineColor;
-    this.bgColor = bgColor;
-    this.fillColor = fillColor;
-    this.graphics = new PIXI.Graphics();
-    this.container.addChild(this.graphics);
+    this.backgroundRect = new Rect(new Vector(), size, outlineColor, bgColor);
+    this.container.addChild(this.backgroundRect.container);
+    this.fillRect = new Rect(new Vector(), size, outlineColor, fillColor);
+    this.container.addChild(this.fillRect.container);
+    this.container.position = position;
     this.fill = 0;
   }
 
   set fill(ratio: number) {
-    this.graphics.clear();
-    this.graphics.lineStyle(2, this.outlineColor);
-    this.graphics.beginFill(this.bgColor);
-    this.graphics.drawRect(...this.position.array, ...this.size.array);
-    this.graphics.beginFill(this.fillColor);
-    this.graphics.drawRect(...this.position.array, ...this.size.multiply(new Vector(ratio, 1)).array);
+    this.fillRect.container.scale.x = ratio;
   }
 }
