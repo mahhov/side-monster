@@ -5,6 +5,7 @@ import {GameFrame} from '../engine/frame/GameFrame.js';
 import {PauseFrame} from '../engine/frame/PauseFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
+import {PlayerData} from './data/Stat.js';
 import {LoadedMap} from './maps/LoadedMap.js';
 
 class Main {
@@ -25,7 +26,7 @@ class Main {
 
     this.input = new Input(this.app.view);
     let camera = new UiCamera(screenSize);
-    this.gameFrame = new GameFrame(this.input, screenSize, LoadedMap);
+    this.gameFrame = new GameFrame(this.input, new PlayerData(), screenSize, LoadedMap);
     this.pauseFrame = new PauseFrame(camera, this.gameFrame);
     this.activateFrame(this.gameFrame);
 

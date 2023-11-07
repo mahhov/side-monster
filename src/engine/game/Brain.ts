@@ -106,8 +106,6 @@ export class Brain {
     return rule.then(then);
   }
 
-  // EntityFetchers
-
   run(game: Game, self: Entity) {
     let state = this.state;
     this.rules.forEach(rule => rule.run(game, self));
