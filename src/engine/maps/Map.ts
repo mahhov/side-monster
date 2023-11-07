@@ -1,5 +1,5 @@
 import {Entity} from '../entities/Entity.js';
-import {Game} from '../Game.js';
+import {Game} from '../game/Game.js';
 import {Tick} from '../util/Tick.js';
 
 export class Map extends Entity {

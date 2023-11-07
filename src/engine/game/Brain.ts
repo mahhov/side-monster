@@ -1,14 +1,14 @@
-import {BloodProjectile} from '../content/entities/BloodProjectile.js';
-import {Player} from '../content/entities/Player.js';
-import {Entity} from './entities/Entity.js';
-import {Particle} from './entities/Particle.js';
+import {BloodProjectile} from '../../content/entities/BloodProjectile.js';
+import {Player} from '../../content/entities/Player.js';
+import {Entity} from '../entities/Entity.js';
+import {Particle} from '../entities/Particle.js';
+import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
+import {GroundedType} from '../physics/Physique.js';
+import {Rect} from '../physics/Rect.js';
+import {Tick} from '../util/Tick.js';
+import {rand} from '../util/util.js';
+import {Vector} from '../util/Vector.js';
 import {Game} from './Game.js';
-import {PhysicsLayer} from './physics/IntersectionMetadata.js';
-import {GroundedType} from './physics/Physique.js';
-import {Rect} from './physics/Rect.js';
-import {Tick} from './util/Tick.js';
-import {rand} from './util/util.js';
-import {Vector} from './util/Vector.js';
 
 export enum DelayRepeat {
   ONCE_AFTER_N,

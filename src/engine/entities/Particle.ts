@@ -1,4 +1,4 @@
-import {Brain, DelayRepeat} from '../Brain.js';
+import {Brain, DelayRepeat} from '../game/Brain.js';
 import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {Physique} from '../physics/Physique.js';
 import {Vector} from '../util/Vector.js';

@@ -1,4 +1,4 @@
-import {Game} from '../Game.js';
+import {Game} from '../game/Game.js';
 import {Vector} from '../util/Vector.js';
 import {Camera} from './Camera.js';
 

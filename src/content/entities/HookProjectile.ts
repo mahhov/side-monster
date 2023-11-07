@@ -1,6 +1,6 @@
-import {Brain, DelayRepeat} from '../../engine/Brain.js';
 import {Entity} from '../../engine/entities/Entity.js';
-import {Game} from '../../engine/Game.js';
+import {Brain, DelayRepeat} from '../../engine/game/Brain.js';
+import {Game} from '../../engine/game/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';

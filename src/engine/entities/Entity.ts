@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
-import {Brain} from '../Brain.js';
-import {Game} from '../Game.js';
+import {Brain} from '../game/Brain.js';
+import {Game} from '../game/Game.js';
 import {Physique} from '../physics/Physique.js';
 import {Tick} from '../util/Tick.js';
 import {Vector} from '../util/Vector.js';

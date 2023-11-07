@@ -1,4 +1,4 @@
-import {Game} from '../Game.js';
+import {Game} from '../game/Game.js';
 import {controls} from '../input/Control.js';
 import {Input} from '../input/Input.js';
 import {Map} from '../maps/Map.js';

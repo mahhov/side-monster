@@ -1,5 +1,5 @@
 import {Entity} from '../entities/Entity.js';
-import {Game} from '../Game.js';
+import {Game} from '../game/Game.js';
 import {epsilon} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {Intersection} from './Intersection.js';

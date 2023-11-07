@@ -1,5 +1,5 @@
 import {Tile} from '../../engine/entities/Tile.js';
-import {Game} from '../../engine/Game.js';
+import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
