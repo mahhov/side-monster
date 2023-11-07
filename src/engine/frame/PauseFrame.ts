@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
+import {controls} from '../../content/input/Control.js';
 import {UiCamera} from '../camera/UiCamera.js';
-import {controls} from '../input/Control.js';
 import {Input} from '../input/Input.js';
 import {Button} from '../ui/Button.js';
 import {Rect} from '../ui/Rect.js';

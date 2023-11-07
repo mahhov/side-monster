@@ -3,12 +3,12 @@ import {Entity} from '../../engine/entities/Entity.js';
 import {Particle} from '../../engine/entities/Particle.js';
 import {Brain} from '../../engine/game/Brain.js';
 import {Game} from '../../engine/game/Game.js';
-import {controls} from '../../engine/input/Control.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Bar} from '../../engine/ui/Bar.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {controls} from '../input/Control.js';
 import {AttackProjectile} from './AttackProjectile.js';
 import {HookProjectile} from './HookProjectile.js';
 
