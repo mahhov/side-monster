@@ -6,6 +6,7 @@ import {Game} from '../../engine/game/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Bar} from '../../engine/ui/Bar.js';
+import {Tick} from '../../engine/util/Tick.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {controls} from '../input/Control.js';
@@ -14,7 +15,7 @@ import {HookProjectile} from './HookProjectile.js';
 
 export class Player extends Entity {
   private readonly maxJumps: number = 3;
-  private jumps: number = this.maxJumps;
+  private jumps = Tick.countdown(3);
   private hook?: HookProjectile;
   private wasGrounded: boolean = false;
   private experience: number = 0;
@@ -58,7 +59,7 @@ export class Player extends Entity {
 
     this.flipped = game.input.mousePosition.x < .5;
     if (this.physique!.grounded || this.physique!.climbing)
-      this.jumps = this.maxJumps;
+      this.jumps.update(Infinity);
 
     let horizAcc = this.physique!.grounded ? .003 : 0.0014;
     let jumpPower = .0195;
@@ -75,9 +76,9 @@ export class Player extends Entity {
     if (controls.moveRight.get(game.input))
       this.physique!.velocity.x += horizAcc;
     // jump
-    if (controls.jump.get(game.input) && this.jumps && this.physique!.velocity.y > -jumpPower) {
+    if (controls.jump.get(game.input) && this.jumps.value && this.physique!.velocity.y > -jumpPower) {
       this.physique!.velocity = this.physique!.velocity.setY(-jumpPower);
-      this.jumps--;
+      this.jumps.update();
       if (this.physique!.grounded)
         this.physique!.velocity.x *= jumpHorizBoost;
       // todo climbing logic isn't accurate
