@@ -1,6 +1,6 @@
 import {toUiString} from '../../engine/util/util.js';
 
-enum StatId {
+export enum StatId {
   LIFE,
   LIFE_REGEN_OVER_TIME,
   LIFE_REGEN_PER_BLOOD,
@@ -25,8 +25,8 @@ enum StatId {
 
 // Generic class used by techniques, traits, & equipment.
 export class Stat {
-  private readonly id: StatId;
-  private readonly value: number;
+  readonly id: StatId;
+  readonly value: number;
 
   constructor(id: StatId, value: number) {
     this.id = id;
@@ -39,8 +39,8 @@ export class Stat {
 }
 
 export class StatItem {
-  private readonly name: string;
-  private readonly stats: Stat[];
+  readonly name: string;
+  readonly stats: Stat[];
 
   constructor(name: string, stats: Stat[]) {
     this.name = name;
@@ -49,25 +49,35 @@ export class StatItem {
 }
 
 export class PlayerData {
-  private readonly base: Stat[] = [];
+  private readonly baseStats: Stat[] = [];
   private readonly equippedItems: StatItem[] = [];
   private readonly inventoryItems: StatItem[] = [];
 
   constructor() {
-    this.base.push(new Stat(StatId.LIFE, 100));
-    this.base.push(new Stat(StatId.ATTACK_DAMAGE, 10));
-    this.base.push(new Stat(StatId.ATTACK_DAMAGE_VELOCITY_SCALE, 1));
-    this.base.push(new Stat(StatId.ATTACK_RANGE, 4));
-    this.base.push(new Stat(StatId.ATTACK_RANGE_VELOCITY_SCALE, 1));
-    this.base.push(new Stat(StatId.HORIZ_ACC, .003));
-    this.base.push(new Stat(StatId.HORIZ_ACC_AIR, .0014));
-    this.base.push(new Stat(StatId.JUMP_COUNT, 3));
-    this.base.push(new Stat(StatId.JUMP_POWER, .0195));
-    this.base.push(new Stat(StatId.JUMP_HORIZONTAL_BOOST, 1.5));
-    this.base.push(new Stat(StatId.HOVER_POWER, .00135));
-    this.base.push(new Stat(StatId.DOWN_HOVER_POWER, .00135 * 3));
-    this.base.push(new Stat(StatId.HOOK_POWER, .0015));
-    this.base.push(new Stat(StatId.HOOK_PULLBACK, .15));
-    this.base.push(new Stat(StatId.HOOK_VELOCITY, .1));
+    this.baseStats.push(new Stat(StatId.LIFE, 100));
+    this.baseStats.push(new Stat(StatId.ATTACK_DAMAGE, 10));
+    this.baseStats.push(new Stat(StatId.ATTACK_DAMAGE_VELOCITY_SCALE, 1));
+    this.baseStats.push(new Stat(StatId.ATTACK_RANGE, 4));
+    this.baseStats.push(new Stat(StatId.ATTACK_RANGE_VELOCITY_SCALE, 1));
+    this.baseStats.push(new Stat(StatId.HORIZ_ACC, .003));
+    this.baseStats.push(new Stat(StatId.HORIZ_ACC_AIR, .0014));
+    this.baseStats.push(new Stat(StatId.JUMP_COUNT, 3));
+    this.baseStats.push(new Stat(StatId.JUMP_POWER, .0195));
+    this.baseStats.push(new Stat(StatId.JUMP_HORIZONTAL_BOOST, 1.5));
+    this.baseStats.push(new Stat(StatId.HOVER_POWER, .00135));
+    this.baseStats.push(new Stat(StatId.DOWN_HOVER_POWER, .00135 * 3));
+    this.baseStats.push(new Stat(StatId.HOOK_POWER, .0015));
+    this.baseStats.push(new Stat(StatId.HOOK_PULLBACK, .15));
+    this.baseStats.push(new Stat(StatId.HOOK_VELOCITY, .1));
+  }
+
+  private get stats(): Stat[] {
+    return this.baseStats.concat(this.equippedItems.flatMap(item => item.stats));
+  }
+
+  get(id: StatId) {
+    return this.stats
+      .filter(stat => stat.id === id)
+      .reduce((sum, stat) => sum + stat.value, 0);
   }
 }

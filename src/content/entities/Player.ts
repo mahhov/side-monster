@@ -7,15 +7,16 @@ import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Bar} from '../../engine/ui/Bar.js';
 import {Tick} from '../../engine/util/Tick.js';
-import {rand} from '../../engine/util/util.js';
+import {clamp, rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {StatId} from '../data/Stat.js';
 import {controls} from '../input/Control.js';
 import {AttackProjectile} from './AttackProjectile.js';
 import {HookProjectile} from './HookProjectile.js';
 
 export class Player extends Entity {
   private readonly maxJumps: number = 3;
-  private jumps = Tick.countdown(3);
+  private jumps: Tick;
   private hook?: HookProjectile;
   private wasGrounded: boolean = false;
   private experience: number = 0;
@@ -25,12 +26,15 @@ export class Player extends Entity {
   private readonly uiExperience: Bar;
 
   constructor(position: Vector, game: Game) {
-    super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), 100, Player.initBrain());
+    super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), game.playerData.get(StatId.LIFE), Player.initBrain());
+
     this.addSpriteAndAdjustSize('../../resources/images/man.png');
     this.uiHealth = Player.createUiBar(game, 1, '#c00', '#300');
     this.uiContainer!.addChild(this.uiHealth.container);
     this.uiExperience = Player.createUiBar(game, 0, '#0c0', '#030');
     this.uiContainer!.addChild(this.uiExperience.container);
+
+    this.jumps = Tick.countdown(game.playerData.get(StatId.JUMP_COUNT));
   }
 
   static initBrain() {
@@ -58,17 +62,17 @@ export class Player extends Entity {
     this.lastVelocity = this.physique!.velocity;
 
     this.flipped = game.input.mousePosition.x < .5;
-    if (this.physique!.grounded || this.physique!.climbing)
+    if (this.physique!.grounded)
       this.jumps.update(Infinity);
 
-    let horizAcc = this.physique!.grounded ? .003 : 0.0014;
-    let jumpPower = .0195;
-    let jumpHorizBoost = 1.5;
-    let climbJumpHorizBoost = 50;
-    let hoverPower = .00135;
-    let downHoverPower = hoverPower * 3;
-    let hookPower = .0015;
-    let hookPullback = .15;
+    let horizAcc = this.physique!.grounded ? game.playerData.get(StatId.HORIZ_ACC) : game.playerData.get(StatId.HORIZ_ACC_AIR);
+    let jumpPower = game.playerData.get(StatId.JUMP_POWER);
+    let jumpHorizBoost = game.playerData.get(StatId.JUMP_HORIZONTAL_BOOST);
+    let hoverPower = game.playerData.get(StatId.HOVER_POWER);
+    let downHoverPower = game.playerData.get(StatId.DOWN_HOVER_POWER);
+    let hookPower = game.playerData.get(StatId.HOOK_POWER);
+    let hookPullback = game.playerData.get(StatId.HOOK_PULLBACK);
+    let hookVelocity = game.playerData.get(StatId.HOOK_VELOCITY);
 
     // walk
     if (controls.moveLeft.get(game.input))
@@ -81,9 +85,6 @@ export class Player extends Entity {
       this.jumps.update();
       if (this.physique!.grounded)
         this.physique!.velocity.x *= jumpHorizBoost;
-      // todo climbing logic isn't accurate
-      // if (this.physique!.climbing)
-      //   this.physique!.velocity.x *= -climbJumpHorizBoost;
       [...Array(50)].forEach(() =>
         game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100)));
     }
@@ -98,7 +99,7 @@ export class Player extends Entity {
     // hook
     if (controls.hook.get(game.input)) {
       if (!this.hook) {
-        this.hook = new HookProjectile(this, game.input.mousePosition.subtract(new Vector(.5)).unit);
+        this.hook = new HookProjectile(this, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(hookVelocity));
         game.addEntity(this.hook);
       }
     } else if (this.hook) {
@@ -115,10 +116,13 @@ export class Player extends Entity {
     }
     // attack
     if (this.physique!.grounded && !this.wasGrounded) {
-      let scale = Math.max(-velocityChange.y * 100 - 4, 1);
+      let scale = clamp(-velocityChange.y * 100 - 5, 0, 10);
+      let damage = game.playerData.get(StatId.ATTACK_DAMAGE) * (1 + game.playerData.get(StatId.ATTACK_DAMAGE_VELOCITY_SCALE) * scale);
+      let range = game.playerData.get(StatId.ATTACK_RANGE) * (1 + game.playerData.get(StatId.ATTACK_RANGE_VELOCITY_SCALE) * scale);
+      console.log(scale, damage, range);
       [...Array(Math.ceil(50 * scale))].forEach(() =>
-        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(scale), 100)));
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(4, 1.5)).scale(scale), new Vector(), 1, 10));
+        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(range), 100)));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(range, 1.5)), new Vector(), 1, damage));
     }
     this.wasGrounded = !!this.physique!.grounded;
 

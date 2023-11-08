@@ -8,8 +8,8 @@ import {Vector} from '../../engine/util/Vector.js';
 export class HookProjectile extends Entity {
   private anchor: Entity;
 
-  constructor(anchor: Entity, direction: Vector) {
-    super(true, false, new Physique(PhysicsLayer.NEUTRAL_PROJECTILE, anchor.physique!.position, new Vector(.02), direction.scale(.1)), 0, HookProjectile.initBrain());
+  constructor(anchor: Entity, velocity: Vector) {
+    super(true, false, new Physique(PhysicsLayer.NEUTRAL_PROJECTILE, anchor.physique!.position, new Vector(.02), velocity), 0, HookProjectile.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/hook.png', false);
     this.anchor = anchor;
   }

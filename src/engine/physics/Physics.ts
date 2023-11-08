@@ -112,7 +112,6 @@ export class Physics extends Entity {
           physique.velocity.y = 0;
         else
           physique.grounded = GroundedType.FALSE;
-        physique.climbing = false;
         let intersections = this.findIntersectionAndPartiallyMove(physique, 1, false);
         if (intersections[0]?.interaction === IntersectionInteraction.SLIDE) {
           let intersections2 = this.findIntersectionAndPartiallyMove(physique, 1 - intersections[0].ratio, false);
@@ -169,7 +168,6 @@ export class Physics extends Entity {
       return;
     if (intersection!.side === Side.BOTTOM)
       physique.grounded = Math.max(physique.grounded, intersection!.physique!.layer === PhysicsLayer.PASSIVE ? GroundedType.TRUE_PASSIVE : GroundedType.TRUE);
-    physique.climbing = Rect.getSideOrientation(intersection!.side) === Orientation.VERTICAL;
     if (intersection!.interaction === IntersectionInteraction.STOP)
       physique.velocity = new Vector();
     else if (Rect.getSideOrientation(intersection!.side) === Orientation.VERTICAL)
