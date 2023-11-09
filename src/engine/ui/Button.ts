@@ -7,22 +7,20 @@ export class Button extends Ui {
   private readonly bg: Rect;
   private readonly hoverBg: Rect;
 
-  constructor(string: string, center: Vector, size: Vector) {
+  constructor(string: string, position: Vector, size: Vector) {
     super();
 
-    let topLeft = center.subtract(size.scale(.5));
-
-    this.bg = new Rect(topLeft, size, '#fff', '#0000');
-    this.hoverBg = new Rect(topLeft, size, '#fff', '#444');
+    this.bg = new Rect(position, size, '#fff', '#0000');
+    this.hoverBg = new Rect(position, size, '#fff', '#444');
     this.hover = false;
 
     let text = new PIXI.Text(string, {fill: '#fff'});
     text.anchor.set(.5);
-    text.position = center;
+    text.position = position.add(size.scale(.5));
     this.container.addChild(text);
 
     this.container.eventMode = 'static';
-    this.container.hitArea = new PIXI.Rectangle(...topLeft.array, ...size.array);
+    this.container.hitArea = new PIXI.Rectangle(...position.array, ...size.array);
     this.container.on('pointerdown', () => {
       this.hover = false;
       this.emit('down');

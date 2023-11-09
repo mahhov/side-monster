@@ -1,5 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {UiCamera} from '../engine/camera/UiCamera.js';
+import {CharacterFrame} from '../engine/frame/CharacterFrame.js';
 import {Frame} from '../engine/frame/Frame.js';
 import {GameFrame} from '../engine/frame/GameFrame.js';
 import {PauseFrame} from '../engine/frame/PauseFrame.js';
@@ -13,6 +14,7 @@ class Main {
   private readonly input: Input;
   private readonly gameFrame: GameFrame;
   private readonly pauseFrame: PauseFrame;
+  private readonly characterFrame: CharacterFrame;
   private activeFrame!: Frame;
 
   constructor() {
@@ -26,9 +28,13 @@ class Main {
 
     this.input = new Input(this.app.view);
     let camera = new UiCamera(screenSize);
-    this.gameFrame = new GameFrame(this.input, new PlayerData(), screenSize, LoadedMap);
+    let playerData = new PlayerData();
+    this.gameFrame = new GameFrame(this.input, playerData, screenSize, LoadedMap);
     this.pauseFrame = new PauseFrame(camera, this.gameFrame);
-    this.activateFrame(this.gameFrame);
+    this.characterFrame = new CharacterFrame(camera, playerData);
+
+    this.activateFrame(this.characterFrame);
+    // this.activateFrame(this.pauseFrame);
 
     this.gameFrame.addListener('pause', () => this.activateFrame(this.pauseFrame));
     this.pauseFrame.addListener('unpause', () => this.activateFrame(this.gameFrame));

@@ -23,7 +23,8 @@ export class PauseFrame extends Frame {
     text.position = camera.xy(new Vector(.5, .3));
     this.container.addChild(text);
 
-    let button = new Button('Resume', camera.xy(new Vector(.5, .4)), camera.xy(new Vector(.14, .03)));
+    let buttonSize = new Vector(.14, .03);
+    let button = new Button('Resume', camera.xy(new Vector(.5, .4).subtract(buttonSize)), camera.xy(buttonSize));
     button.addListener('down', () => this.emit('unpause'));
     this.container.addChild(button.container);
   }

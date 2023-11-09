@@ -17,6 +17,10 @@ export class Vector {
     return this.scale(-1);
   }
 
+  get transpose() {
+    return new Vector(this.y, this.x);
+  }
+
   get magnitudeSqr() {
     return this.x ** 2 + this.y ** 2;
   }
@@ -71,6 +75,10 @@ export class Vector {
 
   scale(scale: number) {
     return this.multiply(new Vector(scale));
+  }
+
+  ratio(v: Vector) {
+    return this.transpose.divide(v.transpose).multiply(v).clamp(new Vector(), this);
   }
 
   clamp(min: Vector, max: Vector) {

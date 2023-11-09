@@ -49,6 +49,9 @@ export class StatItem {
 }
 
 export class PlayerData {
+  static readonly equippedSlots: number = 6;
+  static readonly inventorySlots: number = 36;
+
   private readonly baseStats: Stat[] = [];
   private readonly equippedItems: StatItem[] = [];
   private readonly inventoryItems: StatItem[] = [];
