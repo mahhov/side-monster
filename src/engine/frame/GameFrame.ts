@@ -1,4 +1,4 @@
-import {PlayerData} from '../../content/data/Stat.js';
+import {PlayerData} from '../../content/data/PlayerData.js';
 import {controls} from '../../content/input/Control.js';
 import {Game} from '../game/Game.js';
 import {Input} from '../input/Input.js';

@@ -1,5 +1,6 @@
 import * as PIXI from 'pixi.js';
-import {PlayerData, StatId} from '../../content/data/Stat.js';
+import {PlayerData} from '../../content/data/PlayerData.js';
+import {StatId} from '../../content/data/Stat.js';
 import {UiCamera} from '../camera/UiCamera.js';
 import {Button} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';

@@ -6,7 +6,7 @@ import {GameFrame} from '../engine/frame/GameFrame.js';
 import {PauseFrame} from '../engine/frame/PauseFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
-import {PlayerData} from './data/Stat.js';
+import {PlayerData} from './data/PlayerData.js';
 import {LoadedMap} from './maps/LoadedMap.js';
 
 class Main {
