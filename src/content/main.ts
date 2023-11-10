@@ -11,10 +11,6 @@ import {LoadedMap} from './maps/LoadedMap.js';
 
 class Main {
   private readonly app: PIXI.Application<HTMLCanvasElement>;
-  private readonly input: Input;
-  private readonly gameFrame: GameFrame;
-  private readonly pauseFrame: PauseFrame;
-  private readonly characterFrame: CharacterFrame;
   private activeFrame!: Frame;
 
   constructor() {
@@ -26,22 +22,22 @@ class Main {
     let screenSize = new Vector(this.app.view.width, this.app.view.height);
     document.body.appendChild(this.app.view);
 
-    this.input = new Input(this.app.view);
+    let input = new Input(this.app.view);
     let camera = new UiCamera(screenSize);
     let playerData = new PlayerData();
-    this.gameFrame = new GameFrame(this.input, playerData, screenSize, LoadedMap);
-    this.pauseFrame = new PauseFrame(camera, this.gameFrame);
-    this.characterFrame = new CharacterFrame(camera, playerData);
+    let gameFrame = new GameFrame(input, playerData, screenSize, LoadedMap);
+    let pauseFrame = new PauseFrame(camera, gameFrame);
+    let characterFrame = new CharacterFrame(input, camera, playerData);
 
-    this.activateFrame(this.characterFrame);
-    // this.activateFrame(this.pauseFrame);
+    this.activateFrame(characterFrame);
+    // this.activateFrame(pauseFrame);
 
-    this.gameFrame.addListener('pause', () => this.activateFrame(this.pauseFrame));
-    this.pauseFrame.addListener('unpause', () => this.activateFrame(this.gameFrame));
+    gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
+    pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));
 
     this.app.ticker.add(delta => {
-      this.activeFrame.update(this.input);
-      this.input.update();
+      this.activeFrame.update(input);
+      input.update();
     });
   }
 

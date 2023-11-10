@@ -25,8 +25,12 @@ export class Button extends Ui {
       this.hover = false;
       this.emit('down');
     });
+    this.container.on('pointermove', event => this.emit('move', new Vector(event.screenX, event.screenY)));
     this.container.on('pointerover', () => this.hover = true);
-    this.container.on('pointerout', () => this.hover = false);
+    this.container.on('pointerout', () => {
+      this.hover = false;
+      this.emit('moveOut');
+    });
   }
 
   private set hover(hover: boolean) {

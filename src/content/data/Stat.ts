@@ -21,6 +21,9 @@ export enum StatId {
   HOOK_VELOCITY,
 }
 
+export const statIdEntries: [string, StatId][] = Object.entries(StatId)
+  .filter(([key, value]) => typeof value === 'number') as [string, StatId][];
+
 export class Stat {
   readonly id: StatId;
   readonly value: number;

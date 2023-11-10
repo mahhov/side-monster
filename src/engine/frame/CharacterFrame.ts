@@ -1,14 +1,18 @@
 import * as PIXI from 'pixi.js';
 import {PlayerData} from '../../content/data/PlayerData.js';
-import {StatId} from '../../content/data/Stat.js';
+import {StatId, statIdEntries} from '../../content/data/Stat.js';
+import {StatItem} from '../../content/data/StatItem.js';
 import {UiCamera} from '../camera/UiCamera.js';
+import {Input} from '../input/Input.js';
 import {Button} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
+import {TextBox} from '../ui/TextBox.js';
+import {round} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {Frame} from './Frame.js';
 
 export class CharacterFrame extends Frame {
-  constructor(camera: UiCamera, playerData: PlayerData) {
+  constructor(input: Input, camera: UiCamera, playerData: PlayerData) {
     super();
 
     let margin = camera.xy(new Vector(.03));
@@ -18,31 +22,46 @@ export class CharacterFrame extends Frame {
     let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(margin, camera.xy(new Vector(.2)).x);
     let [equipmentPane, inventoryPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y);
     let slotMargin = margin.scale(.5);
-    let equipmentSlotPanes = equipmentPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true);
-    let inventorySlotPanes = inventoryPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, Math.ceil(PlayerData.inventorySlots / PlayerData.equippedSlots)), true);
+    let equipmentSlotPanes = equipmentPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
+    let inventorySlotPanes = inventoryPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, Math.ceil(PlayerData.inventorySlots / PlayerData.equippedSlots)), true).flat();
 
     let text = new PIXI.Text('Character', {fill: '#fff'});
     text.anchor.set(0, 0);
     text.position = titlePane.position;
     this.container.addChild(text);
 
-    Object.entries(StatId)
-      .filter(([key, value]) => typeof value === 'number')
-      .forEach(([key, value], i) => {
-        let statNameText = new PIXI.Text(key, {fill: '#fff', fontSize: 14});
-        statNameText.anchor.set(0, 0);
-        statNameText.position = statNamesPane.position.add(margin.setX(0).scale(i / 2));
-        this.container.addChild(statNameText);
+    statIdEntries.forEach(([name, statId], i) => {
+      let statNameText = new PIXI.Text(name, {fill: '#fff', fontSize: 14});
+      statNameText.anchor.set(0, 0);
+      statNameText.position = statNamesPane.position.add(margin.setX(0).scale(i / 2));
+      this.container.addChild(statNameText);
 
-        let statValueText = new PIXI.Text(playerData.get(value as StatId), {fill: '#fff', fontSize: 14});
-        statValueText.anchor.set(0, 0);
-        statValueText.position = statValuesPane.position.add(margin.setX(0).scale(i / 2));
-        this.container.addChild(statValueText);
-      });
-
-    [equipmentSlotPanes, inventorySlotPanes,].flat(2).forEach(pane => {
-      let button = new Button('', pane.position, pane.size);
-      this.container.addChild(button.container);
+      let statValueText = new PIXI.Text(round(playerData.get(statId), 3), {fill: '#fff', fontSize: 14});
+      statValueText.anchor.set(0, 0);
+      statValueText.position = statValuesPane.position.add(margin.setX(0).scale(i / 2));
+      this.container.addChild(statValueText);
     });
+
+    ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], StatItem[]][])
+      .forEach(([panes, items]) =>
+        panes.forEach((pane, i) => {
+          let button = new Button('', pane.position, pane.size);
+          this.container.addChild(button.container);
+          button.addListener('move', position => {
+            if (items[i]) {
+              slotHoverTextBox.lines = [items[i].name, ...items[i].stats.map(stat => `${StatId[stat.id]}: ${stat.value}`)];
+              slotHoverTextBox.position = position.add(new Vector(8, 0));
+              slotHoverTextBox.container.visible = true;
+            } else
+              slotHoverTextBox.container.visible = false;
+          });
+          button.addListener('moveOut', () =>
+            slotHoverTextBox.container.visible = false);
+        }));
+
+    let slotHoverTextBox = new TextBox();
+    slotHoverTextBox.container.visible = false;
+    this.container.addChild(slotHoverTextBox.container);
+
   }
 }
