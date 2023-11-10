@@ -4,8 +4,8 @@ import {StatId, statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
 import {UiCamera} from '../camera/UiCamera.js';
 import {Input} from '../input/Input.js';
-import {Button} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
+import {SelectableImageButton} from '../ui/SelectableImageButton.js';
 import {TextBox} from '../ui/TextBox.js';
 import {round} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
@@ -42,26 +42,54 @@ export class CharacterFrame extends Frame {
       this.container.addChild(statValueText);
     });
 
-    ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], StatItem[]][])
-      .forEach(([panes, items]) =>
-        panes.forEach((pane, i) => {
-          let button = new Button('', pane.position, pane.size);
+    let selected: { i: number, j: number, button: SelectableImageButton } | undefined = undefined;
+    let buttons = ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], (StatItem | undefined)[]][])
+      .map(([panes, items], i, a) =>
+        panes.map((pane, j) => {
+          let button = new SelectableImageButton(pane.position, pane.size);
+          button.texturePath = items[j] ? '../../resources/images/item.png' : '';
           this.container.addChild(button.container);
-          button.addListener('move', position => {
-            if (items[i]) {
-              slotHoverTextBox.lines = [items[i].name, ...items[i].stats.map(stat => `${StatId[stat.id]}: ${stat.value}`)];
-              slotHoverTextBox.position = position.add(new Vector(8, 0));
-              slotHoverTextBox.container.visible = true;
-            } else
-              slotHoverTextBox.container.visible = false;
+          button.addListener('hover', position => {
+            if (!items[j])
+              return;
+            slotHoverTextBox.lines = [items[j]!.name, ...items[j]!.stats.map(stat => `${StatId[stat.id]}: ${stat.value}`)];
+            slotHoverTextBox.position = position.add(new Vector(8, 0));
+            slotHoverTextBox.container.visible = true;
           });
-          button.addListener('moveOut', () =>
+          button.addListener('hoverEnd', () =>
             slotHoverTextBox.container.visible = false);
+          button.addListener('click', (secondary: boolean) => {
+            if (button === selected?.button) {
+              // unselect
+              button.selected = false;
+              selected = undefined;
+            } else if (!secondary && !selected && items[j]) {
+              // select
+              button.selected = true;
+              selected = {i, j, button};
+            } else if (!secondary && selected) {
+              // swap
+              [items[j], a[selected.i][1][selected.j]] = [items[j], a[selected.i][1][selected.j]].reverse();
+              button.texturePath = items[j] ? '../../resources/images/item.png' : '';
+              buttons[selected.i][selected.j].texturePath = a[selected.i][1][selected.j] ? '../../resources/images/item.png' : '';
+              selected.button.selected = false;
+              selected = undefined;
+              slotHoverTextBox.container.visible = false;
+            } else if (secondary && selected && items[j]) {
+              // merge
+              items[j]!.merge(a[selected.i][1][selected.j]!);
+              a[selected.i][1][selected.j] = undefined;
+              selected.button.texturePath = '';
+              selected.button.selected = false;
+              selected = undefined;
+              slotHoverTextBox.container.visible = false;
+            }
+          });
+          return button;
         }));
 
     let slotHoverTextBox = new TextBox();
     slotHoverTextBox.container.visible = false;
     this.container.addChild(slotHoverTextBox.container);
-
   }
 }

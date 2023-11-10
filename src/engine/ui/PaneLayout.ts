@@ -47,7 +47,7 @@ export class PaneLayout {
     let rectSize = this.size.add(margin).divide(gridSize).subtract(margin);
     if (square)
       rectSize = rectSize.ratio(new Vector(1));
-    return [...new Array(gridSize.x)].map((_, x) =>
+    return [...Array(gridSize.x)].map((_, x) =>
       [...new Array(gridSize.y)].map((_, y) =>
         new PaneLayout(this.position.add(rectSize.add(margin).multiply(new Vector(x, y))), rectSize)));
   }

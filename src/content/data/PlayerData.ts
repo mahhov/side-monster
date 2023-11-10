@@ -7,8 +7,8 @@ export class PlayerData {
   static readonly inventorySlots: number = 36;
 
   private readonly baseStats: Stat[] = [];
-  readonly equippedItems: StatItem[] = [];
-  readonly inventoryItems: StatItem[] = [];
+  readonly equippedItems: (StatItem | undefined)[] = [];
+  readonly inventoryItems: (StatItem | undefined)[] = [];
 
   constructor() {
     this.baseStats.push(new Stat(StatId.LIFE, 100));
@@ -35,7 +35,9 @@ export class PlayerData {
   }
 
   private get stats(): Stat[] {
-    return this.baseStats.concat(this.equippedItems.flatMap(item => item.stats));
+    return this.baseStats.concat(this.equippedItems
+      .filter(item => item)
+      .flatMap(item => item!.stats));
   }
 
   get(id: StatId) {

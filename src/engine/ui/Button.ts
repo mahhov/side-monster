@@ -3,16 +3,29 @@ import {Vector} from '../util/Vector.js';
 import {Rect} from './Rect.js';
 import {Ui} from './Ui.js';
 
+export enum ButtonState {
+  UP,
+  HOVER,
+  DOWN
+}
+
 export class Button extends Ui {
-  private readonly bg: Rect;
+  protected readonly position: Vector;
+  protected readonly size: Vector;
+  private readonly upBg: Rect;
   private readonly hoverBg: Rect;
+  private readonly downBg: Rect;
+  private state_: ButtonState = ButtonState.UP;
 
   constructor(string: string, position: Vector, size: Vector) {
     super();
+    this.position = position;
+    this.size = size;
 
-    this.bg = new Rect(position, size, '#fff', '#0000');
+    this.upBg = new Rect(position, size, '#fff', '#0000');
     this.hoverBg = new Rect(position, size, '#fff', '#444');
-    this.hover = false;
+    this.downBg = new Rect(position, size, '#fff', '#888');
+    this.state = ButtonState.UP;
 
     let text = new PIXI.Text(string, {fill: '#fff'});
     text.anchor.set(.5);
@@ -21,20 +34,40 @@ export class Button extends Ui {
 
     this.container.eventMode = 'static';
     this.container.hitArea = new PIXI.Rectangle(...position.array, ...size.array);
-    this.container.on('pointerdown', () => {
-      this.hover = false;
-      this.emit('down');
+    this.container.on('pointerdown', () => this.state = ButtonState.DOWN);
+    this.container.on('pointerup', e => {
+      if (this.state_ === ButtonState.DOWN)
+        this.emit('click', !!e.button);
+      this.state = ButtonState.HOVER;
     });
-    this.container.on('pointermove', event => this.emit('move', new Vector(event.screenX, event.screenY)));
-    this.container.on('pointerover', () => this.hover = true);
+    this.container.on('pointerover', () => this.state = ButtonState.HOVER);
+    this.container.on('pointermove', e => this.emit('hover', new Vector(e.screenX, e.screenY)));
     this.container.on('pointerout', () => {
-      this.hover = false;
-      this.emit('moveOut');
+      this.state = ButtonState.UP;
+      this.emit('hoverEnd');
     });
   }
 
-  private set hover(hover: boolean) {
-    this.container.removeChild(hover ? this.bg.container : this.hoverBg.container);
-    this.container.addChildAt(hover ? this.hoverBg.container : this.bg.container, 0);
+  protected set state(state: ButtonState) {
+    this.state_ = state;
+    this.container.removeChild(this.upBg.container, this.hoverBg.container, this.downBg.container);
+    let bg;
+    switch (state) {
+      case ButtonState.UP:
+        bg = this.upBg;
+        break;
+      case ButtonState.HOVER:
+        bg = this.hoverBg;
+        break;
+      case ButtonState.DOWN:
+        bg = this.downBg;
+        break;
+    }
+    this.container.addChildAt(bg.container, 0);
+  }
+
+  set enabled(enabled: boolean) {
+    this.state = ButtonState.UP;
+    this.container.eventMode = enabled ? 'static' : 'none';
   }
 }
