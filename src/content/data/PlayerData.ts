@@ -1,5 +1,4 @@
-import {randInt} from '../../engine/util/util.js';
-import {Stat, StatId, statIdEntries} from './Stat.js';
+import {Stat, StatId} from './Stat.js';
 import {StatItem} from './StatItem.js';
 
 export class PlayerData {
@@ -26,18 +25,19 @@ export class PlayerData {
     this.baseStats.push(new Stat(StatId.HOOK_POWER, .0015));
     this.baseStats.push(new Stat(StatId.HOOK_PULLBACK, .15));
     this.baseStats.push(new Stat(StatId.HOOK_VELOCITY, .1));
-
-    [...Array(PlayerData.equippedSlots)].forEach(_ => {
-      let stats = [...new Array(randInt(4) + 1)].map(_ => new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
-      let statItem = new StatItem(`item ${randInt(9)}`, stats);
-      this.equippedItems.push(statItem);
-    });
   }
 
   private get stats(): Stat[] {
     return this.baseStats.concat(this.equippedItems
       .filter(item => item)
       .flatMap(item => item!.stats));
+  }
+
+  addInventoryItem(statItem: StatItem) {
+    let index = this.equippedItems.findIndex(item => !item);
+    if (index === -1)
+      index = this.equippedItems.length;
+    this.equippedItems[index] = statItem;
   }
 
   get(id: StatId) {

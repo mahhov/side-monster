@@ -3,7 +3,7 @@ import {PlayerData} from '../../content/data/PlayerData.js';
 import {StatId, statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
 import {UiCamera} from '../camera/UiCamera.js';
-import {Input} from '../input/Input.js';
+import {Button} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {SelectableImageButton} from '../ui/SelectableImageButton.js';
 import {TextBox} from '../ui/TextBox.js';
@@ -12,7 +12,7 @@ import {Vector} from '../util/Vector.js';
 import {Frame} from './Frame.js';
 
 export class CharacterFrame extends Frame {
-  constructor(input: Input, camera: UiCamera, playerData: PlayerData) {
+  constructor(camera: UiCamera, playerData: PlayerData) {
     super();
 
     let margin = camera.xy(new Vector(.03));
@@ -20,10 +20,12 @@ export class CharacterFrame extends Frame {
     let [titlePane, bottomPane] = paneLayout.splitVertically(margin, camera.xy(new Vector(.03)).y);
     let [leftPane, rightPane] = bottomPane.splitHorizontally(margin, camera.xy(new Vector(.4)).x);
     let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(margin, camera.xy(new Vector(.2)).x);
-    let [equipmentPane, inventoryPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y);
+    let [equipmentPane, inventoryPane, buttonPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y, camera.xy(new Vector(.62)).y);
     let slotMargin = margin.scale(.5);
     let equipmentSlotPanes = equipmentPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
     let inventorySlotPanes = inventoryPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, Math.ceil(PlayerData.inventorySlots / PlayerData.equippedSlots)), true).flat();
+
+    // [equipmentPane, inventoryPane, buttonPane].forEach(pane => this.container.addChild(new Rect(pane.position, pane.size, '#fff', '#000').container))
 
     let text = new PIXI.Text('Character', {fill: '#fff'});
     text.anchor.set(0, 0);
@@ -41,6 +43,11 @@ export class CharacterFrame extends Frame {
       statValueText.position = statValuesPane.position.add(margin.setX(0).scale(i / 2));
       this.container.addChild(statValueText);
     });
+
+    let buttonSize = camera.xy(new Vector(.14, .03));
+    let startButton = new Button('Ready', buttonPane.position.add(buttonPane.size).subtract(buttonSize), buttonSize);
+    startButton.addListener('click', () => this.emit('start'));
+    this.container.addChild(startButton.container);
 
     let selected: { i: number, j: number, button: SelectableImageButton } | undefined = undefined;
     let buttons = ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], (StatItem | undefined)[]][])

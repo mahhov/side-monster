@@ -27,13 +27,14 @@ class Main {
     let playerData = new PlayerData();
     let gameFrame = new GameFrame(input, playerData, screenSize, LoadedMap);
     let pauseFrame = new PauseFrame(camera, gameFrame);
-    let characterFrame = new CharacterFrame(input, camera, playerData);
-
-    this.activateFrame(characterFrame);
-    // this.activateFrame(pauseFrame);
+    let characterFrame = new CharacterFrame(camera, playerData);
 
     gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
     pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));
+    pauseFrame.addListener('leave', () => this.activateFrame(characterFrame));
+    characterFrame.addListener('start', () => this.activateFrame(gameFrame));
+
+    this.activateFrame(characterFrame);
 
     this.app.ticker.add(delta => {
       this.activeFrame.update(input);
