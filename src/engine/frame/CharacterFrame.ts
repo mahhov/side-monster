@@ -11,11 +11,42 @@ import {round} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {Frame} from './Frame.js';
 
+class Slot {
+  readonly itemsIndex: number;
+  readonly itemIndex: number;
+  readonly button: SelectableImageButton;
+
+  constructor(pane: PaneLayout, itemsIndex: number, itemIndex: number) {
+    this.itemsIndex = itemsIndex;
+    this.itemIndex = itemIndex;
+    this.button = new SelectableImageButton(pane.position, pane.size);
+  }
+
+  update(playerData: PlayerData, hasSelected: boolean) {
+    this.button.texturePath = this.getItem(playerData) ? '../../resources/images/item.png' : '';
+    this.button.enabled = hasSelected || !!this.getItem(playerData);
+  }
+
+  getItem(playerData: PlayerData): StatItem | undefined {
+    return [playerData.equippedItems, playerData.inventoryItems][this.itemsIndex][this.itemIndex];
+  }
+
+  setItem(playerData: PlayerData, item?: StatItem) {
+    [playerData.equippedItems, playerData.inventoryItems][this.itemsIndex][this.itemIndex] = item;
+  }
+}
+
 export class CharacterFrame extends Frame {
+  private readonly playerData: PlayerData; // unowned
+  private readonly slots: Slot[];
+  private selectedSlot?: Slot;
+  private readonly slotHoverTextBox: TextBox;
   private readonly startButton: Button;
 
   constructor(camera: UiCamera, playerData: PlayerData) {
     super();
+
+    this.playerData = playerData;
 
     let margin = camera.xy(new Vector(.03));
     let paneLayout = new PaneLayout(camera.xy(new Vector()), camera.xy(new Vector(1))).inset(margin);
@@ -46,63 +77,76 @@ export class CharacterFrame extends Frame {
       this.container.addChild(statValueText);
     });
 
+    this.slots = ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], (StatItem | undefined)[]][])
+      .flatMap(([panes, items], i, a) =>
+        panes.map((pane, j) => {
+          let slot = new Slot(pane, i, j);
+          slot.update(playerData, !!this.selectedSlot);
+          this.container.addChild(slot.button.container);
+          slot.button.addListener('hover', position => {
+            if (slot.getItem(playerData))
+              this.hoverSlot(position, slot.getItem(playerData)!);
+          });
+          slot.button.addListener('hoverEnd', () =>
+            this.unHoverSlot());
+          slot.button.addListener('click', (secondary: boolean) => {
+            if (slot === this.selectedSlot)
+              this.unselectSlot();
+            else if (!secondary && !this.selectedSlot)
+              this.selectSlot(slot);
+            else if (!secondary && this.selectedSlot) {
+              // swap
+              let swapItem = slot.getItem(playerData);
+              slot.setItem(playerData, this.selectedSlot.getItem(playerData));
+              this.selectedSlot.setItem(playerData, swapItem);
+              this.unselectSlot();
+              this.unHoverSlot();
+            } else if (secondary && this.selectedSlot && slot.getItem(playerData)) {
+              // merge
+              slot.getItem(playerData)!.merge(this.selectedSlot.getItem(playerData)!);
+              this.selectedSlot.setItem(playerData, undefined);
+              this.unselectSlot();
+              this.unHoverSlot();
+            }
+          });
+          return slot;
+        }));
+
+    this.slotHoverTextBox = new TextBox();
+    this.slotHoverTextBox.container.visible = false;
+    this.container.addChild(this.slotHoverTextBox.container);
+
     let buttonSize = camera.xy(new Vector(.14, .03));
     this.startButton = new Button('Ready', buttonPane.position.add(buttonPane.size).subtract(buttonSize), buttonSize);
     this.startButton.addListener('click', () => this.emit('start'));
     this.container.addChild(this.startButton.container);
+  }
 
-    let selected: { i: number, j: number, button: SelectableImageButton } | undefined = undefined;
-    let buttons = ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], (StatItem | undefined)[]][])
-      .map(([panes, items], i, a) =>
-        panes.map((pane, j) => {
-          let button = new SelectableImageButton(pane.position, pane.size);
-          button.texturePath = items[j] ? '../../resources/images/item.png' : '';
-          this.container.addChild(button.container);
-          button.addListener('hover', position => {
-            if (!items[j])
-              return;
-            slotHoverTextBox.lines = [items[j]!.name, ...items[j]!.stats.map(stat => `${StatId[stat.id]}: ${stat.value}`)];
-            slotHoverTextBox.position = position.add(new Vector(8, 0));
-            slotHoverTextBox.container.visible = true;
-          });
-          button.addListener('hoverEnd', () =>
-            slotHoverTextBox.container.visible = false);
-          button.addListener('click', (secondary: boolean) => {
-            if (button === selected?.button) {
-              // unselect
-              button.selected = false;
-              selected = undefined;
-            } else if (!secondary && !selected && items[j]) {
-              // select
-              button.selected = true;
-              selected = {i, j, button};
-            } else if (!secondary && selected) {
-              // swap
-              [items[j], a[selected.i][1][selected.j]] = [items[j], a[selected.i][1][selected.j]].reverse();
-              button.texturePath = items[j] ? '../../resources/images/item.png' : '';
-              buttons[selected.i][selected.j].texturePath = a[selected.i][1][selected.j] ? '../../resources/images/item.png' : '';
-              selected.button.selected = false;
-              selected = undefined;
-              slotHoverTextBox.container.visible = false;
-            } else if (secondary && selected && items[j]) {
-              // merge
-              items[j]!.merge(a[selected.i][1][selected.j]!);
-              a[selected.i][1][selected.j] = undefined;
-              selected.button.texturePath = '';
-              selected.button.selected = false;
-              selected = undefined;
-              slotHoverTextBox.container.visible = false;
-            }
-          });
-          return button;
-        }));
+  private hoverSlot(position: Vector, item: StatItem) {
+    this.slotHoverTextBox.lines = [item.name, ...item.stats.map(stat => `${StatId[stat.id]}: ${stat.value}`)];
+    this.slotHoverTextBox.position = position.add(new Vector(8, 0));
+    this.slotHoverTextBox.container.visible = true;
+  }
 
-    let slotHoverTextBox = new TextBox();
-    slotHoverTextBox.container.visible = false;
-    this.container.addChild(slotHoverTextBox.container);
+  private unHoverSlot() {
+    this.slotHoverTextBox.container.visible = false;
+  }
+
+  private selectSlot(slot: Slot) {
+    this.selectedSlot = slot;
+    this.selectedSlot.button.selected = true;
+    this.slots.forEach(slot => slot.update(this.playerData, true));
+  }
+
+  private unselectSlot() {
+    this.selectedSlot!.button.selected = false;
+    this.selectedSlot = undefined;
+    this.slots.forEach(slot => slot.update(this.playerData, false));
   }
 
   override onActivate() {
+    if (this.selectedSlot)
+      this.unselectSlot();
     this.startButton.state = ButtonState.UP;
   }
 }
