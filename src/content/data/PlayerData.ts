@@ -34,10 +34,10 @@ export class PlayerData {
   }
 
   addInventoryItem(statItem: StatItem) {
-    let index = this.equippedItems.findIndex(item => !item);
+    let index = this.inventoryItems.findIndex(item => !item);
     if (index === -1)
-      index = this.equippedItems.length;
-    this.equippedItems[index] = statItem;
+      index = this.inventoryItems.length;
+    this.inventoryItems[index] = statItem;
   }
 
   get(id: StatId) {

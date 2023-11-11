@@ -7,23 +7,11 @@ import {Vector} from '../util/Vector.js';
 import {Frame} from './Frame.js';
 
 export class GameFrame extends Frame {
-  private readonly input: Input;
-  private readonly playerData: PlayerData;
-  private readonly screenSize: Vector;
-  private readonly MapClass: typeof Map;
   private game?: Game;
 
-  constructor(input: Input, playerData: PlayerData, screenSize: Vector, MapClass: typeof Map) {
-    super();
-    this.input = input;
-    this.playerData = playerData;
-    this.screenSize = screenSize;
-    this.MapClass = MapClass;
-  }
-
-  override onActivate() {
+  init(input: Input, playerData: PlayerData, screenSize: Vector, MapClass: typeof Map) {
     this.container.removeChildren();
-    this.game = new Game(this.input, this.playerData, this.container, this.screenSize, this.MapClass);
+    this.game = new Game(input, playerData, this.container, screenSize, MapClass);
   }
 
   override update(input: Input) {

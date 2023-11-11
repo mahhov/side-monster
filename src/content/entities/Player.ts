@@ -119,7 +119,6 @@ export class Player extends Entity {
       let scale = clamp(-velocityChange.y * 100 - 5, 0, 10);
       let damage = game.playerData.get(StatId.ATTACK_DAMAGE) * (1 + game.playerData.get(StatId.ATTACK_DAMAGE_VELOCITY_SCALE) * scale);
       let range = game.playerData.get(StatId.ATTACK_RANGE) * (1 + game.playerData.get(StatId.ATTACK_RANGE_VELOCITY_SCALE) * scale);
-      console.log(scale, damage, range);
       [...Array(Math.ceil(50 * scale))].forEach(() =>
         game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(range), 100)));
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(range, 1.5)), new Vector(), 1, damage));

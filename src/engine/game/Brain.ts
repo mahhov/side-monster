@@ -1,3 +1,5 @@
+import {Stat, statIdEntries} from '../../content/data/Stat.js';
+import {StatItem} from '../../content/data/StatItem.js';
 import {BloodProjectile} from '../../content/entities/BloodProjectile.js';
 import {Player} from '../../content/entities/Player.js';
 import {Entity} from '../entities/Entity.js';
@@ -6,7 +8,7 @@ import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {GroundedType} from '../physics/Physique.js';
 import {Rect} from '../physics/Rect.js';
 import {Tick} from '../util/Tick.js';
-import {rand} from '../util/util.js';
+import {rand, randInt} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {Game} from './Game.js';
 
@@ -189,7 +191,6 @@ export class Brain {
     };
   }
 
-
   isGrounded(): When {
     return (game, self) =>
       self.physique!.grounded !== GroundedType.FALSE;
@@ -230,6 +231,11 @@ export class Brain {
   death(): When {
     return (game, self) =>
       !self.life!.value;
+  }
+
+  rand(probability: number): When {
+    return (game, self) =>
+      rand() < probability;
   }
 
   // Thens
@@ -307,11 +313,11 @@ export class Brain {
       entityFetcher(game, self).forEach(entity => entity.life!.update(amount));
   }
 
-  emote(texturePath: string): Then {
+  emote(texturePath: string, scale: number = 1): Then {
     return (game, self) =>
       game.addEntity(new Particle(texturePath,
         self.physique!.position.subtract(self.physique!.size.setX(0)),
-        new Vector(.05), new Vector(), 100));
+        new Vector(.05).scale(scale), new Vector(), 100));
   }
 
   emitParticle(particleCount: number, texturePath: string): Then {
@@ -328,6 +334,13 @@ export class Brain {
     return (game, self) => {
       [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position)));
       game.player?.addExperience(bloodCount);
+    };
+  }
+
+  itemDrop(): Then {
+    return (game, self) => {
+      let stats = [...new Array(randInt(4) + 1)].map(_ => new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
+      game.playerData.addInventoryItem(new StatItem(`item ${randInt(9)}`, stats));
     };
   }
 

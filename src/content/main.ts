@@ -25,14 +25,17 @@ class Main {
     let input = new Input(this.app.view);
     let camera = new UiCamera(screenSize);
     let playerData = new PlayerData();
-    let gameFrame = new GameFrame(input, playerData, screenSize, LoadedMap);
+    let gameFrame = new GameFrame();
     let pauseFrame = new PauseFrame(camera, gameFrame);
     let characterFrame = new CharacterFrame(camera, playerData);
 
     gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
     pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));
     pauseFrame.addListener('leave', () => this.activateFrame(characterFrame));
-    characterFrame.addListener('start', () => this.activateFrame(gameFrame));
+    characterFrame.addListener('start', () => {
+      gameFrame.init(input, playerData, screenSize, LoadedMap);
+      this.activateFrame(gameFrame);
+    });
 
     this.activateFrame(characterFrame);
 

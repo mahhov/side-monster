@@ -42,6 +42,11 @@ export class Villager extends Entity {
     brain
       .when(brain.death())
       .then(brain.bleed(3));
+    brain
+      .when(brain.death())
+      .when(brain.rand(.1))
+      .then(brain.emote('../../resources/images/item.png', 2))
+      .then(brain.itemDrop());
     return brain;
   }
 }

@@ -48,7 +48,7 @@ export class Button extends Ui {
     });
   }
 
-  protected set state(state: ButtonState) {
+  set state(state: ButtonState) {
     this.state_ = state;
     this.container.removeChild(this.upBg.container, this.hoverBg.container, this.downBg.container);
     let bg;

@@ -3,7 +3,7 @@ import {PlayerData} from '../../content/data/PlayerData.js';
 import {StatId, statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
 import {UiCamera} from '../camera/UiCamera.js';
-import {Button} from '../ui/Button.js';
+import {Button, ButtonState} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {SelectableImageButton} from '../ui/SelectableImageButton.js';
 import {TextBox} from '../ui/TextBox.js';
@@ -12,6 +12,8 @@ import {Vector} from '../util/Vector.js';
 import {Frame} from './Frame.js';
 
 export class CharacterFrame extends Frame {
+  private readonly startButton: Button;
+
   constructor(camera: UiCamera, playerData: PlayerData) {
     super();
 
@@ -45,9 +47,9 @@ export class CharacterFrame extends Frame {
     });
 
     let buttonSize = camera.xy(new Vector(.14, .03));
-    let startButton = new Button('Ready', buttonPane.position.add(buttonPane.size).subtract(buttonSize), buttonSize);
-    startButton.addListener('click', () => this.emit('start'));
-    this.container.addChild(startButton.container);
+    this.startButton = new Button('Ready', buttonPane.position.add(buttonPane.size).subtract(buttonSize), buttonSize);
+    this.startButton.addListener('click', () => this.emit('start'));
+    this.container.addChild(this.startButton.container);
 
     let selected: { i: number, j: number, button: SelectableImageButton } | undefined = undefined;
     let buttons = ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], (StatItem | undefined)[]][])
@@ -98,5 +100,9 @@ export class CharacterFrame extends Frame {
     let slotHoverTextBox = new TextBox();
     slotHoverTextBox.container.visible = false;
     this.container.addChild(slotHoverTextBox.container);
+  }
+
+  override onActivate() {
+    this.startButton.state = ButtonState.UP;
   }
 }
