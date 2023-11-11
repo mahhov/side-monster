@@ -36,9 +36,10 @@ export class Button extends Ui {
     this.container.hitArea = new PIXI.Rectangle(...position.array, ...size.array);
     this.container.on('pointerdown', () => this.state = ButtonState.DOWN);
     this.container.on('pointerup', e => {
-      if (this.state_ === ButtonState.DOWN)
-        this.emit('click', !!e.button);
+      let clicked = this.state_ === ButtonState.DOWN;
       this.state = ButtonState.HOVER;
+      if (clicked)
+        this.emit('click', !!e.button);
     });
     this.container.on('pointerover', () => this.state = ButtonState.HOVER);
     this.container.on('pointermove', e => this.emit('hover', new Vector(e.screenX, e.screenY)));

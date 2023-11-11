@@ -27,6 +27,9 @@ export class PlayerData {
     this.baseStats.push(new Stat(StatId.HOOK_PULLBACK, .15));
     this.baseStats.push(new Stat(StatId.HOOK_VELOCITY, .1));
 
+    this.equippedItems.length = PlayerData.equippedSlots;
+    this.inventoryItems.length = PlayerData.inventorySlots;
+
     for (let i = 0; i < 5; i++) {
       let stats = [...new Array(randInt(4) + 1)].map(_ => new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
       let statItem = new StatItem(`item ${randInt(9)}`, stats);
