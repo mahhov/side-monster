@@ -41,8 +41,9 @@ export class CharacterFrame extends Frame {
   private readonly playerData: PlayerData; // unowned
   private readonly slots: Slot[];
   private selectedSlot?: Slot;
-  private readonly trashButton: ImageButton;
   private readonly slotHoverTextBox: TextBox;
+  private readonly trashButton: ImageButton;
+  private readonly organizeButton: ImageButton;
   private readonly startButton: Button;
 
   constructor(camera: UiCamera, playerData: PlayerData) {
@@ -55,11 +56,11 @@ export class CharacterFrame extends Frame {
     let [titlePane, bottomPane] = paneLayout.splitVertically(margin, camera.xy(new Vector(.03)).y);
     let [leftPane, rightPane] = bottomPane.splitHorizontally(margin, camera.xy(new Vector(.4)).x);
     let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(margin, camera.xy(new Vector(.2)).x);
-    let [equipmentPane, inventoryPane, trashPane, buttonPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y, camera.xy(new Vector(.55)).y, camera.xy(new Vector(.1)).y);
+    let [equipmentPane, inventoryPane, extraButtonsPane, buttonPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y, camera.xy(new Vector(.55)).y, camera.xy(new Vector(.1)).y);
     let slotMargin = margin.scale(.5);
     let equipmentSlotPanes = equipmentPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
     let inventorySlotPanes = inventoryPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, Math.ceil(PlayerData.inventorySlots / PlayerData.equippedSlots)), true).flat();
-    let trashButtonPane = trashPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat()[0];
+    let extraButtonsPanes = extraButtonsPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
 
     // [equipmentPane, inventoryPane, buttonPane].forEach(pane => this.container.addChild(new Rect(pane.position, pane.size, '#fff', '#000').container))
 
@@ -115,12 +116,20 @@ export class CharacterFrame extends Frame {
           return slot;
         }));
 
-    this.trashButton = new ImageButton(trashButtonPane.position, trashButtonPane.size);
+    this.trashButton = new ImageButton(extraButtonsPanes[0].position, extraButtonsPanes[0].size);
     this.trashButton.texturePath = '../../resources/images/delete.png';
     this.container.addChild(this.trashButton.container);
     this.trashButton.addListener('click', () => {
       this.selectedSlot?.setItem(playerData, undefined);
       this.unselectSlot();
+    });
+
+    this.organizeButton = new ImageButton(extraButtonsPanes[1].position, extraButtonsPanes[1].size);
+    this.organizeButton.texturePath = '../../resources/images/defrag.png';
+    this.container.addChild(this.organizeButton.container);
+    this.organizeButton.addListener('click', () => {
+      this.playerData.inventoryItems.sort(() => 0);
+      this.maybeUnselectSlot();
     });
 
     this.slotHoverTextBox = new TextBox();
@@ -149,6 +158,13 @@ export class CharacterFrame extends Frame {
     this.updateButtons();
   }
 
+  private maybeUnselectSlot() {
+    if (this.selectedSlot)
+      this.unselectSlot();
+    else
+      this.updateButtons();
+  }
+
   private unselectSlot() {
     this.selectedSlot!.button.selected = false;
     this.selectedSlot = undefined;
@@ -161,10 +177,7 @@ export class CharacterFrame extends Frame {
   }
 
   override onActivate() {
-    if (this.selectedSlot)
-      this.unselectSlot();
-    else
-      this.updateButtons();
+    this.maybeUnselectSlot();
     this.startButton.state = ButtonState.UP;
   }
 }
