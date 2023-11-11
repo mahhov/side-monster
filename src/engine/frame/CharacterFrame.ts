@@ -81,7 +81,6 @@ export class CharacterFrame extends Frame {
       .flatMap(([panes, items], i, a) =>
         panes.map((pane, j) => {
           let slot = new Slot(pane, i, j);
-          slot.update(playerData, !!this.selectedSlot);
           this.container.addChild(slot.button.container);
           slot.button.addListener('hover', position => {
             if (slot.getItem(playerData))
@@ -147,6 +146,8 @@ export class CharacterFrame extends Frame {
   override onActivate() {
     if (this.selectedSlot)
       this.unselectSlot();
+    else
+      this.slots.forEach(slot => slot.update(this.playerData, false));
     this.startButton.state = ButtonState.UP;
   }
 }

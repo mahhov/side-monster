@@ -14,7 +14,7 @@ export class SelectableImageButton extends ImageButton {
     this.state = ButtonState.UP;
   }
 
-  protected override set state(state: ButtonState) {
+  override set state(state: ButtonState) {
     super.state = this.selected_ ? ButtonState.DOWN : state;
   }
 }
