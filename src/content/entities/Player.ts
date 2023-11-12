@@ -44,7 +44,7 @@ export class Player extends Entity {
       .then(brain.friction());
     brain
       .when(brain.death())
-      .then(brain.emitParticle(30, '../../resources/images/blue-blood.png'));
+      .then(brain.emitParticle(30, '../../resources/images/blueBlood.png'));
     return brain;
   }
 
@@ -86,13 +86,13 @@ export class Player extends Entity {
       if (this.physique!.grounded)
         this.physique!.velocity.x *= jumpHorizBoost;
       [...Array(50)].forEach(() =>
-        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100)));
+        game.addEntity(new Particle('../../resources/images/blueBlood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100)));
     }
     // hover
     if (controls.hover.get(game.input)) {
       this.physique!.velocity.y -= hoverPower;
       if (rand() > .5)
-        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100));
+        game.addEntity(new Particle('../../resources/images/blueBlood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)), 100));
     }
     if (controls.hoverDown.get(game.input))
       this.physique!.velocity.y += downHoverPower;
@@ -120,7 +120,7 @@ export class Player extends Entity {
       let damage = game.playerData.get(StatId.ATTACK_DAMAGE) * (1 + game.playerData.get(StatId.ATTACK_DAMAGE_VELOCITY_SCALE) * scale);
       let range = game.playerData.get(StatId.ATTACK_RANGE) * (1 + game.playerData.get(StatId.ATTACK_RANGE_VELOCITY_SCALE) * scale);
       [...Array(Math.ceil(50 * scale))].forEach(() =>
-        game.addEntity(new Particle('../../resources/images/blue-blood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(range), 100)));
+        game.addEntity(new Particle('../../resources/images/blueBlood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(range), 100)));
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(range, 1.5)), new Vector(), 1, damage));
     }
     this.wasGrounded = !!this.physique!.grounded;

@@ -1,6 +1,7 @@
 import {Stat, statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
 import {BloodProjectile} from '../../content/entities/BloodProjectile.js';
+import {ItemDrop} from '../../content/entities/ItemDrop.js';
 import {Player} from '../../content/entities/Player.js';
 import {Entity} from '../entities/Entity.js';
 import {Particle} from '../entities/Particle.js';
@@ -338,6 +339,11 @@ export class Brain {
   }
 
   itemDrop(): Then {
+    return (game, self) =>
+      game.addEntity(new ItemDrop(self.physique!.position));
+  }
+
+  itemPickup(): Then {
     return (game, self) => {
       let stats = [...new Array(randInt(4) + 1)].map(_ => new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
       game.playerData.addInventoryItem(new StatItem(`item ${randInt(9)}`, stats));

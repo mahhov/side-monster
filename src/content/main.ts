@@ -46,7 +46,9 @@ class Main {
       this.activateFrame(gameFrame);
     });
 
-    this.activateFrame(encounterFrame);
+    gameFrame.init(input, playerData, screenSize, LoadedMap);
+    this.activateFrame(gameFrame);
+    // this.activateFrame(encounterFrame);
 
     this.app.ticker.add(delta => {
       this.activeFrame.update(input);

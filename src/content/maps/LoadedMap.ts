@@ -50,7 +50,7 @@ export class LoadedMap extends Map {
 
     game.addPlayer(new Player(this.scaledSize.scale(.5), game));
 
-    this.timer.update(50000);
+    this.timer.update(60000 + 40);
   }
 
   override update(game: Game) {
