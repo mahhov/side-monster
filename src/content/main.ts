@@ -8,6 +8,7 @@ import {PauseFrame} from '../engine/frame/PauseFrame.js';
 import {TabMenuFrame, TabMenuFrameTab} from '../engine/frame/TabMenuFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
+import {EncounterData} from './data/EncounterData.js';
 import {PlayerData} from './data/PlayerData.js';
 import {LoadedMap} from './maps/LoadedMap.js';
 
@@ -27,10 +28,11 @@ class Main {
     let input = new Input(this.app.view);
     let camera = new UiCamera(screenSize);
     let playerData = new PlayerData();
+    let encounterData = new EncounterData();
     let gameFrame = new GameFrame();
     let pauseFrame = new PauseFrame(camera, gameFrame);
     let characterFrame = new CharacterFrame(camera, playerData);
-    let encounterFrame = new EncounterFrame(camera, playerData);
+    let encounterFrame = new EncounterFrame(camera, encounterData);
 
     gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
     pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));

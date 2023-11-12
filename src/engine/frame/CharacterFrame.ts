@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {PlayerData} from '../../content/data/PlayerData.js';
-import {StatId, statIdEntries} from '../../content/data/Stat.js';
+import {statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
 import {UiCamera} from '../camera/UiCamera.js';
 import {ImageButton} from '../ui/ImageButton.js';
@@ -127,7 +127,7 @@ export class CharacterFrame extends TabMenuFrame {
   }
 
   private hoverSlot(position: Vector, item: StatItem) {
-    this.slotHoverTextBox.lines = [item.name, ...item.stats.map(stat => `${StatId[stat.id]}: ${stat.value}`)];
+    this.slotHoverTextBox.lines = [item.name, ...item.stats.map(stat => stat.string)];
     this.slotHoverTextBox.position = position.add(new Vector(8, 0));
     this.slotHoverTextBox.container.visible = true;
   }

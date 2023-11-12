@@ -33,4 +33,8 @@ export class Stat {
     this.id = id;
     this.value = value;
   }
+
+  get string() {
+    return `${StatId[this.id]}: ${this.value}`;
+  }
 }
