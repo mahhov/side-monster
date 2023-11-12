@@ -21,6 +21,7 @@ export class EncounterFrame extends TabMenuFrame {
         this.container.addChild(button.container);
         button.addListener('hover', position => this.hoverEncounter(position, encounter));
         button.addListener('hoverEnd', () => this.unHoverEncounter());
+        button.addListener('click', () => this.emit('encounterStart', encounter));
       });
 
     this.encounterHoverTextBox = new TextBox();

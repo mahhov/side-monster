@@ -8,9 +8,9 @@ import {PauseFrame} from '../engine/frame/PauseFrame.js';
 import {TabMenuFrame, TabMenuFrameTab} from '../engine/frame/TabMenuFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
+import {Encounter} from './data/Encounter.js';
 import {EncounterData} from './data/EncounterData.js';
 import {PlayerData} from './data/PlayerData.js';
-import {LoadedMap} from './maps/LoadedMap.js';
 
 class Main {
   private readonly app: PIXI.Application<HTMLCanvasElement>;
@@ -41,14 +41,12 @@ class Main {
     [characterFrame, encounterFrame].forEach((tabMenuFrame: TabMenuFrame, _, tabMenuFrames) =>
       tabMenuFrame.addListener('tabSwitch', (tab: TabMenuFrameTab) => this.activateFrame(tabMenuFrames[tab])));
 
-    characterFrame.addListener('start', () => {
-      gameFrame.init(input, playerData, screenSize, LoadedMap);
+    encounterFrame.addListener('encounterStart', (encounter: Encounter) => {
+      gameFrame.init(input, playerData, screenSize, encounter);
       this.activateFrame(gameFrame);
     });
 
-    gameFrame.init(input, playerData, screenSize, LoadedMap);
-    this.activateFrame(gameFrame);
-    // this.activateFrame(encounterFrame);
+    this.activateFrame(encounterFrame);
 
     this.app.ticker.add(delta => {
       this.activeFrame.update(input);

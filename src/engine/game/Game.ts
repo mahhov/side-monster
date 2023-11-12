@@ -1,6 +1,8 @@
 import * as PIXI from 'pixi.js';
+import {Encounter} from '../../content/data/Encounter.js';
 import {PlayerData} from '../../content/data/PlayerData.js';
 import {Player} from '../../content/entities/Player.js';
+import {SurviveMap} from '../../content/maps/SurviveMap.js';
 import {Camera} from '../camera/Camera.js';
 import {FollowCamera} from '../camera/FollowCamera.js';
 import {Entity} from '../entities/Entity.js';
@@ -20,14 +22,14 @@ export class Game {
   readonly map: Map;
   player?: Player;
 
-  constructor(input: Input, playerData: PlayerData, stage: PIXI.Container, screenSize: Vector, MapClass: typeof Map) {
+  constructor(input: Input, playerData: PlayerData, stage: PIXI.Container, screenSize: Vector, encounter: Encounter) {
     this.input = input;
     this.playerData = playerData;
     this.graphicsHolder = new GraphicsHolder(stage);
     this.entities = [];
     this.physics = new Physics();
     this.camera = new FollowCamera(new Vector(), screenSize);
-    this.map = new MapClass();
+    this.map = new SurviveMap(this.camera);
     this.addEntity(this.physics);
     this.addEntity(this.camera);
     this.addEntity(this.map);
