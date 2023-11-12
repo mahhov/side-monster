@@ -1,3 +1,4 @@
+import {Vector} from '../../engine/util/Vector.js';
 import {Encounter, EncounterType} from './Encounter.js';
 
 export class EncounterData {
@@ -5,8 +6,7 @@ export class EncounterData {
 
   constructor() {
     this.encounters = [
-      new Encounter('Introduction', EncounterType.WAVES, [], [], []),
-      new Encounter('2', EncounterType.SURVIVE, [], [], []),
+      new Encounter('Introduction', EncounterType.WAVES, new Vector(1), [], [], []),
     ];
   }
 }

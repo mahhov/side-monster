@@ -13,10 +13,10 @@ export class SurviveMap extends Map {
   private readonly text: PIXI.Text;
   private size?: Vector;
 
-  constructor(game: Game, width: number, height: number) {
+  constructor(game: Game, size: Vector) {
     super(false, true);
 
-    ProceduralChunkMap.load(game, width, height).then(size => this.size = size);
+    ProceduralChunkMap.load(game, size).then(size => this.size = size);
 
     this.text = new PIXI.Text('', {fill: '#fff'});
     this.text.anchor.set(.5);

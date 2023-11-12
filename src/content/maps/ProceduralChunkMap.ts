@@ -16,13 +16,13 @@ export abstract class ProceduralChunkMap {
     return chunk.map(row => row.map((_, i) => row[row.length - 1 - i]));
   }
 
-  static async load(game: Game, width: number, height: number) {
+  static async load(game: Game, size: Vector) {
     let chunk1 = await MapFileLoader.get('../../resources/maps/map1.csv');
     let chunk2 = await MapFileLoader.get('../../resources/maps/map2.csv');
     let chunk3 = await MapFileLoader.get('../../resources/maps/map3.csv');
     let chunk4 = await MapFileLoader.get('../../resources/maps/map4.csv');
     let chunkArray = [chunk1, chunk2, chunk3, chunk4].flatMap(chunk => [chunk, ProceduralChunkMap.flip(chunk)]);
-    let layout: Layout = [...Array(height)].map(() => [...Array(width)].map(() => chunkArray));
+    let layout: Layout = [...Array(size.y)].map(() => [...Array(size.x)].map(() => chunkArray));
 
     let layoutSize = new Vector(layout[0].length, layout.length);
     let chunkSize = new Vector(layout[0][0][0][0].length, layout[0][0][0].length);
