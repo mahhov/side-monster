@@ -1,3 +1,5 @@
+import {enumEntries} from '../../engine/util/util.js';
+
 export enum StatId {
   LIFE,
   LIFE_REGEN_OVER_TIME,
@@ -21,8 +23,7 @@ export enum StatId {
   HOOK_VELOCITY,
 }
 
-export const statIdEntries: [string, StatId][] = Object.entries(StatId)
-  .filter(([key, value]) => typeof value === 'number') as [string, StatId][];
+export const statIdEntries = enumEntries<StatId>(StatId);
 
 export class Stat {
   readonly id: StatId;

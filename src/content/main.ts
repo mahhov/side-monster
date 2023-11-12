@@ -1,9 +1,11 @@
 import * as PIXI from 'pixi.js';
 import {UiCamera} from '../engine/camera/UiCamera.js';
 import {CharacterFrame} from '../engine/frame/CharacterFrame.js';
+import {EncounterFrame} from '../engine/frame/EncounterFrame.js';
 import {Frame} from '../engine/frame/Frame.js';
 import {GameFrame} from '../engine/frame/GameFrame.js';
 import {PauseFrame} from '../engine/frame/PauseFrame.js';
+import {TabMenuFrame, TabMenuFrameTab} from '../engine/frame/TabMenuFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
 import {PlayerData} from './data/PlayerData.js';
@@ -28,16 +30,21 @@ class Main {
     let gameFrame = new GameFrame();
     let pauseFrame = new PauseFrame(camera, gameFrame);
     let characterFrame = new CharacterFrame(camera, playerData);
+    let encounterFrame = new EncounterFrame(camera, playerData);
 
     gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
     pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));
     pauseFrame.addListener('leave', () => this.activateFrame(characterFrame));
+
+    [characterFrame, encounterFrame].forEach((tabMenuFrame: TabMenuFrame, _, tabMenuFrames) =>
+      tabMenuFrame.addListener('tabSwitch', (tab: TabMenuFrameTab) => this.activateFrame(tabMenuFrames[tab])));
+
     characterFrame.addListener('start', () => {
       gameFrame.init(input, playerData, screenSize, LoadedMap);
       this.activateFrame(gameFrame);
     });
 
-    this.activateFrame(characterFrame);
+    this.activateFrame(encounterFrame);
 
     this.app.ticker.add(delta => {
       this.activeFrame.update(input);

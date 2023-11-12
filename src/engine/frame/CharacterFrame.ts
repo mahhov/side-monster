@@ -3,14 +3,13 @@ import {PlayerData} from '../../content/data/PlayerData.js';
 import {StatId, statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
 import {UiCamera} from '../camera/UiCamera.js';
-import {Button, ButtonState} from '../ui/Button.js';
 import {ImageButton} from '../ui/ImageButton.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {SelectableImageButton} from '../ui/SelectableImageButton.js';
 import {TextBox} from '../ui/TextBox.js';
 import {round} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
-import {Frame} from './Frame.js';
+import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
 
 class Slot {
   readonly itemsIndex: number;
@@ -37,37 +36,27 @@ class Slot {
   }
 }
 
-export class CharacterFrame extends Frame {
+export class CharacterFrame extends TabMenuFrame {
   private readonly playerData: PlayerData; // unowned
   private readonly slots: Slot[];
   private selectedSlot?: Slot;
   private readonly slotHoverTextBox: TextBox;
   private readonly trashButton: ImageButton;
   private readonly organizeButton: ImageButton;
-  private readonly startButton: Button;
 
   constructor(camera: UiCamera, playerData: PlayerData) {
-    super();
+    super(camera, TabMenuFrameTab.Character);
 
     this.playerData = playerData;
 
-    let margin = camera.xy(new Vector(.03));
-    let paneLayout = new PaneLayout(camera.xy(new Vector()), camera.xy(new Vector(1))).inset(margin);
-    let [titlePane, bottomPane] = paneLayout.splitVertically(margin, camera.xy(new Vector(.03)).y);
-    let [leftPane, rightPane] = bottomPane.splitHorizontally(margin, camera.xy(new Vector(.4)).x);
+    let margin = camera.xy(TabMenuFrame.margin);
+    let [leftPane, rightPane] = this.centerPane.splitHorizontally(margin, camera.xy(new Vector(.4)).x);
     let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(margin, camera.xy(new Vector(.2)).x);
-    let [equipmentPane, inventoryPane, extraButtonsPane, buttonPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y, camera.xy(new Vector(.55)).y, camera.xy(new Vector(.1)).y);
+    let [equipmentPane, inventoryPane, extraButtonsPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y, camera.xy(new Vector(.55)).y);
     let slotMargin = margin.scale(.5);
     let equipmentSlotPanes = equipmentPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
     let inventorySlotPanes = inventoryPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, Math.ceil(PlayerData.inventorySlots / PlayerData.equippedSlots)), true).flat();
     let extraButtonsPanes = extraButtonsPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
-
-    // [equipmentPane, inventoryPane, buttonPane].forEach(pane => this.container.addChild(new Rect(pane.position, pane.size, '#fff', '#000').container))
-
-    let text = new PIXI.Text('Character', {fill: '#fff'});
-    text.anchor.set(0, 0);
-    text.position = titlePane.position;
-    this.container.addChild(text);
 
     statIdEntries.forEach(([name, statId], i) => {
       let statNameText = new PIXI.Text(name, {fill: '#fff', fontSize: 14});
@@ -135,11 +124,6 @@ export class CharacterFrame extends Frame {
     this.slotHoverTextBox = new TextBox();
     this.slotHoverTextBox.container.visible = false;
     this.container.addChild(this.slotHoverTextBox.container);
-
-    let buttonSize = camera.xy(new Vector(.14, .03));
-    this.startButton = new Button('Ready', buttonPane.position.add(buttonPane.size).subtract(buttonSize), buttonSize);
-    this.startButton.addListener('click', () => this.emit('start'));
-    this.container.addChild(this.startButton.container);
   }
 
   private hoverSlot(position: Vector, item: StatItem) {
@@ -177,7 +161,7 @@ export class CharacterFrame extends Frame {
   }
 
   override onActivate() {
+    super.onActivate();
     this.maybeUnselectSlot();
-    this.startButton.state = ButtonState.UP;
   }
 }
