@@ -13,6 +13,10 @@ export class Camera extends Entity {
     this.renderSize = renderSize;
   }
 
+  static createUiCamera(renderSize: Vector) {
+    return new Camera(new Vector(), new Vector(1), renderSize);
+  }
+
   // Converts world coordinates to canvas coordinates. E.g. [1, 1] -> [600, 600].
   xy(v: Vector) {
     return v.transform(this.worldOrigin, this.worldSize, new Vector(), this.renderSize);

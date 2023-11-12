@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {controls} from '../../content/input/Control.js';
-import {UiCamera} from '../camera/UiCamera.js';
+import {Camera} from '../camera/Camera.js';
 import {Input} from '../input/Input.js';
 import {Button, ButtonState} from '../ui/Button.js';
 import {Rect} from '../ui/Rect.js';
@@ -13,7 +13,7 @@ export class PauseFrame extends Frame {
   private readonly leaveButton: Button;
   private readonly gameFrame: GameFrame;
 
-  constructor(camera: UiCamera, gameFrame: GameFrame) {
+  constructor(camera: Camera, gameFrame: GameFrame) {
     super();
     this.gameFrame = gameFrame;
 

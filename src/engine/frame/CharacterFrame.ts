@@ -2,7 +2,7 @@ import * as PIXI from 'pixi.js';
 import {PlayerData} from '../../content/data/PlayerData.js';
 import {statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
-import {UiCamera} from '../camera/UiCamera.js';
+import {Camera} from '../camera/Camera.js';
 import {ImageButton} from '../ui/ImageButton.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {SelectableImageButton} from '../ui/SelectableImageButton.js';
@@ -44,7 +44,7 @@ export class CharacterFrame extends TabMenuFrame {
   private readonly trashButton: ImageButton;
   private readonly organizeButton: ImageButton;
 
-  constructor(camera: UiCamera, playerData: PlayerData) {
+  constructor(camera: Camera, playerData: PlayerData) {
     super(camera, TabMenuFrameTab.Character);
 
     this.playerData = playerData;

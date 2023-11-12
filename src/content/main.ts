@@ -1,5 +1,5 @@
 import * as PIXI from 'pixi.js';
-import {UiCamera} from '../engine/camera/UiCamera.js';
+import {Camera} from '../engine/camera/Camera.js';
 import {CharacterFrame} from '../engine/frame/CharacterFrame.js';
 import {EncounterFrame} from '../engine/frame/EncounterFrame.js';
 import {Frame} from '../engine/frame/Frame.js';
@@ -26,7 +26,7 @@ class Main {
     document.body.appendChild(this.app.view);
 
     let input = new Input(this.app.view);
-    let camera = new UiCamera(screenSize);
+    let camera = Camera.createUiCamera(screenSize);
     let playerData = new PlayerData();
     let encounterData = new EncounterData();
     let gameFrame = new GameFrame();

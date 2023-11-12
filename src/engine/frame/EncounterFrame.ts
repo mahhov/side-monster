@@ -1,6 +1,6 @@
 import {Encounter, EncounterType} from '../../content/data/Encounter.js';
 import {EncounterData} from '../../content/data/EncounterData.js';
-import {UiCamera} from '../camera/UiCamera.js';
+import {Camera} from '../camera/Camera.js';
 import {Button} from '../ui/Button.js';
 import {TextBox} from '../ui/TextBox.js';
 import {Vector} from '../util/Vector.js';
@@ -9,7 +9,7 @@ import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
 export class EncounterFrame extends TabMenuFrame {
   private readonly encounterHoverTextBox: TextBox;
 
-  constructor(camera: UiCamera, encounterData: EncounterData) {
+  constructor(camera: Camera, encounterData: EncounterData) {
     super(camera, TabMenuFrameTab.Encounter);
 
     let encounterPanes = this.centerPane.divideGrid(camera.xy(TabMenuFrame.margin).scale(.5), new Vector(3, 10), false);

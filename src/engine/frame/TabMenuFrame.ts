@@ -1,4 +1,4 @@
-import {UiCamera} from '../camera/UiCamera.js';
+import {Camera} from '../camera/Camera.js';
 import {Button, ButtonState} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {enumEntries} from '../util/util.js';
@@ -17,7 +17,7 @@ export abstract class TabMenuFrame extends Frame {
   protected centerPane: PaneLayout;
   private tabButtons: Button[];
 
-  protected constructor(camera: UiCamera, selectedTab: TabMenuFrameTab) {
+  protected constructor(camera: Camera, selectedTab: TabMenuFrameTab) {
     super();
 
     let margin = camera.xy(TabMenuFrame.margin);
