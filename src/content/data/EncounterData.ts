@@ -6,7 +6,8 @@ export class EncounterData {
 
   constructor() {
     this.encounters = [
-      new Encounter('Introduction', EncounterType.WAVES, new Vector(1), [], [], []),
+      new Encounter('Introduction', true, EncounterType.WAVES, new Vector(1), [], [], []),
+      new Encounter('Loot', false, EncounterType.LOOT, new Vector(1), [], [], []),
     ];
   }
 }

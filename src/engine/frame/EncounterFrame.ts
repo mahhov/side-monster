@@ -2,35 +2,51 @@ import {Encounter, EncounterType} from '../../content/data/Encounter.js';
 import {EncounterData} from '../../content/data/EncounterData.js';
 import {Camera} from '../camera/Camera.js';
 import {Button} from '../ui/Button.js';
+import {PaneLayout} from '../ui/PaneLayout.js';
 import {TextBox} from '../ui/TextBox.js';
 import {Vector} from '../util/Vector.js';
 import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
 
+class Slot {
+  readonly encounter: Encounter;
+  readonly button: Button;
+
+  constructor(pane: PaneLayout, encounter: Encounter) {
+    this.encounter = encounter;
+    this.button = new Button(encounter.name, pane.position, pane.size);
+  }
+
+  update() {
+    this.button.enabled = this.encounter.unlocked;
+  }
+}
+
 export class EncounterFrame extends TabMenuFrame {
-  private readonly encounterHoverTextBox: TextBox;
+  private readonly slots: Slot[];
+  private readonly slotHoverTextBox: TextBox;
 
   constructor(camera: Camera, encounterData: EncounterData) {
     super(camera, TabMenuFrameTab.Encounter);
 
     let encounterPanes = this.centerPane.divideGrid(camera.xy(TabMenuFrame.margin).scale(.5), new Vector(3, 10), false);
-    encounterPanes.flat()
+    this.slots = encounterPanes.flat()
       .filter((_, i) => i < encounterData.encounters.length)
-      .forEach((pane, i) => {
-        let encounter = encounterData.encounters[i];
-        let button = new Button(encounter.name, pane.position, pane.size);
-        this.container.addChild(button.container);
-        button.addListener('hover', position => this.hoverEncounter(position, encounter));
-        button.addListener('hoverEnd', () => this.unHoverEncounter());
-        button.addListener('click', () => this.emit('encounterStart', encounter));
+      .map((pane, i) => {
+        let slot = new Slot(pane, encounterData.encounters[i]);
+        this.container.addChild(slot.button.container);
+        slot.button.addListener('hover', position => this.hoverSlot(position, slot.encounter));
+        slot.button.addListener('hoverEnd', () => this.unHoverSlot());
+        slot.button.addListener('click', () => this.emit('encounterStart', slot.encounter));
+        return slot;
       });
 
-    this.encounterHoverTextBox = new TextBox();
-    this.encounterHoverTextBox.container.visible = false;
-    this.container.addChild(this.encounterHoverTextBox.container);
+    this.slotHoverTextBox = new TextBox();
+    this.slotHoverTextBox.container.visible = false;
+    this.container.addChild(this.slotHoverTextBox.container);
   }
 
-  private hoverEncounter(position: Vector, encounter: Encounter) {
-    this.encounterHoverTextBox.lines = [
+  private hoverSlot(position: Vector, encounter: Encounter) {
+    this.slotHoverTextBox.lines = [
       `Type: ${EncounterType[encounter.encounterType]}`,
       'Loot mods:',
       ...encounter.lootMods.map(stat => stat.string),
@@ -39,11 +55,20 @@ export class EncounterFrame extends TabMenuFrame {
       'Enemy mods:',
       ...encounter.enemyMods.map(stat => stat.string),
     ];
-    this.encounterHoverTextBox.position = position.add(new Vector(8, 0));
-    this.encounterHoverTextBox.container.visible = true;
+    this.slotHoverTextBox.position = position.add(new Vector(8, 0));
+    this.slotHoverTextBox.container.visible = true;
   }
 
-  private unHoverEncounter() {
-    this.encounterHoverTextBox.container.visible = false;
+  private unHoverSlot() {
+    this.slotHoverTextBox.container.visible = false;
+  }
+
+  private updateButtons() {
+    this.slots.forEach(slot => slot.update());
+  }
+
+  override onActivate() {
+    super.onActivate();
+    this.updateButtons();
   }
 }

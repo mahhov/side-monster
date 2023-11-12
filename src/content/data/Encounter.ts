@@ -16,14 +16,16 @@ export const encounterTypeEntries = enumEntries<EncounterType>(EncounterType);
 
 export class Encounter {
   readonly name: string;
+  readonly unlocked: boolean;
   readonly encounterType: EncounterType;
   readonly size: Vector;
   readonly lootMods: Stat[];
   readonly playerMods: Stat[];
   readonly enemyMods: Stat[];
 
-  constructor(name: string, encounterType: EncounterType, size: Vector, lootMods: Stat[], playerMods: Stat[], enemyMods: Stat[]) {
+  constructor(name: string, unlocked: boolean, encounterType: EncounterType, size: Vector, lootMods: Stat[], playerMods: Stat[], enemyMods: Stat[]) {
     this.name = name;
+    this.unlocked = unlocked;
     this.encounterType = encounterType;
     this.size = size;
     this.lootMods = lootMods;
