@@ -29,7 +29,7 @@ export class Game {
     this.entities = [];
     this.physics = new Physics();
     this.camera = new FollowCamera(new Vector(), screenSize);
-    this.map = new SurviveMap(this.camera);
+    this.map = new SurviveMap(this, 4, 1);
     this.addEntity(this.physics);
     this.addEntity(this.camera);
     this.addEntity(this.map);

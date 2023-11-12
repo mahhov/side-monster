@@ -4,7 +4,7 @@ export const rand = (a: number = 1, b: number = 0) => (1 - Math.random()) * (b -
 
 export const randInt = (a: number = 1, b: number = 0) => Math.floor(rand(a, b));
 
-export const round = (n: number, precision: number) => Math.round(n * 10 ** precision) / 10 ** precision;
+export const round = (n: number, precision: number = 0) => Math.round(n * 10 ** precision) / 10 ** precision;
 
 export const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
