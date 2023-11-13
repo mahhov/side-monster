@@ -2,6 +2,7 @@ import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {enumEntries} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {Stat} from './Stat.js';
@@ -43,7 +44,7 @@ export class Encounter {
       case EncounterType.LOOT:
         return new LootMap(game, this.size, 2);
       case EncounterType.BOSS:
-        return new SurviveMap(game, this.size); // todo BossMap
+        return new BossMap(game, this.size);
     }
   }
 }

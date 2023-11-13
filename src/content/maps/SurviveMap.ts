@@ -23,7 +23,7 @@ export class SurviveMap extends Map {
     game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.setX(1).subtract(new Vector(.5))), game));
 
     this.text = new PIXI.Text('', {fill: '#fff'});
-    this.text.anchor.set(.5);
+    this.text.anchor.set(.5, 0);
     this.text.position = game.camera.uiXy(new Vector(.5, .05));
     this.uiContainer!.addChild(this.text);
   }
