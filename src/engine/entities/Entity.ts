@@ -7,15 +7,18 @@ import {Vector} from '../util/Vector.js';
 
 export abstract class Entity {
   readonly container?: PIXI.Container;
+  readonly tooltipContainer?: PIXI.Container;
   readonly uiContainer?: PIXI.Container;
   readonly physique?: Physique;
   readonly life?: Tick;
   readonly brain?: Brain;
   flipped: boolean = false;
 
-  constructor(hasGraphic: boolean = false, hasUiGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0, brain: Brain | undefined = undefined) {
+  constructor(hasGraphic: boolean = false, hasTooltipGraphic: boolean = false, hasUiGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0, brain: Brain | undefined = undefined) {
     if (hasGraphic)
       this.container = new PIXI.Container();
+    if (hasTooltipGraphic)
+      this.tooltipContainer = new PIXI.Container();
     if (hasUiGraphic)
       this.uiContainer = new PIXI.Container();
     this.physique = physique;
@@ -34,7 +37,7 @@ export abstract class Entity {
     this.container!.addChild(sprite);
     // Shrink either width or height to match aspect ratio of texture.
     if (this.physique)
-      this.physique.size = this.physique.size.multiply(new Vector(texture.width, texture.height)).scale(1 / Math.max(texture.width, texture.height));
+      this.physique.size = this.physique.size.multiply(new Vector(1).ratio(new Vector(texture.width, texture.height)));
   }
 
   update(game: Game) {
@@ -45,9 +48,16 @@ export abstract class Entity {
     if (this.life?.value === 0)
       game.removeEntity(this);
 
-    else if (this.container && this.physique) {
-      this.container.position = game.camera.xy(this.physique.position);
-      [this.container.width, this.container.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
+    else {
+      if (this.container && this.physique) {
+        this.container.position = game.camera.xy(this.physique.position);
+        [this.container.width, this.container.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
+      }
+
+      if (this.tooltipContainer && this.physique) {
+        this.tooltipContainer.position = game.camera.xy(this.physique.position.subtract(this.physique.size.multiply(new Vector(0, .5))));
+        this.tooltipContainer.scale = game.camera.wh(new Vector(1 / 400));
+      }
     }
   }
 }

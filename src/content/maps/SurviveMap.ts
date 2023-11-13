@@ -5,6 +5,7 @@ import {rand, round} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Archer} from '../entities/Archer.js';
 import {JumpyVillager} from '../entities/JumpyVillager.js';
+import {Player} from '../entities/Player.js';
 import {Spearman} from '../entities/Spearman.js';
 import {Villager} from '../entities/Villager.js';
 import {ProceduralChunkMap} from './ProceduralChunkMap.js';
@@ -14,9 +15,12 @@ export class SurviveMap extends Map {
   private size?: Vector;
 
   constructor(game: Game, size: Vector) {
-    super(false, true);
+    super(false, false, true);
 
-    ProceduralChunkMap.load(game, size).then(size => this.size = size);
+    this.size = ProceduralChunkMap.getScaledSize(size);
+    ProceduralChunkMap.loadChunks(game, size);
+    ProceduralChunkMap.loadWalls(game, size);
+    game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.setX(1).subtract(new Vector(.5))), game));
 
     this.text = new PIXI.Text('', {fill: '#fff'});
     this.text.anchor.set(.5);
@@ -29,7 +33,7 @@ export class SurviveMap extends Map {
   }
 
   override update(game: Game) {
-    if (this.size && this.timer.value % 300 === 60) {
+    if (this.timer.value % 300 === 60) {
       let iteration = (this.timer.value - 60) / 300;
       this.addEnemy(game, Villager, 5 + iteration);
       this.addEnemy(game, JumpyVillager, -5 + iteration);

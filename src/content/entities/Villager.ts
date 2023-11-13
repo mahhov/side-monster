@@ -3,10 +3,11 @@ import {Brain} from '../../engine/game/Brain.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {ItemDrop} from './ItemDrop.js';
 
 export class Villager extends Entity {
   constructor(position: Vector) {
-    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, Villager.initBrain());
+    super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, Villager.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/villager.png');
   }
 
@@ -45,7 +46,7 @@ export class Villager extends Entity {
     brain
       .when(brain.death())
       .when(brain.rand(.1))
-      .then(brain.itemDrop());
+      .then(brain.itemDrop(ItemDrop.generateItem));
     return brain;
   }
 }

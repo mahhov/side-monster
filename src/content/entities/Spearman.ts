@@ -7,7 +7,7 @@ import {AttackProjectile} from './AttackProjectile.js';
 
 export class Spearman extends Entity {
   constructor(position: Vector) {
-    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Spearman.initBrain());
+    super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Spearman.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/spearman.png');
   }
 

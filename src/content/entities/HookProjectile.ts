@@ -9,7 +9,7 @@ export class HookProjectile extends Entity {
   private anchor: Entity;
 
   constructor(anchor: Entity, velocity: Vector) {
-    super(true, false, new Physique(PhysicsLayer.NEUTRAL_PROJECTILE, anchor.physique!.position, new Vector(.02), velocity), 0, HookProjectile.initBrain());
+    super(true, false, false, new Physique(PhysicsLayer.NEUTRAL_PROJECTILE, anchor.physique!.position, new Vector(.02), velocity), 0, HookProjectile.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/hook.png', false);
     this.anchor = anchor;
   }

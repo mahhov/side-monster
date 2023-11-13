@@ -7,7 +7,7 @@ import {Villager} from './Villager.js';
 
 export class JumpyVillager extends Entity {
   constructor(position: Vector) {
-    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, JumpyVillager.initBrain());
+    super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, JumpyVillager.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/jumpyVillager.png');
   }
 

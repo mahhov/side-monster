@@ -6,7 +6,7 @@ import {Vector} from '../../engine/util/Vector.js';
 
 export class AttackProjectile extends Entity {
   constructor(layer: PhysicsLayer, position: Vector, size: Vector, velocity: Vector, duration: number, damage: number) {
-    super(true, false, new Physique(layer, position, size, velocity), 0, AttackProjectile.initBrain(duration, damage));
+    super(true, false, false, new Physique(layer, position, size, velocity), 0, AttackProjectile.initBrain(duration, damage));
     this.addSpriteAndAdjustSize('../../resources/images/explosion.png');
   }
 

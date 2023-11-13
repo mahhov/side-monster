@@ -2,6 +2,7 @@ import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {enumEntries} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {Stat} from './Stat.js';
 
@@ -36,13 +37,13 @@ export class Encounter {
   createMap(game: Game): Map {
     switch (this.encounterType) {
       case EncounterType.WAVES:
-        return new SurviveMap(game, this.size);
+        return new SurviveMap(game, this.size); // todo WaveMap
       case EncounterType.SURVIVE:
         return new SurviveMap(game, this.size);
       case EncounterType.LOOT:
-        return new SurviveMap(game, this.size);
+        return new LootMap(game, this.size, 2);
       case EncounterType.BOSS:
-        return new SurviveMap(game, this.size);
+        return new SurviveMap(game, this.size); // todo BossMap
     }
   }
 }

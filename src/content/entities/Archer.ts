@@ -7,7 +7,7 @@ import {AttackProjectile} from './AttackProjectile.js';
 
 export class Archer extends Entity {
   constructor(position: Vector) {
-    super(true, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Archer.initBrain());
+    super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Archer.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/archer.png');
   }
 

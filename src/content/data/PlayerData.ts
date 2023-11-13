@@ -1,5 +1,4 @@
-import {randInt} from '../../engine/util/util.js';
-import {Stat, StatId, statIdEntries} from './Stat.js';
+import {Stat, StatId} from './Stat.js';
 import {StatItem} from './StatItem.js';
 
 export class PlayerData {
@@ -29,12 +28,6 @@ export class PlayerData {
 
     this.equippedItems.length = PlayerData.equippedSlots;
     this.inventoryItems.length = PlayerData.inventorySlots;
-
-    for (let i = 0; i < 5; i++) {
-      let stats = [...new Array(randInt(4) + 1)].map(_ => new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
-      let statItem = new StatItem(`item ${randInt(9)}`, stats);
-      this.addInventoryItem(statItem);
-    }
   }
 
   private get stats(): Stat[] {

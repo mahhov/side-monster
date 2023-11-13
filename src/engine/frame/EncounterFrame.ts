@@ -36,7 +36,10 @@ export class EncounterFrame extends TabMenuFrame {
         this.container.addChild(slot.button.container);
         slot.button.addListener('hover', position => this.hoverSlot(position, slot.encounter));
         slot.button.addListener('hoverEnd', () => this.unHoverSlot());
-        slot.button.addListener('click', () => this.emit('encounterStart', slot.encounter));
+        slot.button.addListener('click', () => {
+          this.unHoverSlot();
+          this.emit('encounterStart', slot.encounter);
+        });
         return slot;
       });
 

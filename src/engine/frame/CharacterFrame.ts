@@ -127,7 +127,7 @@ export class CharacterFrame extends TabMenuFrame {
   }
 
   private hoverSlot(position: Vector, item: StatItem) {
-    this.slotHoverTextBox.lines = [item.name, ...item.stats.map(stat => stat.string)];
+    this.slotHoverTextBox.lines = item.lines;
     this.slotHoverTextBox.position = position.add(new Vector(8, 0));
     this.slotHoverTextBox.container.visible = true;
   }

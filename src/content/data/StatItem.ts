@@ -10,6 +10,10 @@ export class StatItem {
     this.stats = stats;
   }
 
+  get lines(): string[] {
+    return [this.name, ...this.stats.map(stat => stat.string)];
+  }
+
   merge(item: StatItem) {
     this.stats = [this.stats, item.stats]
       .flat()

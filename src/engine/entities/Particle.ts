@@ -8,7 +8,7 @@ export class Particle extends Entity {
   private maxSize: Vector;
 
   constructor(texturePath: string, position: Vector, size: Vector, velocity: Vector, duration: number) {
-    super(true, false, new Physique(PhysicsLayer.PARTICLE, position, size, velocity), 0, Particle.initBrain(duration));
+    super(true, false, false, new Physique(PhysicsLayer.PARTICLE, position, size, velocity), 0, Particle.initBrain(duration));
     this.maxSize = size;
     this.addSpriteAndAdjustSize(texturePath).then(() =>
       this.maxSize = this.physique!.size);

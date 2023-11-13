@@ -8,7 +8,7 @@ import {Vector} from '../../engine/util/Vector.js';
 export class BloodProjectile extends Entity {
   constructor(position: Vector) {
     let velocity = new Vector(rand(-.003, .003), rand(-.003, .003));
-    super(true, false, new Physique(PhysicsLayer.HOSTILE_PROJECTILE, position, new Vector(.01), velocity), 0, BloodProjectile.initBrain());
+    super(true, false, false, new Physique(PhysicsLayer.HOSTILE_PROJECTILE, position, new Vector(.01), velocity), 0, BloodProjectile.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/blood.png');
   }
 

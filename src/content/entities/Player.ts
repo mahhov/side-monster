@@ -22,13 +22,19 @@ export class Player extends Entity {
   private experience: number = 0;
   private lastVelocity: Vector = new Vector();
 
+  private readonly tooltipHealth: Bar;
   private readonly uiHealth: Bar;
   private readonly uiExperience: Bar;
 
   constructor(position: Vector, game: Game) {
-    super(true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), game.playerData.get(StatId.LIFE), Player.initBrain());
+    super(true, true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), game.playerData.get(StatId.LIFE), Player.initBrain());
 
     this.addSpriteAndAdjustSize('../../resources/images/man.png');
+
+    let size = new Vector(30, 8);
+    this.tooltipHealth = new Bar(size.negate.multiply(new Vector(.5, 3)), size, '#c00', '#300', '#c00');
+    this.tooltipContainer!.addChild(this.tooltipHealth.container);
+
     this.uiHealth = Player.createUiBar(game, 1, '#c00', '#300');
     this.uiContainer!.addChild(this.uiHealth.container);
     this.uiExperience = Player.createUiBar(game, 0, '#0c0', '#030');
@@ -125,6 +131,7 @@ export class Player extends Entity {
     }
     this.wasGrounded = !!this.physique!.grounded;
 
+    this.tooltipHealth.fill = this.life!.value / this.life!.max;
     this.uiHealth.fill = this.life!.value / this.life!.max;
     this.uiExperience.fill = this.experience / 20;
     super.update(game);

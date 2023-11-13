@@ -1,0 +1,25 @@
+import {Game} from '../../engine/game/Game.js';
+import {Map} from '../../engine/maps/Map.js';
+import {Vector} from '../../engine/util/Vector.js';
+import {ItemDrop} from '../entities/ItemDrop.js';
+import {Player} from '../entities/Player.js';
+import {ProceduralChunkMap} from './ProceduralChunkMap.js';
+
+export class LootMap extends Map {
+  constructor(game: Game, size: Vector, multiplier: number) {
+    super();
+    ProceduralChunkMap.loadWalls(game, size);
+    game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.scale(.5)), game));
+
+    let margin = new Vector(.07);
+    for (let x = 0; x < 2; x++)
+      for (let y = 0; y < 2; y++) {
+        let corner = new Vector(x, y).multiply(new Vector(1).subtract(margin.scale(multiplier + 1)));
+        for (let xx = 0; xx < multiplier; xx++)
+          for (let yy = 0; yy < multiplier; yy++) {
+            let offset = margin.add(margin.multiply(new Vector(xx, yy)));
+            game.addEntity(new ItemDrop(ProceduralChunkMap.getScaledSize(corner.add(offset)), ItemDrop.generateItem));
+          }
+      }
+  }
+}
