@@ -2,6 +2,7 @@ import * as PIXI from 'pixi.js';
 import {Brain} from '../game/Brain.js';
 import {Game} from '../game/Game.js';
 import {Physique} from '../physics/Physique.js';
+import {Bar} from '../ui/Bar.js';
 import {Tick} from '../util/Tick.js';
 import {Vector} from '../util/Vector.js';
 
@@ -11,6 +12,7 @@ export abstract class Entity {
   readonly uiContainer?: PIXI.Container;
   readonly physique?: Physique;
   readonly life?: Tick;
+  private readonly tooltipHealth?: Bar;
   readonly brain?: Brain;
   flipped: boolean = false;
 
@@ -26,6 +28,11 @@ export abstract class Entity {
       this.physique.owner = this;
     if (life)
       this.life = new Tick(0, life, 0, life);
+    if (hasTooltipGraphic && life) {
+      let size = new Vector(30, 8);
+      this.tooltipHealth = new Bar(size.negate.multiply(new Vector(.5, 3)), size, '#c00', '#300', '#c00');
+      this.tooltipContainer!.addChild(this.tooltipHealth.container);
+    }
     this.brain = brain;
   }
 
@@ -48,16 +55,17 @@ export abstract class Entity {
     if (this.life?.value === 0)
       game.removeEntity(this);
 
-    else {
-      if (this.container && this.physique) {
-        this.container.position = game.camera.xy(this.physique.position);
-        [this.container.width, this.container.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
-      }
+    if (this.tooltipHealth)
+      this.tooltipHealth.fill = this.life!.value / this.life!.max;
 
-      if (this.tooltipContainer && this.physique) {
-        this.tooltipContainer.position = game.camera.xy(this.physique.position.subtract(this.physique.size.multiply(new Vector(0, .5))));
-        this.tooltipContainer.scale = game.camera.wh(new Vector(1 / 400));
-      }
+    if (this.container && this.physique) {
+      this.container.position = game.camera.xy(this.physique.position);
+      [this.container.width, this.container.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
+    }
+
+    if (this.tooltipContainer && this.physique) {
+      this.tooltipContainer.position = game.camera.xy(this.physique.position.subtract(this.physique.size.multiply(new Vector(0, .5))));
+      this.tooltipContainer.scale = game.camera.wh(new Vector(1 / 400));
     }
   }
 }
