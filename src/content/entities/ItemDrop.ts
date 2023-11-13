@@ -1,3 +1,4 @@
+import * as PIXI from 'pixi.js';
 import {Entity} from '../../engine/entities/Entity.js';
 import {Brain} from '../../engine/game/Brain.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
@@ -11,6 +12,10 @@ export class ItemDrop extends Entity {
   constructor(position: Vector, item: StatItem) {
     super(true, true, false, new Physique(PhysicsLayer.HOSTILE_STILL_PROJECTILE, position, new Vector(.1)), 0, ItemDrop.initBrain(item));
     this.addSpriteAndAdjustSize('../../resources/images/item.png');
+
+    let text = new PIXI.Text(item.name, {fill: '#fff', fontSize: 14});
+    text.anchor.set(.5, 1);
+    this.tooltipContainer!.addChild(text);
   }
 
   static get generateItem(): StatItem {
