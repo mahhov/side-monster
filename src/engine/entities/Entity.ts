@@ -42,6 +42,7 @@ export abstract class Entity {
     if (centerAnchor)
       sprite.anchor.set(.5);
     this.container!.addChild(sprite);
+    this.container!.visible = false;
     // Shrink either width or height to match aspect ratio of texture.
     if (this.physique)
       this.physique.size = this.physique.size.multiply(new Vector(1).ratio(new Vector(texture.width, texture.height)));
@@ -61,6 +62,7 @@ export abstract class Entity {
     if (this.container && this.physique) {
       this.container.position = this.physique.position;
       [this.container.width, this.container.height] = this.physique.size.multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
+      this.container.visible = true;
     }
 
     if (this.tooltipContainer && this.physique)

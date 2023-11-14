@@ -23,7 +23,7 @@ export class Button extends Ui {
     this.position = position;
     this.size = size;
 
-    this.upBg = new Rect(position, size, '#fff', '#0000');
+    this.upBg = new Rect(position, size, '#fff', '#000');
     this.hoverBg = new Rect(position, size, '#fff', '#444');
     this.downBg = new Rect(position, size, '#fff', '#888');
     this.state = ButtonState.UP;
