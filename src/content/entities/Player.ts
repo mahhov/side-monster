@@ -54,7 +54,7 @@ export class Player extends Entity {
     let position = new Vector(1)
       .subtract(size.multiply(new Vector(1, rowUp + 1)))
       .subtract(margin.multiply(new Vector(1, rowUp + 1)));
-    return new Bar(game.camera.uiXy(position), game.camera.uiXy(size), '#aaa', bgColor, color);
+    return new Bar(position, size, '#aaa', bgColor, color);
   }
 
   override update(game: Game) {

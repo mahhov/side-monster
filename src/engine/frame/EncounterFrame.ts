@@ -1,6 +1,6 @@
 import {Encounter, EncounterType} from '../../content/data/Encounter.js';
 import {EncounterData} from '../../content/data/EncounterData.js';
-import {Camera} from '../camera/Camera.js';
+import {Input} from '../input/Input.js';
 import {Button} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {TextBox} from '../ui/TextBox.js';
@@ -25,16 +25,16 @@ export class EncounterFrame extends TabMenuFrame {
   private readonly slots: Slot[];
   private readonly slotHoverTextBox: TextBox;
 
-  constructor(camera: Camera, encounterData: EncounterData) {
-    super(camera, TabMenuFrameTab.Encounter);
+  constructor(input: Input, encounterData: EncounterData) {
+    super(TabMenuFrameTab.Encounter);
 
-    let encounterPanes = this.centerPane.divideGrid(camera.xy(TabMenuFrame.margin).scale(.5), new Vector(3, 10), false);
+    let encounterPanes = this.centerPane.divideGrid(TabMenuFrame.margin.scale(.5), new Vector(3, 10), false);
     this.slots = encounterPanes.flat()
       .filter((_, i) => i < encounterData.encounters.length)
       .map((pane, i) => {
         let slot = new Slot(pane, encounterData.encounters[i]);
         this.container.addChild(slot.button.container);
-        slot.button.addListener('hover', position => this.hoverSlot(position, slot.encounter));
+        slot.button.addListener('hover', () => this.hoverSlot(input.mousePosition, slot.encounter));
         slot.button.addListener('hoverEnd', () => this.unHoverSlot());
         slot.button.addListener('click', () => {
           this.unHoverSlot();
@@ -58,7 +58,7 @@ export class EncounterFrame extends TabMenuFrame {
       'Enemy mods:',
       ...encounter.enemyMods.map(stat => stat.string),
     ];
-    this.slotHoverTextBox.position = position.add(new Vector(8, 0));
+    this.slotHoverTextBox.position = position.add(new Vector(.008, 0));
     this.slotHoverTextBox.container.visible = true;
   }
 

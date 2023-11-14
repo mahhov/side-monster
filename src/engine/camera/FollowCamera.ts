@@ -5,8 +5,8 @@ import {Camera} from './Camera.js';
 export class FollowCamera extends Camera {
   private zoom: Vector;
 
-  constructor(worldOrigin: Vector, renderSize: Vector) {
-    super(worldOrigin, new Vector(3), renderSize);
+  constructor() {
+    super(new Vector(), new Vector(3), new Vector(1));
     this.zoom = this.worldSize;
   }
 

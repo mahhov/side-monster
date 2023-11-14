@@ -29,8 +29,8 @@ export abstract class Entity {
     if (life)
       this.life = new Tick(0, life, 0, life);
     if (hasTooltipGraphic && life) {
-      let size = new Vector(30, 8);
-      this.tooltipHealth = new Bar(size.negate.multiply(new Vector(.5, 3)), size, '#c00', '#300', '#c00');
+      let size = new Vector(.1, .02);
+      this.tooltipHealth = new Bar(new Vector(), size, '#c00', '#300', '#c00');
       this.tooltipContainer!.addChild(this.tooltipHealth.container);
     }
     this.brain = brain;
@@ -59,13 +59,14 @@ export abstract class Entity {
       this.tooltipHealth.fill = this.life!.value / this.life!.max;
 
     if (this.container && this.physique) {
-      this.container.position = game.camera.xy(this.physique.position);
-      [this.container.width, this.container.height] = game.camera.wh(this.physique.size).multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
+      this.container.position = this.physique.position;
+      [this.container.width, this.container.height] = this.physique.size.multiply(new Vector(this.flipped ? -1 : 1, 1)).array;
     }
 
-    if (this.tooltipContainer && this.physique) {
-      this.tooltipContainer.position = game.camera.xy(this.physique.position.subtract(this.physique.size.multiply(new Vector(0, .5))));
-      this.tooltipContainer.scale = game.camera.wh(new Vector(1 / 400));
-    }
+    if (this.tooltipContainer && this.physique)
+      this.tooltipContainer.position = this.physique.position
+        .subtract(this.physique.size.multiply(new Vector(0, .5)))
+        .subtract(new Vector(this.tooltipContainer.width, this.tooltipContainer.height).multiply(new Vector(.5, 1)))
+        .subtract(new Vector(0, .04));
   }
 }

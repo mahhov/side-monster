@@ -1,4 +1,3 @@
-import {Camera} from '../camera/Camera.js';
 import {Button, ButtonState} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {enumEntries} from '../util/util.js';
@@ -17,14 +16,13 @@ export abstract class TabMenuFrame extends Frame {
   protected centerPane: PaneLayout;
   private tabButtons: Button[];
 
-  protected constructor(camera: Camera, selectedTab: TabMenuFrameTab) {
+  protected constructor(selectedTab: TabMenuFrameTab) {
     super();
 
-    let margin = camera.xy(TabMenuFrame.margin);
-    let paneLayout = new PaneLayout(camera.xy(new Vector()), camera.xy(new Vector(1))).inset(margin);
-    let [tabsPane, centerPane] = paneLayout.splitVertically(margin, camera.xy(new Vector(.03)).y);
+    let paneLayout = new PaneLayout(new Vector(), new Vector(1)).inset(TabMenuFrame.margin);
+    let [tabsPane, centerPane] = paneLayout.splitVertically(TabMenuFrame.margin, .03);
     this.centerPane = centerPane;
-    let tabsPanes = tabsPane.divideGrid(margin, new Vector(5, 1), false).flat();
+    let tabsPanes = tabsPane.divideGrid(TabMenuFrame.margin, new Vector(5, 1), false).flat();
 
     this.tabButtons = tabsPanes
       .filter((_, i) => i < tabMenuFrameTabEntries.length)

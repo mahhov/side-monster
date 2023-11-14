@@ -23,9 +23,9 @@ export class Rect extends Ui {
 
   set size(size: Vector) {
     this.graphics.clear();
-    this.graphics.lineStyle(2, this.outlineColor);
+    this.graphics.lineStyle(.002, this.outlineColor);
     this.graphics.beginFill(this.fillColor);
-    this.graphics.drawRoundedRect(0, 0, ...size.array, 3);
+    this.graphics.drawRoundedRect(0, 0, ...size.array, .003);
     this.container.addChild(this.graphics);
   }
 }

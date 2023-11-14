@@ -8,27 +8,27 @@ import {Entity} from '../entities/Entity.js';
 import {Input} from '../input/Input.js';
 import {Map} from '../maps/Map.js';
 import {Physics} from '../physics/Physics.js';
-import {Vector} from '../util/Vector.js';
 import {GraphicsHolder} from './GraphicsHolder.js';
 
 export class Game {
   readonly input: Input; // not owned
   readonly playerData: PlayerData; // not owned
-  private readonly graphicsHolder: GraphicsHolder;
   private entities: Entity[] = [];
+  private readonly graphicsHolder: GraphicsHolder;
   readonly physics: Physics;
   readonly camera: Camera;
   readonly map: Map;
   player?: Player;
 
-  constructor(input: Input, playerData: PlayerData, stage: PIXI.Container, screenSize: Vector, encounter: Encounter) {
+  constructor(input: Input, playerData: PlayerData, container: PIXI.Container, encounter: Encounter) {
     this.input = input;
     this.playerData = playerData;
-    this.graphicsHolder = new GraphicsHolder(stage);
+    this.graphicsHolder = new GraphicsHolder(container);
     this.entities = [];
     this.physics = new Physics();
-    this.camera = new FollowCamera(new Vector(), screenSize);
+    this.camera = new FollowCamera();
     this.map = encounter.createMap(this);
+    this.addEntity(this.graphicsHolder);
     this.addEntity(this.physics);
     this.addEntity(this.camera);
     this.addEntity(this.map);

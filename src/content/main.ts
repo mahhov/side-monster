@@ -1,5 +1,4 @@
 import * as PIXI from 'pixi.js';
-import {Camera} from '../engine/camera/Camera.js';
 import {CharacterFrame} from '../engine/frame/CharacterFrame.js';
 import {EncounterFrame} from '../engine/frame/EncounterFrame.js';
 import {Frame} from '../engine/frame/Frame.js';
@@ -22,17 +21,16 @@ class Main {
       height: 1200,
       eventMode: 'passive',
     });
-    let screenSize = new Vector(this.app.view.width, this.app.view.height);
     document.body.appendChild(this.app.view);
+    this.app.stage.scale = new Vector(1200);
 
     let input = new Input(this.app.view);
-    let camera = Camera.createUiCamera(screenSize);
     let playerData = new PlayerData();
     let encounterData = new EncounterData();
     let gameFrame = new GameFrame();
-    let pauseFrame = new PauseFrame(camera, gameFrame);
-    let characterFrame = new CharacterFrame(camera, playerData);
-    let encounterFrame = new EncounterFrame(camera, encounterData);
+    let pauseFrame = new PauseFrame(gameFrame);
+    let characterFrame = new CharacterFrame(input, playerData);
+    let encounterFrame = new EncounterFrame(input, encounterData);
 
     gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
     pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));
@@ -42,7 +40,7 @@ class Main {
       tabMenuFrame.addListener('tabSwitch', (tab: TabMenuFrameTab) => this.activateFrame(tabMenuFrames[tab])));
 
     encounterFrame.addListener('encounterStart', (encounter: Encounter) => {
-      gameFrame.init(input, playerData, screenSize, encounter);
+      gameFrame.init(input, playerData, encounter);
       this.activateFrame(gameFrame);
     });
 

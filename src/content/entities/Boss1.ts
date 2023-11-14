@@ -14,7 +14,7 @@ export class Boss1 extends Entity {
     this.addSpriteAndAdjustSize('../../resources/images/boss1.png');
 
     let barSize = new Vector(.6, .02);
-    this.bossLifeBar = new Bar(game.camera.uiXy(new Vector(.5, .05).subtract(barSize.multiply(new Vector(.5, 0)))), game.camera.uiXy(barSize), '#c00', '#300', '#c00');
+    this.bossLifeBar = new Bar(new Vector(.5, .05).subtract(barSize.multiply(new Vector(.5, 0))), barSize, '#c00', '#300', '#c00');
     this.uiContainer!.addChild(this.bossLifeBar.container);
   }
 

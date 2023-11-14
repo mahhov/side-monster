@@ -1,12 +1,12 @@
-import * as PIXI from 'pixi.js';
 import {PlayerData} from '../../content/data/PlayerData.js';
 import {statIdEntries} from '../../content/data/Stat.js';
 import {StatItem} from '../../content/data/StatItem.js';
-import {Camera} from '../camera/Camera.js';
+import {Input} from '../input/Input.js';
 import {ImageButton} from '../ui/ImageButton.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {SelectableImageButton} from '../ui/SelectableImageButton.js';
 import {TextBox} from '../ui/TextBox.js';
+import {TextUi} from '../ui/TextUi.js';
 import {round} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
 import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
@@ -44,30 +44,27 @@ export class CharacterFrame extends TabMenuFrame {
   private readonly trashButton: ImageButton;
   private readonly organizeButton: ImageButton;
 
-  constructor(camera: Camera, playerData: PlayerData) {
-    super(camera, TabMenuFrameTab.Character);
+  constructor(input: Input, playerData: PlayerData) {
+    super(TabMenuFrameTab.Character);
 
     this.playerData = playerData;
 
-    let margin = camera.xy(TabMenuFrame.margin);
-    let [leftPane, rightPane] = this.centerPane.splitHorizontally(margin, camera.xy(new Vector(.4)).x);
-    let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(margin, camera.xy(new Vector(.2)).x);
-    let [equipmentPane, inventoryPane, extraButtonsPane] = rightPane.splitVertically(margin, camera.xy(new Vector(.1)).y, camera.xy(new Vector(.55)).y);
-    let slotMargin = margin.scale(.5);
+    let [leftPane, rightPane] = this.centerPane.splitHorizontally(TabMenuFrame.margin, .4);
+    let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(TabMenuFrame.margin, .2);
+    let [equipmentPane, inventoryPane, extraButtonsPane] = rightPane.splitVertically(TabMenuFrame.margin, .1, .55);
+    let slotMargin = TabMenuFrame.margin.scale(.5);
     let equipmentSlotPanes = equipmentPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
     let inventorySlotPanes = inventoryPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, Math.ceil(PlayerData.inventorySlots / PlayerData.equippedSlots)), true).flat();
     let extraButtonsPanes = extraButtonsPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
 
     statIdEntries.forEach(([name, statId], i) => {
-      let statNameText = new PIXI.Text(name, {fill: '#fff', fontSize: 14});
-      statNameText.anchor.set(0, 0);
-      statNameText.position = statNamesPane.position.add(margin.setX(0).scale(i / 2));
-      this.container.addChild(statNameText);
+      let statNameText = new TextUi(name,
+        statNamesPane.position.add(TabMenuFrame.margin.setX(0).scale(i / 2)), new Vector(), {fill: '#fff', fontSize: 14});
+      this.container.addChild(statNameText.container);
 
-      let statValueText = new PIXI.Text(round(playerData.get(statId), 3), {fill: '#fff', fontSize: 14});
-      statValueText.anchor.set(0, 0);
-      statValueText.position = statValuesPane.position.add(margin.setX(0).scale(i / 2));
-      this.container.addChild(statValueText);
+      let statValueText = new TextUi(round(playerData.get(statId), 3),
+        statValuesPane.position.add(TabMenuFrame.margin.setX(0).scale(i / 2)), new Vector(), {fill: '#fff', fontSize: 14});
+      this.container.addChild(statValueText.container);
     });
 
     this.slots = ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], (StatItem | undefined)[]][])
@@ -76,9 +73,9 @@ export class CharacterFrame extends TabMenuFrame {
         .map((pane, j) => {
           let slot = new Slot(pane, i, j);
           this.container.addChild(slot.button.container);
-          slot.button.addListener('hover', position => {
+          slot.button.addListener('hover', () => {
             if (slot.getItem(playerData))
-              this.hoverSlot(position, slot.getItem(playerData)!);
+              this.hoverSlot(input.mousePosition, slot.getItem(playerData)!);
           });
           slot.button.addListener('hoverEnd', () =>
             this.unHoverSlot());
@@ -128,7 +125,7 @@ export class CharacterFrame extends TabMenuFrame {
 
   private hoverSlot(position: Vector, item: StatItem) {
     this.slotHoverTextBox.lines = item.lines;
-    this.slotHoverTextBox.position = position.add(new Vector(8, 0));
+    this.slotHoverTextBox.position = position.add(new Vector(.008, 0));
     this.slotHoverTextBox.container.visible = true;
   }
 

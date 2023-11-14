@@ -32,7 +32,7 @@ export class HookProjectile extends Entity {
   override update(game: Game) {
     super.update(game);
     let delta = this.physique!.position.subtract(this.anchor.physique!.position);
-    [this.container!.width, this.container!.height] = game.camera.wh(this.physique!.size.setY(delta.magnitude)).array;
+    [this.container!.width, this.container!.height] = this.physique!.size.setY(delta.magnitude).array;
     this.container!.rotation = delta.rotation + Math.PI / 2;
   }
 }

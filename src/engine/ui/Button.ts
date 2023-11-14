@@ -1,6 +1,7 @@
 import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
 import {Rect} from './Rect.js';
+import {TextUi} from './TextUi.js';
 import {Ui} from './Ui.js';
 
 export enum ButtonState {
@@ -27,10 +28,8 @@ export class Button extends Ui {
     this.downBg = new Rect(position, size, '#fff', '#888');
     this.state = ButtonState.UP;
 
-    let text = new PIXI.Text(string, {fill: '#fff'});
-    text.anchor.set(.5);
-    text.position = position.add(size.scale(.5));
-    this.container.addChild(text);
+    let text = new TextUi(string, position.add(size.scale(.5)), new Vector(.5), {fill: '#fff'});
+    this.container.addChild(text.container);
 
     this.container.eventMode = 'static';
     this.container.hitArea = new PIXI.Rectangle(...position.array, ...size.array);
@@ -42,7 +41,7 @@ export class Button extends Ui {
         this.emit('click', !!e.button);
     });
     this.container.on('pointerover', () => this.state = ButtonState.HOVER);
-    this.container.on('pointermove', e => this.emit('hover', new Vector(e.screenX, e.screenY)));
+    this.container.on('pointermove', e => this.emit('hover'));
     this.container.on('pointerout', () => {
       this.state = ButtonState.UP;
       this.emit('hoverEnd');
