@@ -25,6 +25,10 @@ export class AttackProjectile extends Entity {
       .then(brain.updateLife(brain.getIntersectionsWithLife(false), -damage))
       .then(brain.setState('done'));
     brain
+      .when(brain.not(brain.isState('done')))
+      .when(brain.entityExists(brain.getIntersections(true)))
+      .then(brain.setState('done'));
+    brain
       .when(brain.delay(duration, DelayRepeat.ONCE_AFTER_N))
       .then(brain.setState('done'));
     return brain;

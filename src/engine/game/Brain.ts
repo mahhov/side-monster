@@ -18,9 +18,11 @@ export enum DelayRepeat {
   CONTINUOUS_AFTER_N,
 }
 
-type EntityFetcher = (game: Game, self: Entity) => Entity[];
-type When = (game: Game, self: Entity) => boolean;
-type Then = (game: Game, self: Entity) => void;
+type Runnable<T> = (game: Game, self: Entity) => T;
+type When = Runnable<boolean>;
+type Then = Runnable<void>;
+type EntityFetcher = Runnable<Entity[]>
+type VectorFetcher = Runnable<Vector[]>
 
 class Rule {
   private whens: When[] = [];
@@ -53,21 +55,6 @@ export class Brain {
   private previousState: string = '';
   private state: string = '';
   private stateTimer?: Tick = undefined;
-
-  // brains
-
-  static baseUnit(bleedCount: number): Brain {
-    let brain = new Brain();
-    brain
-      .then(brain.gravity())
-      .then(brain.friction());
-    brain
-      .when(brain.death())
-      .then(brain.bleed(bleedCount));
-    return brain;
-  }
-
-  // rules
 
   // helpers
 
@@ -122,6 +109,10 @@ export class Brain {
     }
   }
 
+  and<T, S = T>(original: Runnable<T>, converter: (game: Game, self: Entity, input: T) => S): Runnable<S> {
+    return (game, self) => converter(game, self, original(game, self));
+  }
+
   // EntityFetchers
 
   getPlayer(): EntityFetcher {
@@ -141,6 +132,12 @@ export class Brain {
       self.physique!.intersectingPhysiques
         .filter((physique, i) => physique.owner!.life && (!i || !firstIntersectionOnly))
         .map(physique => physique.owner!);
+  }
+
+  // VectorFetchers
+
+  getPlayerPosition(): VectorFetcher {
+    return (game, self) => this.getPlayer()(game, self).map(player => player.physique!.position);
   }
 
   // Whens
@@ -224,8 +221,10 @@ export class Brain {
   }
 
   lifeBelow(entityFetcher: EntityFetcher, percent: number): When {
-    return (game, self) =>
-      entityFetcher(game, self)[0].life!.value / entityFetcher(game, self)[0].life!.max < percent;
+    return (game, self) => {
+      let entity = entityFetcher(game, self)[0];
+      return entity.life!.value / entity.life!.max < percent;
+    };
   }
 
   death(): When {
@@ -272,6 +271,10 @@ export class Brain {
     return (game, self) => {
       self.physique!.size = compute(game, self, i++);
     };
+  }
+
+  moveTo(vectorFetcher: VectorFetcher): Then {
+    return (game, self) => self.physique!.position = vectorFetcher(game, self)[0];
   }
 
   face(entityFetcher: EntityFetcher, towards: boolean): Then {
