@@ -1,35 +1,12 @@
 import {Game} from '../../engine/game/Game.js';
-import {Map} from '../../engine/maps/Map.js';
-import {TextUi} from '../../engine/ui/TextUi.js';
-import {rand, round} from '../../engine/util/util.js';
-import {Vector} from '../../engine/util/Vector.js';
+import {round} from '../../engine/util/util.js';
 import {Archer} from '../entities/Archer.js';
 import {JumpyVillager} from '../entities/JumpyVillager.js';
-import {Player} from '../entities/Player.js';
 import {Spearman} from '../entities/Spearman.js';
 import {Villager} from '../entities/Villager.js';
-import {ProceduralChunkMap} from './ProceduralChunkMap.js';
+import {SpawningMap} from './SpawningMap.js';
 
-export class SurviveMap extends Map {
-  private readonly text: TextUi;
-  private size?: Vector;
-
-  constructor(game: Game, size: Vector) {
-    super(false, false, true);
-
-    this.size = ProceduralChunkMap.getScaledSize(size);
-    ProceduralChunkMap.loadChunks(game, size);
-    ProceduralChunkMap.loadWalls(game, size);
-    game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.setX(1).subtract(new Vector(.5))), game));
-
-    this.text = new TextUi('', new Vector(.5, .05), new Vector(.5, 0), {fill: '#fff'});
-    this.uiContainer!.addChild(this.text.container);
-  }
-
-  private get randPosition() {
-    return this.size!.multiply(new Vector(rand(), rand()));
-  }
-
+export class SurviveMap extends SpawningMap {
   override update(game: Game) {
     if (this.timer.value % 300 === 60) {
       let iteration = (this.timer.value - 60) / 300;

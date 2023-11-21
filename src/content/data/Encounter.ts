@@ -5,6 +5,7 @@ import {Vector} from '../../engine/util/Vector.js';
 import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
+import {WavesMap} from '../maps/WavesMap.js';
 import {Stat} from './Stat.js';
 
 export enum EncounterType {
@@ -38,7 +39,7 @@ export class Encounter {
   createMap(game: Game): Map {
     switch (this.encounterType) {
       case EncounterType.WAVES:
-        return new SurviveMap(game, this.size); // todo WaveMap
+        return new WavesMap(game, this.size);
       case EncounterType.SURVIVE:
         return new SurviveMap(game, this.size);
       case EncounterType.LOOT:
