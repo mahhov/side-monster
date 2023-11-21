@@ -44,9 +44,9 @@ export class Boss1 extends Entity {
       .when(brain.isState(''))
       .when(brain.not(brain.canSee(brain.getPlayer(), true, Infinity)))
       .when(brain.delay(200, DelayRepeat.EVERY_N))
-      .then(brain.moveTo(brain.and<Vector[]>(brain.getPlayerPosition(),
-        (game, self, vectors) =>
-          vectors.map(v => v.subtract(self.physique!.size.multiply(new Vector(0, .5)))))));
+      .then(brain.moveTo(
+        brain.getPlayerPositionBuilder().and((game, self, vectors) => vectors.map(v =>
+          v.subtract(self.physique!.size.multiply(new Vector(0, .5))))).fetcher));
 
     // under-smash
 

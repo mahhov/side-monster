@@ -21,8 +21,22 @@ export enum DelayRepeat {
 type Runnable<T> = (game: Game, self: Entity) => T;
 type When = Runnable<boolean>;
 type Then = Runnable<void>;
-type EntityFetcher = Runnable<Entity[]>
-type VectorFetcher = Runnable<Vector[]>
+
+type Fetcher<T> = Runnable<T[]>
+type EntityFetcher = Fetcher<Entity>
+type VectorFetcher = Fetcher<Vector>
+
+class FetcherBuilder<T> {
+  fetcher: Fetcher<T>;
+
+  constructor(fetcher: Fetcher<T> = () => []) {
+    this.fetcher = fetcher;
+  }
+
+  and<S>(converter: (game: Game, self: Entity, input: T[]) => S[]): FetcherBuilder<S> {
+    return new FetcherBuilder<S>((game: Game, self: Entity) => converter(game, self, this.fetcher(game, self)));
+  }
+}
 
 class Rule {
   private whens: When[] = [];
@@ -138,6 +152,10 @@ export class Brain {
 
   getPlayerPosition(): VectorFetcher {
     return (game, self) => this.getPlayer()(game, self).map(player => player.physique!.position);
+  }
+
+  getPlayerPositionBuilder(): FetcherBuilder<Vector> {
+    return new FetcherBuilder<Vector>(this.getPlayerPosition());
   }
 
   // Whens
