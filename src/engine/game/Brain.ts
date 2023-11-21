@@ -25,6 +25,7 @@ type Then = Runnable<void>;
 type Fetcher<T> = Runnable<T[]>
 type EntityFetcher = Fetcher<Entity>
 type VectorFetcher = Fetcher<Vector>
+type NumberFetcher = Fetcher<number>
 
 class FetcherBuilder<T> {
   fetcher: Fetcher<T>;
@@ -284,11 +285,14 @@ export class Brain {
       self.physique!.velocity = velocity;
   }
 
-  computeSize(compute: (game: Game, self: Entity, i: number) => Vector): Then {
-    let i = 0;
-    return (game, self) => {
-      self.physique!.size = compute(game, self, i++);
-    };
+  computeSize(numberFetcher: VectorFetcher): Then {
+    return (game, self) =>
+      self.physique!.size = numberFetcher(game, self)[0];
+  }
+
+  computeOpacity(numberFetcher: NumberFetcher): Then {
+    return (game, self) =>
+      self.container!.alpha = numberFetcher(game, self)[0];
   }
 
   moveTo(vectorFetcher: VectorFetcher): Then {
