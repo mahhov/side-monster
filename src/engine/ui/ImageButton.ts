@@ -23,8 +23,9 @@ export class ImageButton extends Button {
         if (this.sprite)
           this.container.removeChild(this.sprite);
         this.sprite = new PIXI.Sprite(texture);
-        this.sprite.position = this.position;
-        [this.sprite.width, this.sprite.height] = this.size.array;
+        let margin = new Vector(.01);
+        this.sprite.position = this.position.add(margin);
+        [this.sprite.width, this.sprite.height] = this.size.subtract(margin.scale(2)).array;
         this.container.addChild(this.sprite);
       });
   }
