@@ -57,5 +57,15 @@ export class Game {
 
   update() {
     this.entities.forEach(e => e.update(this));
+
+    // console.log(this.entities.length, Object.entries(this.entities
+    // .map(e => e.constructor.name)
+    // .reduce((counts, name) => {
+    //   counts[name] ||= 0;
+    //   counts[name]++;
+    //   return counts;
+    // }, {}))
+    // .sort((a, b) => b[1] - a[1])
+    // .map(a => a.join(': ')));
   }
 }

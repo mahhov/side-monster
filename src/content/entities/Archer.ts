@@ -12,10 +12,7 @@ export class Archer extends Entity {
   }
 
   static initBrain() {
-    let brain = new Brain();
-    brain
-      .then(brain.gravity())
-      .then(brain.friction());
+    let brain = Brain.baseUnit(6);
     brain
       .when(brain.isState(''))
       .when(brain.not(brain.stateChangeFrom('aim')))
@@ -46,9 +43,6 @@ export class Archer extends Entity {
       .when(brain.delay(100, DelayRepeat.EVERY_N))
       .when(brain.not(brain.near(brain.getPlayer(), .2)))
       .then(brain.setState(''));
-    brain
-      .when(brain.death())
-      .then(brain.bleed(6));
     return brain;
   }
 }

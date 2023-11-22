@@ -14,38 +14,43 @@ export class WavesMap extends SpawningMap {
   private spawned: Entity[] = [];
   private wave: number = 0;
 
+  constructor(game: Game, size: Vector) {
+    super(game, size);
+    this.addSpawner(game, 5);
+  }
+
   override update(game: Game) {
     this.spawned = this.spawned.filter(spawned => spawned.life!.value);
 
     if (!this.spawned.length) {
       this.wave++;
-
-      let spawner = new Spawner(this.randPosition);
-      this.spawners.push(spawner);
-      game.addEntity(spawner);
-
-      let spawned = this.spawners.flatMap(spawner =>
-        this.addSpawned(game, this.wave, spawner.physique!.position));
-      this.spawned = this.spawned.concat(spawned);
-
+      this.addSpawner(game, 1);
+      this.spawners.forEach(spawner => this.addSpawned(game, this.wave + 5, spawner.physique!.position));
       this.text.string = this.wave;
     }
 
     super.update(game);
   }
 
+  private addSpawner(game: Game, count: number) {
+    [...Array(count)].forEach(() => {
+      let spawner = new Spawner(this.randPosition);
+      this.spawners.push(spawner);
+      game.addEntity(spawner);
+    });
+  }
+
   private addSpawned(game: Game, count: number, basePosition: Vector) {
-    count = Math.max(Math.floor(count), 0);
-    let entities = [...Array(count)].map(() => {
+    [...Array(count)].forEach(() => {
       let EntityClass = [
         Villager,
         JumpyVillager,
         Spearman,
         Archer,
       ][randInt(4)];
-      return new EntityClass(basePosition.add(new Vector(rand(), rand()).scale(.1)));
+      let spawned = new EntityClass(basePosition.add(new Vector(rand(), rand()).scale(.1)));
+      this.spawned.push(spawned);
+      game.addEntity(spawned);
     });
-    entities.forEach(entity => game.addEntity(entity));
-    return entities;
   }
 }

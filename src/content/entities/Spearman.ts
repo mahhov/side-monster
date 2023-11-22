@@ -12,10 +12,7 @@ export class Spearman extends Entity {
   }
 
   static initBrain() {
-    let brain = new Brain();
-    brain
-      .then(brain.gravity())
-      .then(brain.friction());
+    let brain = Brain.baseUnit(6);
     brain
       .when(brain.isState(''))
       .when(brain.not(brain.stateChangeFrom('attack')))
@@ -47,9 +44,6 @@ export class Spearman extends Entity {
       .when(brain.isGrounded())
       .when(brain.isFacing(brain.getPlayer()))
       .then(brain.walk(.0001));
-    brain
-      .when(brain.death())
-      .then(brain.bleed(6));
     return brain;
   }
 }

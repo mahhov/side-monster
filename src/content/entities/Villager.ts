@@ -12,10 +12,7 @@ export class Villager extends Entity {
   }
 
   static initBrain() {
-    let brain = new Brain();
-    brain
-      .then(brain.gravity())
-      .then(brain.friction());
+    let brain = Brain.baseUnit(3);
     brain
       .when(brain.zeroXVelocity())
       .then(brain.turn());
@@ -40,9 +37,6 @@ export class Villager extends Entity {
     brain
       .when(brain.isState('fear'))
       .then(brain.walk(.002));
-    brain
-      .when(brain.death())
-      .then(brain.bleed(3));
     brain
       .when(brain.death())
       .when(brain.rand(.1))

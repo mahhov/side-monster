@@ -21,10 +21,7 @@ export class Boss1 extends Entity {
   }
 
   static initBrain() {
-    let brain = new Brain();
-    brain
-      .then(brain.gravity())
-      .then(brain.friction());
+    let brain = Brain.baseUnit(100);
 
     brain
       .when(brain.isState(''))

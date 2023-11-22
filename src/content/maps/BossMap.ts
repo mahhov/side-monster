@@ -7,7 +7,7 @@ import {ProceduralChunkMap} from './ProceduralChunkMap.js';
 
 export class BossMap extends Map {
   constructor(game: Game, size: Vector) {
-    super();
+    super(ProceduralChunkMap.getScaledSize(size), false);
 
     ProceduralChunkMap.loadChunks(game, size);
     ProceduralChunkMap.loadWalls(game, size);

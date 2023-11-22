@@ -73,6 +73,21 @@ export class Brain {
 
   // helpers
 
+  static baseUnit(bleedCount: number): Brain {
+    let brain = new Brain();
+    brain
+      .then(brain.gravity())
+      .then(brain.friction());
+    brain
+      .when(brain.death())
+      .then(brain.bleed(bleedCount))
+      .then(brain.removeSelf());
+    brain
+      .when(brain.outOfBounds())
+      .then(brain.removeSelf());
+    return brain;
+  }
+
   static deltaFrom(entityFetcher: EntityFetcher, game: Game, self: Entity): Vector {
     let entity = entityFetcher(game, self)[0];
     return entity ? entity.physique!.position.subtract(self!.physique!.position) : new Vector(Infinity);
@@ -133,6 +148,11 @@ export class Brain {
   getPlayer(): EntityFetcher {
     return (game, self) =>
       [game.player].filter(e => e) as Player[];
+  }
+
+  getSelf(): EntityFetcher {
+    return (game, self) =>
+      [self];
   }
 
   getIntersections(firstIntersectionOnly: boolean): EntityFetcher {
@@ -210,6 +230,12 @@ export class Brain {
   isGrounded(): When {
     return (game, self) =>
       self.physique!.grounded !== GroundedType.FALSE;
+  }
+
+  outOfBounds(): When {
+    return (game, self) =>
+      self.physique!.position.x < 0 || self.physique!.position.y < 0 ||
+      self.physique!.position.x > game.map.size.x || self.physique!.position.y > game.map.size.y;
   }
 
   zeroVelocity(): When {
@@ -373,7 +399,9 @@ export class Brain {
   }
 
   removeSelf(): Then {
-    return (game, self) =>
+    return (game, self) => {
+      self.life?.update?.(-Infinity);
       game.removeEntity(self);
+    };
   }
 }

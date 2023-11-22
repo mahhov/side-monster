@@ -7,7 +7,7 @@ import {ProceduralChunkMap} from './ProceduralChunkMap.js';
 
 export class LootMap extends Map {
   constructor(game: Game, size: Vector, multiplier: number) {
-    super();
+    super(ProceduralChunkMap.getScaledSize(size), false);
     ProceduralChunkMap.loadWalls(game, size);
     game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.scale(.5)), game));
 

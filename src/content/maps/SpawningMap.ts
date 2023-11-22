@@ -8,12 +8,10 @@ import {ProceduralChunkMap} from './ProceduralChunkMap.js';
 
 export class SpawningMap extends Map {
   protected readonly text: TextUi;
-  protected readonly size: Vector;
 
   constructor(game: Game, size: Vector) {
-    super(false, false, true);
+    super(ProceduralChunkMap.getScaledSize(size), true);
 
-    this.size = ProceduralChunkMap.getScaledSize(size);
     ProceduralChunkMap.loadChunks(game, size);
     ProceduralChunkMap.loadWalls(game, size);
     game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.setX(1).subtract(new Vector(.5))), game));
