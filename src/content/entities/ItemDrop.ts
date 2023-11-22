@@ -17,9 +17,10 @@ export class ItemDrop extends Entity {
     this.tooltipContainer!.addChild(text.container);
   }
 
-  static get generateItem(): StatItem {
-    let stats = [...new Array(randInt(4) + 1)].map(_ => new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
-    return new StatItem(`item ${randInt(9)}`, stats);
+  static generateItem(baseStats: Stat[]): StatItem {
+    let stats = [...new Array(randInt(4) + 1)].map(_ =>
+      new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
+    return new StatItem(`item ${randInt(9)}`, Stat.add(baseStats, stats));
   }
 
   static initBrain(item: StatItem) {

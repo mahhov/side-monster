@@ -18,6 +18,7 @@ export class Game {
   readonly physics: Physics;
   readonly camera: Camera;
   readonly map: Map;
+  readonly encounter: Encounter;
   player?: Player;
 
   constructor(input: Input, playerData: PlayerData, container: PIXI.Container, encounter: Encounter) {
@@ -27,6 +28,7 @@ export class Game {
     this.entities = [];
     this.physics = new Physics();
     this.camera = new FollowCamera();
+    this.encounter = encounter;
     this.map = encounter.createMap(this);
     this.addEntity(this.graphicsHolder);
     this.addEntity(this.physics);

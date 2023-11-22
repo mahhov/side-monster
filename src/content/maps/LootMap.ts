@@ -18,7 +18,7 @@ export class LootMap extends Map {
         for (let xx = 0; xx < multiplier; xx++)
           for (let yy = 0; yy < multiplier; yy++) {
             let offset = margin.add(margin.multiply(new Vector(xx, yy)));
-            game.addEntity(new ItemDrop(ProceduralChunkMap.getScaledSize(corner.add(offset)), ItemDrop.generateItem));
+            game.addEntity(new ItemDrop(ProceduralChunkMap.getScaledSize(corner.add(offset)), ItemDrop.generateItem(game.encounter.lootMods)));
           }
       }
   }

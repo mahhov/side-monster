@@ -388,9 +388,9 @@ export class Brain {
     };
   }
 
-  itemDrop(item: StatItem): Then {
+  itemDrop(): Then {
     return (game, self) =>
-      game.addEntity(new ItemDrop(self.physique!.position, item));
+      game.addEntity(new ItemDrop(self.physique!.position, ItemDrop.generateItem(game.encounter.lootMods)));
   }
 
   itemPickup(item: StatItem): Then {

@@ -27,7 +27,7 @@ export const statIdEntries = enumEntries<StatId>(StatId);
 
 export class Stat {
   readonly id: StatId;
-  readonly value: number;
+  value: number;
 
   constructor(id: StatId, value: number) {
     this.id = id;
@@ -36,5 +36,19 @@ export class Stat {
 
   get string() {
     return `${StatId[this.id]}: ${this.value}`;
+  }
+
+  static add(...stats: Stat[][]): Stat[] {
+    return stats
+      .flat()
+      .reduce((uniqueStats: Stat[], stat) => {
+        let uniqueStat = uniqueStats.find(s => s.id === stat.id);
+        if (uniqueStat)
+          uniqueStat.value += stat.value;
+        else
+          uniqueStats.push(stat);
+        return uniqueStats;
+      }, [])
+      .filter(stat => stat.value);
   }
 }

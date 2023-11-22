@@ -3,7 +3,6 @@ import {Brain} from '../../engine/game/Brain.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {ItemDrop} from './ItemDrop.js';
 
 export class Villager extends Entity {
   constructor(position: Vector) {
@@ -40,7 +39,7 @@ export class Villager extends Entity {
     brain
       .when(brain.death())
       .when(brain.rand(.1))
-      .then(brain.itemDrop(ItemDrop.generateItem));
+      .then(brain.itemDrop());
     return brain;
   }
 }
