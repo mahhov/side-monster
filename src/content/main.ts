@@ -37,6 +37,8 @@ class Main {
     gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
     pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));
     pauseFrame.addListener('leave', () => this.activateFrame(encounterFrame));
+    extractFrame.addListener('continue', () => this.activateFrame(gameFrame));
+    extractFrame.addListener('extract', () => this.activateFrame(encounterFrame));
 
     [characterFrame, encounterFrame].forEach((tabMenuFrame: TabMenuFrame, _, tabMenuFrames) =>
       tabMenuFrame.addListener('tabSwitch', (tab: TabMenuFrameTab) => this.activateFrame(tabMenuFrames[tab])));

@@ -4,7 +4,7 @@ import {Frame} from './Frame.js';
 import {GameFrame} from './GameFrame.js';
 
 export class GameOverlayFrame extends Frame {
-  private readonly gameFrame: GameFrame;
+  protected readonly gameFrame: GameFrame;
 
   constructor(gameFrame: GameFrame) {
     super();

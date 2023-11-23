@@ -6,7 +6,7 @@ import {Input} from '../input/Input.js';
 import {Frame} from './Frame.js';
 
 export class GameFrame extends Frame {
-  private game?: Game;
+  game?: Game;
 
   init(input: Input, playerData: PlayerData, encounter: Encounter) {
     this.container.removeChildren();

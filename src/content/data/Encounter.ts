@@ -5,6 +5,7 @@ import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {WavesMap} from '../maps/WavesMap.js';
+import {StatId} from './StatId.js';
 import {StatSet} from './StatSet.js';
 
 export enum EncounterType {
@@ -44,5 +45,9 @@ export class Encounter {
       case EncounterType.BOSS:
         return new BossMap(game, this.size);
     }
+  }
+
+  intensify() {
+    this.lootMods.add(StatId.ATTACK_DAMAGE, .1);
   }
 }

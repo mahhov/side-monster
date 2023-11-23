@@ -6,12 +6,11 @@ export class EncounterData {
   readonly encounters: Encounter[];
 
   constructor() {
-    let empty = new StatSet();
     this.encounters = [
-      new Encounter('Waves', true, EncounterType.WAVES, new Vector(1), empty, empty, empty),
-      new Encounter('Survive', true, EncounterType.SURVIVE, new Vector(1), empty, empty, empty),
-      new Encounter('Loot', true, EncounterType.LOOT, new Vector(1), empty, empty, empty),
-      new Encounter('Boss', true, EncounterType.BOSS, new Vector(1), empty, empty, empty),
+      new Encounter('Waves', true, EncounterType.WAVES, new Vector(1), new StatSet(), new StatSet(), new StatSet()),
+      new Encounter('Survive', true, EncounterType.SURVIVE, new Vector(1), new StatSet(), new StatSet(), new StatSet()),
+      new Encounter('Loot', true, EncounterType.LOOT, new Vector(1), new StatSet(), new StatSet(), new StatSet()),
+      new Encounter('Boss', true, EncounterType.BOSS, new Vector(1), new StatSet(), new StatSet(), new StatSet()),
     ];
   }
 }
