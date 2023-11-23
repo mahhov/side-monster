@@ -1,17 +1,19 @@
 import {Entity} from '../../engine/entities/Entity.js';
 import {Brain} from '../../engine/game/Brain.js';
+import {Game} from '../../engine/game/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {StatId} from '../data/StatId.js';
 import {ItemDrop} from './ItemDrop.js';
 
 export class Villager extends Entity {
-  constructor(position: Vector) {
-    super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, Villager.initBrain());
+  constructor(game: Game, position: Vector) {
+    super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 1, Villager.initBrain(game));
     this.addSpriteAndAdjustSize('../../resources/images/villager.png');
   }
 
-  static initBrain() {
+  static initBrain(game: Game) {
     let brain = Brain.baseUnit(3);
     brain
       .when(brain.zeroXVelocity())
@@ -22,7 +24,7 @@ export class Villager extends Entity {
       .then(brain.turn());
     brain
       .when(brain.isState(''))
-      .then(brain.walk(.0002));
+      .then(brain.walk(.0002 + game.encounter.enemyMods.get(StatId.HORIZ_ACC)));
     brain
       .when(brain.canSee(brain.getPlayer()))
       .then(brain.setStateWithTimer('fear', 100));

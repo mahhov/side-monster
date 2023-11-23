@@ -69,7 +69,5 @@ new Main();
 // random landmarks in maps
 // animations, particles, sounds, parallel scrolling, other effects
 
-// properly generate items mod weights based on map mods
-// have map modifiers
 // grow map modifiers at each extract stage
 // require keys to start encounters

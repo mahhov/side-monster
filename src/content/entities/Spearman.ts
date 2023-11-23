@@ -1,12 +1,13 @@
 import {Entity} from '../../engine/entities/Entity.js';
 import {Brain} from '../../engine/game/Brain.js';
+import {Game} from '../../engine/game/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {AttackProjectile} from './AttackProjectile.js';
 
 export class Spearman extends Entity {
-  constructor(position: Vector) {
+  constructor(game: Game, position: Vector) {
     super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Spearman.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/spearman.png');
   }

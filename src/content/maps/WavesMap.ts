@@ -48,7 +48,7 @@ export class WavesMap extends SpawningMap {
         Spearman,
         Archer,
       ][randInt(4)];
-      let spawned = new EntityClass(basePosition.add(new Vector(rand(), rand()).scale(.1)));
+      let spawned = new EntityClass(game, basePosition.add(new Vector(rand(), rand()).scale(.1)));
       this.spawned.push(spawned);
       game.addEntity(spawned);
     });

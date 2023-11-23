@@ -1,3 +1,4 @@
+import {round} from '../../engine/util/util.js';
 import {StatId} from './StatId.js';
 
 export class StatSet {
@@ -8,7 +9,7 @@ export class StatSet {
   }
 
   get lines() {
-    return Object.entries(this.stats).map(([statId, value]) => `${StatId[Number(statId)]}: ${value}`);
+    return Object.entries(this.stats).map(([statId, value]) => `${StatId[Number(statId)]}: ${round(value, 2)}`);
   }
 
   get statTuples(): [StatId, number][] {

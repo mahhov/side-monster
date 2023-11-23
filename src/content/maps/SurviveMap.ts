@@ -22,6 +22,6 @@ export class SurviveMap extends SpawningMap {
 
   private addEnemy(game: Game, EntityClass: typeof Villager, count: number) {
     count = Math.max(Math.floor(count), 0);
-    [...Array(count)].forEach(() => game.addEntity(new EntityClass(this.randPosition)));
+    [...Array(count)].forEach(() => game.addEntity(new EntityClass(game, this.randPosition)));
   }
 }

@@ -31,7 +31,7 @@ export class PlayerData {
     this.inventoryItems.length = PlayerData.inventorySlots;
   }
 
-  private get statSet(): StatSet {
+  get statSet(): StatSet {
     return StatSet.merge(
       this.baseStats,
       ...this.equippedItems
@@ -44,9 +44,5 @@ export class PlayerData {
     if (index === -1)
       index = this.inventoryItems.length;
     this.inventoryItems[index] = statItem;
-  }
-
-  getStat(id: StatId) {
-    return this.statSet.get(id);
   }
 }
