@@ -31,10 +31,6 @@ export class Particle extends Entity {
       .when(brain.delay(duration, DelayRepeat.ONCE_AFTER_N))
       .then(brain.removeSelf());
 
-    let i = 0;
-    brain
-      .then(() => i++);
-
     switch (effect) {
       case ParticleEffect.SHRINK:
         brain
@@ -57,6 +53,10 @@ export class Particle extends Entity {
             [(i + 1) / duration]));
         break;
     }
+
+    let i = 0;
+    brain
+      .then(() => i++);
 
     return brain;
   }
