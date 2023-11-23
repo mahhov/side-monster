@@ -8,6 +8,9 @@ import {SpawningMap} from './SpawningMap.js';
 
 export class SurviveMap extends SpawningMap {
   override update(game: Game) {
+    if (this.timer.value && !(this.timer.value % 1200))
+      game.triggerExtraction();
+
     if (this.timer.value % 300 === 60) {
       let iteration = (this.timer.value - 60) / 300;
       this.addEnemy(game, Villager, 5 + iteration);

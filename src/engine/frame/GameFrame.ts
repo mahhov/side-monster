@@ -11,6 +11,7 @@ export class GameFrame extends Frame {
   init(input: Input, playerData: PlayerData, encounter: Encounter) {
     this.container.removeChildren();
     this.game = new Game(input, playerData, this.container, encounter);
+    this.game.addListener('extractionPoint', () => this.emit('extractionPoint'));
   }
 
   override update(input: Input) {

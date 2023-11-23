@@ -23,6 +23,8 @@ export class WavesMap extends SpawningMap {
     this.spawned = this.spawned.filter(spawned => spawned.life!.value);
 
     if (!this.spawned.length) {
+      if (this.wave && !(this.wave % 5))
+        game.triggerExtraction();
       this.wave++;
       this.addSpawner(game, 1);
       this.spawners.forEach(spawner => this.addSpawned(game, this.wave + 5, spawner.physique!.position));

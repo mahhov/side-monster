@@ -1,3 +1,4 @@
+import {Entity} from '../../engine/entities/Entity.js';
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
@@ -6,12 +7,23 @@ import {Player} from '../entities/Player.js';
 import {ProceduralChunkMap} from './ProceduralChunkMap.js';
 
 export class BossMap extends Map {
+  private bosses: Entity[] = [];
+
   constructor(game: Game, size: Vector) {
     super(ProceduralChunkMap.getScaledSize(size), false);
 
     ProceduralChunkMap.loadChunks(game, size);
     ProceduralChunkMap.loadWalls(game, size);
     game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.setX(1).subtract(new Vector(.5))), game));
-    game.addEntity(new Boss1(game, ProceduralChunkMap.getScaledSize(size.scale(.5))));
+    this.bosses = [new Boss1(game, ProceduralChunkMap.getScaledSize(size.scale(.5)))];
+    this.bosses.forEach(boss => game.addEntity(boss));
   }
+
+  override update(game: Game) {
+    this.bosses = this.bosses.filter(boss => boss.life!.value);
+    if (!this.bosses.length)
+      game.triggerExtraction();
+    super.update(game);
+  }
+
 }

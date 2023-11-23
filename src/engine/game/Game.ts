@@ -8,9 +8,10 @@ import {Entity} from '../entities/Entity.js';
 import {Input} from '../input/Input.js';
 import {Map} from '../maps/Map.js';
 import {Physics} from '../physics/Physics.js';
+import {Emitter} from '../util/Emitter.js';
 import {GraphicsHolder} from './GraphicsHolder.js';
 
-export class Game {
+export class Game extends Emitter {
   readonly input: Input; // not owned
   readonly playerData: PlayerData; // not owned
   private entities: Entity[] = [];
@@ -22,6 +23,7 @@ export class Game {
   player?: Player;
 
   constructor(input: Input, playerData: PlayerData, container: PIXI.Container, encounter: Encounter) {
+    super();
     this.input = input;
     this.playerData = playerData;
     this.graphicsHolder = new GraphicsHolder(container);
@@ -69,5 +71,9 @@ export class Game {
     // }, {}))
     // .sort((a, b) => b[1] - a[1])
     // .map(a => a.join(': ')));
+  }
+
+  triggerExtraction() {
+    this.emit('extractionPoint');
   }
 }
