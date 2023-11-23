@@ -1,4 +1,4 @@
-import {StatId} from './Stat.js';
+import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
 

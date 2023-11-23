@@ -9,7 +9,7 @@ import {Bar} from '../../engine/ui/Bar.js';
 import {Tick} from '../../engine/util/Tick.js';
 import {clamp, rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {StatId} from '../data/Stat.js';
+import {StatId} from '../data/StatId.js';
 import {controls} from '../input/Control.js';
 import {AttackProjectile} from './AttackProjectile.js';
 import {HookProjectile} from './HookProjectile.js';

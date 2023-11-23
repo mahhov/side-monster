@@ -1,5 +1,5 @@
 import {PlayerData} from '../../content/data/PlayerData.js';
-import {statIdEntries} from '../../content/data/Stat.js';
+import {statIdEntries} from '../../content/data/StatId.js';
 import {StatItem} from '../../content/data/StatItem.js';
 import {Input} from '../input/Input.js';
 import {ImageButton} from '../ui/ImageButton.js';

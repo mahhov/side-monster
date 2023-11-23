@@ -1,4 +1,4 @@
-import {StatId} from './Stat.js';
+import {StatId} from './StatId.js';
 
 export class StatSet {
   private readonly stats: Partial<Record<StatId, number>> = {};

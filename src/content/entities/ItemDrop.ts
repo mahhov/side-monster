@@ -5,7 +5,7 @@ import {Physique} from '../../engine/physics/Physique.js';
 import {TextUi} from '../../engine/ui/TextUi.js';
 import {rand, randInt} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {statIdEntries} from '../data/Stat.js';
+import {statIdEntries} from '../data/StatId.js';
 import {StatItem} from '../data/StatItem.js';
 import {StatSet} from '../data/StatSet.js';
 
