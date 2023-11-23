@@ -68,7 +68,7 @@ export class CharacterFrame extends TabMenuFrame {
     });
 
     this.slots = ([[equipmentSlotPanes, playerData.equippedItems], [inventorySlotPanes, playerData.inventoryItems]] as [PaneLayout[], (StatItem | undefined)[]][])
-      .flatMap(([panes, items], i, a) => panes
+      .flatMap(([panes, items], i) => panes
         .filter((_, j) => j < items.length)
         .map((pane, j) => {
           let slot = new Slot(pane, i, j);

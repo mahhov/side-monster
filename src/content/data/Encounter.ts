@@ -1,6 +1,5 @@
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
-import {enumEntries} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
@@ -14,8 +13,6 @@ export enum EncounterType {
   LOOT,
   BOSS
 }
-
-export const encounterTypeEntries = enumEntries<EncounterType>(EncounterType);
 
 export class Encounter {
   readonly name: string;

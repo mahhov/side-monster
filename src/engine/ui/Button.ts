@@ -41,7 +41,7 @@ export class Button extends Ui {
         this.emit('click', !!e.button);
     });
     this.container.on('pointerover', () => this.state = ButtonState.HOVER);
-    this.container.on('pointermove', e => this.emit('hover'));
+    this.container.on('pointermove', () => this.emit('hover'));
     this.container.on('pointerout', () => {
       this.state = ButtonState.UP;
       this.emit('hoverEnd');

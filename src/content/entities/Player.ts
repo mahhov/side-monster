@@ -29,9 +29,9 @@ export class Player extends Entity {
 
     this.addSpriteAndAdjustSize('../../resources/images/man.png');
 
-    this.uiHealth = Player.createUiBar(game, 1, '#c00', '#300');
+    this.uiHealth = Player.createUiBar(1, '#c00', '#300');
     this.uiContainer!.addChild(this.uiHealth.container);
-    this.uiExperience = Player.createUiBar(game, 0, '#0c0', '#030');
+    this.uiExperience = Player.createUiBar(0, '#0c0', '#030');
     this.uiContainer!.addChild(this.uiExperience.container);
 
     this.jumps = Tick.countdown(game.playerData.getStat(StatId.JUMP_COUNT));
@@ -48,7 +48,7 @@ export class Player extends Entity {
     return brain;
   }
 
-  private static createUiBar(game: Game, rowUp: number, color: PIXI.ColorSource, bgColor: PIXI.ColorSource) {
+  private static createUiBar(rowUp: number, color: PIXI.ColorSource, bgColor: PIXI.ColorSource) {
     let margin = new Vector(.01);
     let size = new Vector(.4, .02);
     let position = new Vector(1)
@@ -133,6 +133,6 @@ export class Player extends Entity {
   addExperience(amount: number) {
     this.experience += amount;
     // todo level up
-    this.experience = this.experience % 20;
+    this.experience %= 20;
   }
 }
