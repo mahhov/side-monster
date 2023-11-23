@@ -1,5 +1,4 @@
 import {PlayerData} from '../../content/data/PlayerData.js';
-import {StatItem} from '../../content/data/StatItem.js';
 import {StatSet} from '../../content/data/StatSet.js';
 import {controls} from '../../content/input/Control.js';
 import {Input} from '../input/Input.js';
@@ -7,16 +6,15 @@ import {Button, ButtonState} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {Rect} from '../ui/Rect.js';
 import {SelectableImageButton} from '../ui/SelectableImageButton.js';
-import {TextBox} from '../ui/TextBox.js';
 import {TextUi} from '../ui/TextUi.js';
 import {Vector} from '../util/Vector.js';
+import {Frame} from './Frame.js';
 import {GameFrame} from './GameFrame.js';
 import {GameOverlayFrame} from './GameOverlayFrame.js';
 
 export class ExtractFrame extends GameOverlayFrame {
   private readonly modsTexts: TextUi[];
   private readonly rewardButtons: SelectableImageButton[];
-  private readonly rewardHoverTextBox: TextBox;
   private readonly continueButton: Button;
   private readonly extractButton: Button;
 
@@ -49,8 +47,6 @@ export class ExtractFrame extends GameOverlayFrame {
       let button = new SelectableImageButton(pane.position, pane.size);
       button.enabled = false;
       this.container.addChild(button.container);
-      button.addListener('hover', () => this.hoverSlot(input.mousePosition, gameFrame.game!.encounter.rewardItems[i]));
-      button.addListener('hoverEnd', () => this.unHoverSlot());
       return button;
     });
 
@@ -69,19 +65,9 @@ export class ExtractFrame extends GameOverlayFrame {
     });
     this.container.addChild(this.extractButton.container);
 
-    this.rewardHoverTextBox = new TextBox();
-    this.rewardHoverTextBox.container.visible = false;
-    this.container.addChild(this.rewardHoverTextBox.container);
-  }
-
-  private hoverSlot(position: Vector, item: StatItem) {
-    this.rewardHoverTextBox.lines = item.lines;
-    this.rewardHoverTextBox.position = position.add(new Vector(.008, 0));
-    this.rewardHoverTextBox.container.visible = true;
-  }
-
-  private unHoverSlot() {
-    this.rewardHoverTextBox.container.visible = false;
+    let rewardHoverTextBox = Frame.createHoverTextBox(input, this.rewardButtons,
+      i => gameFrame.game!.encounter.rewardItems[i].lines);
+    this.container.addChild(rewardHoverTextBox.container);
   }
 
   override onActivate() {

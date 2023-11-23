@@ -5,10 +5,10 @@ import {Input} from '../input/Input.js';
 import {ImageButton} from '../ui/ImageButton.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
 import {SelectableImageButton} from '../ui/SelectableImageButton.js';
-import {TextBox} from '../ui/TextBox.js';
 import {TextUi} from '../ui/TextUi.js';
 import {round} from '../util/util.js';
 import {Vector} from '../util/Vector.js';
+import {Frame} from './Frame.js';
 import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
 
 class Slot {
@@ -40,7 +40,6 @@ export class CharacterFrame extends TabMenuFrame {
   private readonly playerData: PlayerData; // unowned
   private readonly slots: Slot[];
   private selectedSlot?: Slot;
-  private readonly slotHoverTextBox: TextBox;
   private readonly trashButton: ImageButton;
   private readonly organizeButton: ImageButton;
 
@@ -74,12 +73,6 @@ export class CharacterFrame extends TabMenuFrame {
         .map((pane, j) => {
           let slot = new Slot(pane, i, j);
           this.container.addChild(slot.button.container);
-          slot.button.addListener('hover', () => {
-            if (slot.getItem(playerData))
-              this.hoverSlot(input.mousePosition, slot.getItem(playerData)!);
-          });
-          slot.button.addListener('hoverEnd', () =>
-            this.unHoverSlot());
           slot.button.addListener('click', (secondary: boolean) => {
             if (slot === this.selectedSlot)
               this.unselectSlot();
@@ -91,13 +84,13 @@ export class CharacterFrame extends TabMenuFrame {
               slot.setItem(playerData, this.selectedSlot.getItem(playerData));
               this.selectedSlot.setItem(playerData, swapItem);
               this.unselectSlot();
-              this.unHoverSlot();
+              slotHoverTextBox.container.visible = false;
             } else if (secondary && this.selectedSlot && slot.getItem(playerData)) {
               // merge
               slot.getItem(playerData)!.merge(this.selectedSlot.getItem(playerData)!);
               this.selectedSlot.setItem(playerData, undefined);
               this.unselectSlot();
-              this.unHoverSlot();
+              slotHoverTextBox.container.visible = false;
             }
           });
           return slot;
@@ -119,19 +112,9 @@ export class CharacterFrame extends TabMenuFrame {
       this.maybeUnselectSlot();
     });
 
-    this.slotHoverTextBox = new TextBox();
-    this.slotHoverTextBox.container.visible = false;
-    this.container.addChild(this.slotHoverTextBox.container);
-  }
-
-  private hoverSlot(position: Vector, item: StatItem) {
-    this.slotHoverTextBox.lines = item.lines;
-    this.slotHoverTextBox.position = position.add(new Vector(.008, 0));
-    this.slotHoverTextBox.container.visible = true;
-  }
-
-  private unHoverSlot() {
-    this.slotHoverTextBox.container.visible = false;
+    let slotHoverTextBox = Frame.createHoverTextBox(input, this.slots.map(slot => slot.button),
+      i => this.slots[i].getItem(playerData)?.lines);
+    this.container.addChild(slotHoverTextBox.container);
   }
 
   private selectSlot(slot: Slot) {

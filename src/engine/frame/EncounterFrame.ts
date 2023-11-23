@@ -3,8 +3,8 @@ import {EncounterData} from '../../content/data/EncounterData.js';
 import {Input} from '../input/Input.js';
 import {Button} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
-import {TextBox} from '../ui/TextBox.js';
 import {Vector} from '../util/Vector.js';
+import {Frame} from './Frame.js';
 import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
 
 class Slot {
@@ -23,7 +23,6 @@ class Slot {
 
 export class EncounterFrame extends TabMenuFrame {
   private readonly slots: Slot[];
-  private readonly slotHoverTextBox: TextBox;
 
   constructor(input: Input, encounterData: EncounterData) {
     super(TabMenuFrameTab.Encounter);
@@ -34,36 +33,24 @@ export class EncounterFrame extends TabMenuFrame {
       .map((pane, i) => {
         let slot = new Slot(pane, encounterData.encounters[i]);
         this.container.addChild(slot.button.container);
-        slot.button.addListener('hover', () => this.hoverSlot(input.mousePosition, slot.encounter));
-        slot.button.addListener('hoverEnd', () => this.unHoverSlot());
         slot.button.addListener('click', () => {
-          this.unHoverSlot();
+          slotHoverTextBox.container.visible = false;
           this.emit('encounterStart', slot.encounter);
         });
         return slot;
       });
 
-    this.slotHoverTextBox = new TextBox();
-    this.slotHoverTextBox.container.visible = false;
-    this.container.addChild(this.slotHoverTextBox.container);
-  }
-
-  private hoverSlot(position: Vector, encounter: Encounter) {
-    this.slotHoverTextBox.lines = [
-      `Type: ${EncounterType[encounter.encounterType]}`,
-      'Loot mods:',
-      ...encounter.lootMods.lines,
-      'Player mods:',
-      ...encounter.playerMods.lines,
-      'Enemy mods:',
-      ...encounter.enemyMods.lines,
-    ];
-    this.slotHoverTextBox.position = position.add(new Vector(.008, 0));
-    this.slotHoverTextBox.container.visible = true;
-  }
-
-  private unHoverSlot() {
-    this.slotHoverTextBox.container.visible = false;
+    let slotHoverTextBox = Frame.createHoverTextBox(input, this.slots.map(slot => slot.button),
+      i => [
+        `Type: ${EncounterType[this.slots[i].encounter.encounterType]}`,
+        'Loot mods:',
+        ...this.slots[i].encounter.lootMods.lines,
+        'Player mods:',
+        ...this.slots[i].encounter.playerMods.lines,
+        'Enemy mods:',
+        ...this.slots[i].encounter.enemyMods.lines,
+      ]);
+    this.container.addChild(slotHoverTextBox.container);
   }
 
   private updateButtons() {
