@@ -6,6 +6,7 @@ import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {WavesMap} from '../maps/WavesMap.js';
 import {StatId} from './StatId.js';
+import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
 
 export enum EncounterType {
@@ -23,6 +24,7 @@ export class Encounter {
   readonly lootMods: StatSet;
   readonly playerMods: StatSet;
   readonly enemyMods: StatSet;
+  readonly rewardItems: StatItem[] = [];
 
   constructor(name: string, unlocked: boolean, encounterType: EncounterType, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
     this.name = name;
@@ -45,6 +47,10 @@ export class Encounter {
       case EncounterType.BOSS:
         return new BossMap(game, this.size);
     }
+  }
+
+  addRewardItem(statItem: StatItem) {
+    this.rewardItems.push(statItem);
   }
 
   intensify() {

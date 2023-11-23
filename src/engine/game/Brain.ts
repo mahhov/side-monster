@@ -396,7 +396,7 @@ export class Brain {
 
   itemPickup(item: StatItem): Then {
     return (game, self) =>
-      game.playerData.addInventoryItem(item);
+      game.encounter.addRewardItem(item);
   }
 
   removeSelf(): Then {
