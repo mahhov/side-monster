@@ -6,7 +6,7 @@ import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {WavesMap} from '../maps/WavesMap.js';
-import {Stat} from './Stat.js';
+import {StatSet} from './StatSet.js';
 
 export enum EncounterType {
   WAVES,
@@ -22,11 +22,11 @@ export class Encounter {
   readonly unlocked: boolean;
   readonly encounterType: EncounterType;
   readonly size: Vector;
-  readonly lootMods: Stat[];
-  readonly playerMods: Stat[];
-  readonly enemyMods: Stat[];
+  readonly lootMods: StatSet;
+  readonly playerMods: StatSet;
+  readonly enemyMods: StatSet;
 
-  constructor(name: string, unlocked: boolean, encounterType: EncounterType, size: Vector, lootMods: Stat[], playerMods: Stat[], enemyMods: Stat[]) {
+  constructor(name: string, unlocked: boolean, encounterType: EncounterType, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
     this.name = name;
     this.unlocked = unlocked;
     this.encounterType = encounterType;

@@ -25,7 +25,7 @@ export class Player extends Entity {
   private readonly uiExperience: Bar;
 
   constructor(position: Vector, game: Game) {
-    super(true, true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), game.playerData.get(StatId.LIFE), Player.initBrain());
+    super(true, true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), game.playerData.getStat(StatId.LIFE), Player.initBrain());
 
     this.addSpriteAndAdjustSize('../../resources/images/man.png');
 
@@ -34,7 +34,7 @@ export class Player extends Entity {
     this.uiExperience = Player.createUiBar(game, 0, '#0c0', '#030');
     this.uiContainer!.addChild(this.uiExperience.container);
 
-    this.jumps = Tick.countdown(game.playerData.get(StatId.JUMP_COUNT));
+    this.jumps = Tick.countdown(game.playerData.getStat(StatId.JUMP_COUNT));
   }
 
   static initBrain() {
@@ -65,14 +65,14 @@ export class Player extends Entity {
     if (this.physique!.grounded)
       this.jumps.update(Infinity);
 
-    let horizAcc = this.physique!.grounded ? game.playerData.get(StatId.HORIZ_ACC) : game.playerData.get(StatId.HORIZ_ACC_AIR);
-    let jumpPower = game.playerData.get(StatId.JUMP_POWER);
-    let jumpHorizBoost = game.playerData.get(StatId.JUMP_HORIZONTAL_BOOST);
-    let hoverPower = game.playerData.get(StatId.HOVER_POWER);
-    let downHoverPower = game.playerData.get(StatId.DOWN_HOVER_POWER);
-    let hookPower = game.playerData.get(StatId.HOOK_POWER);
-    let hookPullback = game.playerData.get(StatId.HOOK_PULLBACK);
-    let hookVelocity = game.playerData.get(StatId.HOOK_VELOCITY);
+    let horizAcc = this.physique!.grounded ? game.playerData.getStat(StatId.HORIZ_ACC) : game.playerData.getStat(StatId.HORIZ_ACC_AIR);
+    let jumpPower = game.playerData.getStat(StatId.JUMP_POWER);
+    let jumpHorizBoost = game.playerData.getStat(StatId.JUMP_HORIZONTAL_BOOST);
+    let hoverPower = game.playerData.getStat(StatId.HOVER_POWER);
+    let downHoverPower = game.playerData.getStat(StatId.DOWN_HOVER_POWER);
+    let hookPower = game.playerData.getStat(StatId.HOOK_POWER);
+    let hookPullback = game.playerData.getStat(StatId.HOOK_PULLBACK);
+    let hookVelocity = game.playerData.getStat(StatId.HOOK_VELOCITY);
 
     // walk
     if (controls.moveLeft.get(game.input))
@@ -117,8 +117,8 @@ export class Player extends Entity {
     // attack
     if (this.physique!.grounded && !this.wasGrounded) {
       let scale = clamp(-velocityChange.y * 100 - 5, 0, 10);
-      let damage = game.playerData.get(StatId.ATTACK_DAMAGE) * (1 + game.playerData.get(StatId.ATTACK_DAMAGE_VELOCITY_SCALE) * scale);
-      let range = game.playerData.get(StatId.ATTACK_RANGE) * (1 + game.playerData.get(StatId.ATTACK_RANGE_VELOCITY_SCALE) * scale);
+      let damage = game.playerData.getStat(StatId.ATTACK_DAMAGE) * (1 + game.playerData.getStat(StatId.ATTACK_DAMAGE_VELOCITY_SCALE) * scale);
+      let range = game.playerData.getStat(StatId.ATTACK_RANGE) * (1 + game.playerData.getStat(StatId.ATTACK_RANGE_VELOCITY_SCALE) * scale);
       [...Array(Math.ceil(50 * scale))].forEach(() =>
         game.addEntity(new Particle('../../resources/images/blueBlood.png', this.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(range), 100)));
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, this.physique!.position, this.physique!.size.multiply(new Vector(range, 1.5)), new Vector(), 1, damage));

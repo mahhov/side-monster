@@ -22,10 +22,11 @@ type Runnable<T> = (game: Game, self: Entity) => T;
 type When = Runnable<boolean>;
 type Then = Runnable<void>;
 
-type Fetcher<T> = Runnable<T[]>
-type EntityFetcher = Fetcher<Entity>
-type VectorFetcher = Fetcher<Vector>
-type NumberFetcher = Fetcher<number>
+type Fetcher<T> = Runnable<T[]>;
+type EntityFetcher = Fetcher<Entity>;
+type VectorFetcher = Fetcher<Vector>;
+type NumberFetcher = Fetcher<number>;
+type StatItemFetcher = Fetcher<StatItem>;
 
 class FetcherBuilder<T> {
   fetcher: Fetcher<T>;
@@ -311,9 +312,9 @@ export class Brain {
       self.physique!.velocity = velocity;
   }
 
-  computeSize(numberFetcher: VectorFetcher): Then {
+  computeSize(vectorFetcher: VectorFetcher): Then {
     return (game, self) =>
-      self.physique!.size = numberFetcher(game, self)[0];
+      self.physique!.size = vectorFetcher(game, self)[0];
   }
 
   computeOpacity(numberFetcher: NumberFetcher): Then {
@@ -388,9 +389,9 @@ export class Brain {
     };
   }
 
-  itemDrop(): Then {
+  itemDrop(statItemFetcher: StatItemFetcher): Then {
     return (game, self) =>
-      game.addEntity(new ItemDrop(self.physique!.position, ItemDrop.generateItem(game.encounter.lootMods)));
+      statItemFetcher(game, self).map(statItem => game.addEntity(new ItemDrop(self.physique!.position, statItem)));
   }
 
   itemPickup(item: StatItem): Then {

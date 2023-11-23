@@ -62,7 +62,7 @@ export class CharacterFrame extends TabMenuFrame {
         statNamesPane.position.add(TabMenuFrame.margin.setX(0).scale(i / 2)), new Vector(), {fill: '#fff', fontSize: 14});
       this.container.addChild(statNameText.container);
 
-      let statValueText = new TextUi(round(playerData.get(statId), 3),
+      let statValueText = new TextUi(round(playerData.getStat(statId), 3),
         statValuesPane.position.add(TabMenuFrame.margin.setX(0).scale(i / 2)), new Vector(), {fill: '#fff', fontSize: 14});
       this.container.addChild(statValueText.container);
     });

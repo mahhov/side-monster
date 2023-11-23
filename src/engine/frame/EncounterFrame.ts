@@ -52,11 +52,11 @@ export class EncounterFrame extends TabMenuFrame {
     this.slotHoverTextBox.lines = [
       `Type: ${EncounterType[encounter.encounterType]}`,
       'Loot mods:',
-      ...encounter.lootMods.map(stat => stat.string),
+      ...encounter.lootMods.lines,
       'Player mods:',
-      ...encounter.playerMods.map(stat => stat.string),
+      ...encounter.playerMods.lines,
       'Enemy mods:',
-      ...encounter.enemyMods.map(stat => stat.string),
+      ...encounter.enemyMods.lines,
     ];
     this.slotHoverTextBox.position = position.add(new Vector(.008, 0));
     this.slotHoverTextBox.container.visible = true;

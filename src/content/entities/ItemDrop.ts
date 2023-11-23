@@ -3,10 +3,11 @@ import {Brain} from '../../engine/game/Brain.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {TextUi} from '../../engine/ui/TextUi.js';
-import {randInt} from '../../engine/util/util.js';
+import {rand, randInt} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {Stat, statIdEntries} from '../data/Stat.js';
+import {statIdEntries} from '../data/Stat.js';
 import {StatItem} from '../data/StatItem.js';
+import {StatSet} from '../data/StatSet.js';
 
 export class ItemDrop extends Entity {
   constructor(position: Vector, item: StatItem) {
@@ -17,10 +18,11 @@ export class ItemDrop extends Entity {
     this.tooltipContainer!.addChild(text.container);
   }
 
-  static generateItem(baseStats: Stat[]): StatItem {
-    let stats = [...new Array(randInt(4) + 1)].map(_ =>
-      new Stat(statIdEntries[randInt(statIdEntries.length)][1], randInt(100)));
-    return new StatItem(`item ${randInt(9)}`, Stat.add(baseStats, stats));
+  static generateItem(baseStatSet: StatSet): StatItem {
+    let statSet = baseStatSet.copy;
+    [...new Array(randInt(4) + 1)].forEach(_ =>
+      statSet.add(statIdEntries[randInt(statIdEntries.length)][1], rand(1)));
+    return new StatItem(`item ${randInt(9)}`, statSet);
   }
 
   static initBrain(item: StatItem) {
