@@ -1,6 +1,7 @@
 import * as PIXI from 'pixi.js';
 import {CharacterFrame} from '../engine/frame/CharacterFrame.js';
 import {EncounterFrame} from '../engine/frame/EncounterFrame.js';
+import {ExtractFrame} from '../engine/frame/ExtractFrame.js';
 import {Frame} from '../engine/frame/Frame.js';
 import {GameFrame} from '../engine/frame/GameFrame.js';
 import {PauseFrame} from '../engine/frame/PauseFrame.js';
@@ -29,6 +30,7 @@ class Main {
     let encounterData = new EncounterData();
     let gameFrame = new GameFrame();
     let pauseFrame = new PauseFrame(gameFrame);
+    let extractFrame = new ExtractFrame(gameFrame);
     let characterFrame = new CharacterFrame(input, playerData);
     let encounterFrame = new EncounterFrame(input, encounterData);
 

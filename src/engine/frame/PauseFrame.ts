@@ -1,23 +1,17 @@
 import {controls} from '../../content/input/Control.js';
 import {Input} from '../input/Input.js';
 import {Button, ButtonState} from '../ui/Button.js';
-import {Rect} from '../ui/Rect.js';
 import {TextUi} from '../ui/TextUi.js';
 import {Vector} from '../util/Vector.js';
-import {Frame} from './Frame.js';
 import {GameFrame} from './GameFrame.js';
+import {GameOverlayFrame} from './GameOverlayFrame.js';
 
-export class PauseFrame extends Frame {
+export class PauseFrame extends GameOverlayFrame {
   private readonly resumeButton: Button;
   private readonly leaveButton: Button;
-  private readonly gameFrame: GameFrame;
 
   constructor(gameFrame: GameFrame) {
-    super();
-    this.gameFrame = gameFrame;
-
-    let background = new Rect(new Vector(), new Vector(1), '#000a');
-    this.container.addChild(background.container);
+    super(gameFrame);
 
     let text = new TextUi('Paused', new Vector(.5, .3), new Vector(.5), {fill: '#fff'});
     this.container.addChild(text.container);
@@ -35,7 +29,7 @@ export class PauseFrame extends Frame {
   override onActivate() {
     this.resumeButton.state = ButtonState.UP;
     this.leaveButton.state = ButtonState.UP;
-    this.container.addChildAt(this.gameFrame.container, 0);
+    super.onActivate();
   }
 
   override update(input: Input) {
