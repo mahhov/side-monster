@@ -9,14 +9,16 @@ import {Input} from '../input/Input.js';
 import {Map} from '../maps/Map.js';
 import {Physics} from '../physics/Physics.js';
 import {Emitter} from '../util/Emitter.js';
+import {Brain2} from './Brain2.js';
 import {GraphicsHolder} from './GraphicsHolder.js';
 
 export class Game extends Emitter {
   readonly input: Input; // not owned
   readonly playerData: PlayerData; // not owned
-  private entities: Entity[] = [];
   private readonly graphicsHolder: GraphicsHolder;
+  private entities: Entity[] = [];
   readonly physics: Physics;
+  readonly brain2: Brain2;
   readonly camera: Camera;
   readonly map: Map;
   readonly encounter: Encounter;
@@ -29,11 +31,13 @@ export class Game extends Emitter {
     this.graphicsHolder = new GraphicsHolder(container);
     this.entities = [];
     this.physics = new Physics();
+    this.brain2 = new Brain2();
     this.camera = new FollowCamera();
     this.encounter = encounter;
     this.map = encounter.createMap(this);
     this.addEntity(this.graphicsHolder);
     this.addEntity(this.physics);
+    this.addEntity(this.brain2);
     this.addEntity(this.camera);
     this.addEntity(this.map);
   }

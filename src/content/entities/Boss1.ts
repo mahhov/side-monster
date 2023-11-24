@@ -12,7 +12,7 @@ export class Boss1 extends Entity {
   private readonly bossLifeBar: Bar;
 
   constructor(game: Game, position: Vector) {
-    super(true, false, true, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.5)), 300, Boss1.initBrain());
+    super(true, false, true, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.5)), 30, Boss1.initBrain());
     this.addSpriteAndAdjustSize('../../resources/images/boss1.png');
 
     let barSize = new Vector(.6, .02);

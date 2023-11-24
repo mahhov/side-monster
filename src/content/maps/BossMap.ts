@@ -17,13 +17,12 @@ export class BossMap extends Map {
     game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.setX(1).subtract(new Vector(.5))), game));
     this.bosses = [new Boss1(game, ProceduralChunkMap.getScaledSize(size.scale(.5)))];
     this.bosses.forEach(boss => game.addEntity(boss));
-  }
 
-  override update(game: Game) {
-    this.bosses = this.bosses.filter(boss => boss.life!.value);
-    if (!this.bosses.length)
-      game.triggerExtraction();
-    super.update(game);
+    game.brain2.rule
+      .then(() => this.bosses = this.bosses.filter(boss => boss.life!.value));
+    game.brain2.rule
+      .when(() => !this.bosses.length)
+      .delay(120)
+      .then(() => game.triggerExtraction());
   }
-
 }
