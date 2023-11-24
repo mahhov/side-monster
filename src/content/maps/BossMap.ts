@@ -16,14 +16,21 @@ export class BossMap extends Map {
     ProceduralChunkMap.loadChunks(game, size);
     ProceduralChunkMap.loadWalls(game, size);
     game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.setX(1).subtract(new Vector(.5))), game));
-    this.bosses = [new Boss1(game, ProceduralChunkMap.getScaledSize(size.scale(.5)))];
-    this.bosses.forEach(boss => game.addEntity(boss));
+
+    let bossPosition = ProceduralChunkMap.getScaledSize(size.scale(.5));
+    this.addBoss(game, bossPosition);
 
     game.brain2.rule
       .then(() => this.bosses = this.bosses.filter(boss => boss.life!.value));
     game.brain2.rule
       .when(() => !this.bosses.length)
-      .delay(120, DelayRepeat.ONCE_AFTER_N)
-      .then(() => game.triggerExtraction());
+      .delay(120, DelayRepeat.EVERY_N)
+      .then(() => game.triggerExtraction())
+      .then(() => this.addBoss(game, bossPosition));
+  }
+
+  addBoss(game: Game, position: Vector) {
+    this.bosses = [new Boss1(game, position)];
+    this.bosses.forEach(boss => game.addEntity(boss));
   }
 }
