@@ -12,7 +12,7 @@ export enum TabMenuFrameTab {
 const tabMenuFrameTabEntries = enumEntries<TabMenuFrameTab>(TabMenuFrameTab);
 
 export abstract class TabMenuFrame extends Frame {
-  protected static margin = new Vector(.03);
+  static margin = new Vector(.03);
   protected centerPane: PaneLayout;
   private tabButtons: Button[];
 

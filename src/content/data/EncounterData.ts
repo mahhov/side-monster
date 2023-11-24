@@ -27,7 +27,7 @@ export class EncounterData {
         EncounterType.LOOT,
         EncounterType.BOSS,
       ]);
-      return new Encounter(name, tier, type, true, new Vector(1), new StatSet(), new StatSet(), new StatSet());
+      return new Encounter(name, tier, type, new Vector(1), new StatSet(), new StatSet(), new StatSet());
     });
   }
 }

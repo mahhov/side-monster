@@ -18,7 +18,7 @@ class Slot {
 
   update(encounterData: EncounterData) {
     this.button.string = this.getEncounter(encounterData).name;
-    this.button.enabled = this.getEncounter(encounterData).unlocked;
+    this.button.enabled = this.getEncounter(encounterData).enabled;
   }
 
   getEncounter(encounterData: EncounterData) {
@@ -47,6 +47,7 @@ export class EncounterFrame extends TabMenuFrame {
         this.container.addChild(slot.button.container);
         slot.button.addListener('click', () => {
           slotHoverTextBox.container.visible = false;
+          slot.getEncounter(encounterData).enabled = false;
           this.emit('encounterStart', slot.getEncounter(encounterData));
         });
         return slot;
@@ -60,7 +61,7 @@ export class EncounterFrame extends TabMenuFrame {
       this.container.addChild(button.container);
       button.addListener('click', () => {
         encounterData.refresh(i);
-        this.onActivate();
+        this.refresh();
       });
       return button;
     });

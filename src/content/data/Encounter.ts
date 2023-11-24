@@ -20,19 +20,18 @@ export class Encounter {
   readonly name: string;
   readonly tier: number;
   readonly encounterType: EncounterType;
-  readonly unlocked: boolean;
   readonly size: Vector;
   readonly lootMods: StatSet;
   readonly playerMods: StatSet;
   readonly enemyMods: StatSet;
   readonly rewardItems: StatItem[] = [];
   rewardPortalEnergy: number = 0;
+  enabled: boolean = true;
 
-  constructor(name: string, tier: number, encounterType: EncounterType, unlocked: boolean, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
+  constructor(name: string, tier: number, encounterType: EncounterType, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
     this.name = name;
     this.tier = tier;
     this.encounterType = encounterType;
-    this.unlocked = unlocked;
     this.size = size;
     this.lootMods = lootMods;
     this.playerMods = playerMods;
