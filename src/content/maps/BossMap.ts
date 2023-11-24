@@ -1,4 +1,5 @@
 import {Entity} from '../../engine/entities/Entity.js';
+import {DelayRepeat} from '../../engine/game/Brain.js';
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
@@ -22,7 +23,7 @@ export class BossMap extends Map {
       .then(() => this.bosses = this.bosses.filter(boss => boss.life!.value));
     game.brain2.rule
       .when(() => !this.bosses.length)
-      .delay(120)
+      .delay(120, DelayRepeat.ONCE_AFTER_N)
       .then(() => game.triggerExtraction());
   }
 }

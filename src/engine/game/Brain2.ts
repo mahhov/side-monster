@@ -1,5 +1,6 @@
 import {Entity} from '../entities/Entity.js';
 import {Tick} from '../util/Tick.js';
+import {DelayRepeat} from './Brain.js';
 import {Game} from './Game.js';
 
 type Runnable<T> = () => T;
@@ -25,15 +26,17 @@ class Rule {
     return this;
   }
 
-  delay(duration: number): Rule {
+  delay(duration: number, repeat: DelayRepeat): Rule {
     let delay = Tick.countdown(duration);
-    let done = false;
+    let stop = false;
     return this.when(() => {
+      let done = !delay.value && !stop;
       delay.update();
-      let d = done;
-      if (!delay.value)
-        done = true;
-      return done && !d;
+      if (done && repeat === DelayRepeat.EVERY_N)
+        delay.update(Infinity);
+      if (done && repeat === DelayRepeat.ONCE_AFTER_N)
+        stop = true;
+      return done;
     });
   }
 }
