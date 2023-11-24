@@ -19,6 +19,7 @@ export class ItemDrop extends Entity {
   }
 
   static generateItem(baseStatSet: StatSet): StatItem {
+    // todo weighted item generation
     let statSet = baseStatSet.copy;
     [...new Array(randInt(4) + 1)].forEach(_ =>
       statSet.add(randPick(statIdEntries)[1], rand(1)));

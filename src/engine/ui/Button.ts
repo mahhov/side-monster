@@ -11,12 +11,16 @@ export enum ButtonState {
 }
 
 export class Button extends Ui {
+  private static readonly upColor = '#000';
+  private static readonly disabledColor = '#222';
+  private static readonly hoverColor = '#444';
+  private static readonly downColor = '#888';
+
+  private enabled_: boolean = true;
+  private state_!: ButtonState;
   protected readonly position: Vector;
   protected readonly size: Vector;
-  private readonly upBg: Rect;
-  private readonly hoverBg: Rect;
-  private readonly downBg: Rect;
-  private state_: ButtonState = ButtonState.UP;
+  private readonly bg: Rect;
   private readonly text: TextUi;
 
   constructor(string: string, position: Vector, size: Vector) {
@@ -24,10 +28,8 @@ export class Button extends Ui {
     this.position = position;
     this.size = size;
 
-    this.upBg = new Rect(position, size, '#fff', '#000');
-    this.hoverBg = new Rect(position, size, '#fff', '#444');
-    this.downBg = new Rect(position, size, '#fff', '#888');
-    this.state = ButtonState.UP;
+    this.bg = new Rect(position, size, '#fff', Button.upColor);
+    this.container.addChild(this.bg.container);
 
     this.text = new TextUi(string, position.add(size.scale(.5)), new Vector(.5), {fill: '#fff'});
     this.container.addChild(this.text.container);
@@ -47,24 +49,26 @@ export class Button extends Ui {
       this.state = ButtonState.UP;
       this.emit('hoverEnd');
     });
+
+    this.state = ButtonState.UP;
   }
 
   set state(state: ButtonState) {
     this.state_ = state;
-    this.container.removeChild(this.upBg.container, this.hoverBg.container, this.downBg.container);
-    let bg;
-    switch (state) {
-      case ButtonState.UP:
-        bg = this.upBg;
-        break;
-      case ButtonState.HOVER:
-        bg = this.hoverBg;
-        break;
-      case ButtonState.DOWN:
-        bg = this.downBg;
-        break;
-    }
-    this.container.addChildAt(bg.container, 0);
+    if (this.enabled_) {
+      switch (state) {
+        case ButtonState.UP:
+          this.bg.fillColor = Button.upColor;
+          break;
+        case ButtonState.HOVER:
+          this.bg.fillColor = Button.hoverColor;
+          break;
+        case ButtonState.DOWN:
+          this.bg.fillColor = Button.downColor;
+          break;
+      }
+    } else
+      this.bg.fillColor = Button.disabledColor;
   }
 
   set string(string: string) {
@@ -72,6 +76,7 @@ export class Button extends Ui {
   }
 
   set enabled(enabled: boolean) {
+    this.enabled_ = enabled;
     this.state = ButtonState.UP;
     this.container.eventMode = enabled ? 'static' : 'none';
   }

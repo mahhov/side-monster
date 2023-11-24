@@ -69,10 +69,5 @@ class Main {
 new Main();
 
 // todo
-// experience and upgrades
-// spawn in stages
-// bosses
-// random landmarks in maps
-// animations, particles, sounds, parallel scrolling, other effects
-
-// weight table for item drops, encounter mods, spawn rates
+// animations, particles, sounds, backgrounds, parallel scrolling, other effects
+// more enemy types and player abilities

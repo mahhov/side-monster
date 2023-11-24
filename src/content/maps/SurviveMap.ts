@@ -11,6 +11,7 @@ export class SurviveMap extends SpawningMap {
     if (this.timer.value && !(this.timer.value % 1200))
       game.triggerExtraction();
 
+    // todo weighted spawn
     if (this.timer.value % 300 === 60) {
       let iteration = (this.timer.value - 60) / 300;
       this.addEnemy(game, Villager, 5 + iteration);

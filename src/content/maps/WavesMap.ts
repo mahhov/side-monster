@@ -43,6 +43,7 @@ export class WavesMap extends SpawningMap {
   }
 
   private addSpawned(game: Game, count: number, basePosition: Vector) {
+    // todo weighted spawn
     [...Array(count)].forEach(() => {
       let EntityClass = randPick([
         Villager,

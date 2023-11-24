@@ -18,6 +18,7 @@ export class EncounterData {
   }
 
   refresh(tier: number) {
+    // todo weighted encounter generation
     this.portalEnergy -= EncounterData.costs[tier];
     this.encounters = [...Array(EncounterData.encounterSlots)].map(() => {
       let name = randPick(['Creepy', 'Gloomy', 'Vibrant', 'Dark']) + ' ' + randPick(['Town', 'Village', 'Outpost', 'Settlement']);
