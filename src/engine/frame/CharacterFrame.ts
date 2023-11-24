@@ -142,7 +142,7 @@ export class CharacterFrame extends TabMenuFrame {
   }
 
   override onActivate() {
-    super.onActivate();
     this.maybeUnselectSlot();
+    super.onActivate();
   }
 }
