@@ -79,6 +79,7 @@ export class Game extends Emitter {
   }
 
   triggerExtraction() {
+    this.encounter.addRewardPortalEnergy();
     this.emit('extractionPoint');
   }
 }

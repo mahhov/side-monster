@@ -18,22 +18,37 @@ export enum EncounterType {
 
 export class Encounter {
   readonly name: string;
-  readonly unlocked: boolean;
+  readonly tier: number;
   readonly encounterType: EncounterType;
+  readonly unlocked: boolean;
   readonly size: Vector;
   readonly lootMods: StatSet;
   readonly playerMods: StatSet;
   readonly enemyMods: StatSet;
   readonly rewardItems: StatItem[] = [];
+  rewardPortalEnergy: number = 0;
 
-  constructor(name: string, unlocked: boolean, encounterType: EncounterType, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
+  constructor(name: string, tier: number, encounterType: EncounterType, unlocked: boolean, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
     this.name = name;
-    this.unlocked = unlocked;
+    this.tier = tier;
     this.encounterType = encounterType;
+    this.unlocked = unlocked;
     this.size = size;
     this.lootMods = lootMods;
     this.playerMods = playerMods;
     this.enemyMods = enemyMods;
+  }
+
+  get lines() {
+    return [
+      `Type: ${EncounterType[this.encounterType]}`,
+      'Loot mods:',
+      ...this.lootMods.lines,
+      'Player mods:',
+      ...this.playerMods.lines,
+      'Enemy mods:',
+      ...this.enemyMods.lines,
+    ];
   }
 
   createMap(game: Game): Map {
@@ -51,6 +66,10 @@ export class Encounter {
 
   addRewardItem(statItem: StatItem) {
     this.rewardItems.push(statItem);
+  }
+
+  addRewardPortalEnergy() {
+    this.rewardPortalEnergy += 10 ** this.tier;
   }
 
   intensify() {

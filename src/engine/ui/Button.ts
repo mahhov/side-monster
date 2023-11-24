@@ -17,6 +17,7 @@ export class Button extends Ui {
   private readonly hoverBg: Rect;
   private readonly downBg: Rect;
   private state_: ButtonState = ButtonState.UP;
+  private readonly text: TextUi;
 
   constructor(string: string, position: Vector, size: Vector) {
     super();
@@ -28,8 +29,8 @@ export class Button extends Ui {
     this.downBg = new Rect(position, size, '#fff', '#888');
     this.state = ButtonState.UP;
 
-    let text = new TextUi(string, position.add(size.scale(.5)), new Vector(.5), {fill: '#fff'});
-    this.container.addChild(text.container);
+    this.text = new TextUi(string, position.add(size.scale(.5)), new Vector(.5), {fill: '#fff'});
+    this.container.addChild(this.text.container);
 
     this.container.eventMode = 'static';
     this.container.hitArea = new PIXI.Rectangle(...position.array, ...size.array);
@@ -64,6 +65,10 @@ export class Button extends Ui {
         break;
     }
     this.container.addChildAt(bg.container, 0);
+  }
+
+  set string(string: string) {
+    this.text.string = string;
   }
 
   set enabled(enabled: boolean) {

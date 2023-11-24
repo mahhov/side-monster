@@ -1,4 +1,3 @@
-import {Encounter, EncounterType} from '../../content/data/Encounter.js';
 import {EncounterData} from '../../content/data/EncounterData.js';
 import {Input} from '../input/Input.js';
 import {Button} from '../ui/Button.js';
@@ -9,16 +8,21 @@ import {Frame} from './Frame.js';
 import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
 
 class Slot {
-  readonly encounter: Encounter;
+  readonly encounterIndex: number;
   readonly button: Button;
 
-  constructor(pane: PaneLayout, encounter: Encounter) {
-    this.encounter = encounter;
-    this.button = new Button(encounter.name, pane.position, pane.size);
+  constructor(pane: PaneLayout, encounterIndex: number) {
+    this.encounterIndex = encounterIndex;
+    this.button = new Button('', pane.position, pane.size);
   }
 
-  update() {
-    this.button.enabled = this.encounter.unlocked;
+  update(encounterData: EncounterData) {
+    this.button.string = this.getEncounter(encounterData).name;
+    this.button.enabled = this.getEncounter(encounterData).unlocked;
+  }
+
+  getEncounter(encounterData: EncounterData) {
+    return encounterData.encounters[this.encounterIndex];
   }
 }
 
@@ -26,6 +30,7 @@ export class EncounterFrame extends TabMenuFrame {
   private readonly encounterData: EncounterData; // unowned
   private readonly slots: Slot[];
   private readonly refreshText: TextUi;
+  private readonly refreshButtons: Button[];
 
   constructor(input: Input, encounterData: EncounterData) {
     super(TabMenuFrameTab.Encounter);
@@ -38,11 +43,11 @@ export class EncounterFrame extends TabMenuFrame {
     this.slots = encountersPanes
       .filter((_, i) => i < encounterData.encounters.length)
       .map((pane, i) => {
-        let slot = new Slot(pane, encounterData.encounters[i]);
+        let slot = new Slot(pane, i);
         this.container.addChild(slot.button.container);
         slot.button.addListener('click', () => {
           slotHoverTextBox.container.visible = false;
-          this.emit('encounterStart', slot.encounter);
+          this.emit('encounterStart', slot.getEncounter(encounterData));
         });
         return slot;
       });
@@ -50,27 +55,30 @@ export class EncounterFrame extends TabMenuFrame {
     this.refreshText = new TextUi('', refreshTextPane.position, new Vector(), {fill: '#fff'});
     this.container.addChild(this.refreshText.container);
 
-    refreshesPanes.forEach((pane, i) => {
+    this.refreshButtons = refreshesPanes.map((pane, i) => {
       let button = new Button(`Tier ${i}, $${EncounterData.costs[i]}`, pane.position, pane.size);
       this.container.addChild(button.container);
+      button.addListener('click', () => {
+        encounterData.refresh(i);
+        this.onActivate();
+      });
+      return button;
     });
 
     let slotHoverTextBox = Frame.createHoverTextBox(input, this.slots.map(slot => slot.button),
-      i => [
-        `Type: ${EncounterType[this.slots[i].encounter.encounterType]}`,
-        'Loot mods:',
-        ...this.slots[i].encounter.lootMods.lines,
-        'Player mods:',
-        ...this.slots[i].encounter.playerMods.lines,
-        'Enemy mods:',
-        ...this.slots[i].encounter.enemyMods.lines,
-      ]);
+      i => this.slots[i].getEncounter(encounterData).lines);
     this.container.addChild(slotHoverTextBox.container);
   }
 
-  override onActivate() {
-    this.slots.forEach(slot => slot.update());
+  private refresh() {
+    this.slots.forEach(slot => slot.update(this.encounterData));
     this.refreshText.string = `Travel to new zone. Available portal energy: $${this.encounterData.portalEnergy}`;
+    this.refreshButtons.forEach((button, i) =>
+      button.enabled = this.encounterData.portalEnergy >= EncounterData.costs[i]);
+  }
+
+  override onActivate() {
+    this.refresh();
     super.onActivate();
   }
 }

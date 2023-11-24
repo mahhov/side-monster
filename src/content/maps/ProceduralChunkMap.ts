@@ -1,6 +1,6 @@
 import {Tile} from '../../engine/entities/Tile.js';
 import {Game} from '../../engine/game/Game.js';
-import {randInt} from '../../engine/util/util.js';
+import {randPick} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Chunk, MapFileLoader, TileType} from './MapFileLoader.js';
 
@@ -28,7 +28,7 @@ export abstract class ProceduralChunkMap {
     let chunkArray = [chunk1, chunk2, chunk3, chunk4].flatMap(chunk => [chunk, ProceduralChunkMap.flip(chunk)]);
     let layout: Layout = [...Array(layoutSize.y)].map(() => [...Array(layoutSize.x)].map(() => chunkArray));
     layout
-      .map(row => row.map(chunks => chunks[randInt(chunks.length)]))
+      .map(row => row.map(chunks => randPick(chunks)))
       .forEach((row, y) => row.forEach((chunk, x) => ProceduralChunkMap.initChunk(game, chunk, new Vector(x, y).multiply(chunkSize))));
   }
 

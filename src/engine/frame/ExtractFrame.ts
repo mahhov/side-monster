@@ -1,3 +1,4 @@
+import {EncounterData} from '../../content/data/EncounterData.js';
 import {PlayerData} from '../../content/data/PlayerData.js';
 import {StatSet} from '../../content/data/StatSet.js';
 import {controls} from '../../content/input/Control.js';
@@ -18,7 +19,7 @@ export class ExtractFrame extends GameOverlayFrame {
   private readonly continueButton: Button;
   private readonly extractButton: Button;
 
-  constructor(input: Input, playerData: PlayerData, gameFrame: GameFrame) {
+  constructor(input: Input, playerData: PlayerData, encounterData: EncounterData, gameFrame: GameFrame) {
     super(gameFrame);
 
     let margin = new Vector(.03);
@@ -61,6 +62,7 @@ export class ExtractFrame extends GameOverlayFrame {
     this.extractButton = new Button('Extract', buttonsPanes[1].position.add(buttonsPanes[0].size.scale(.5)).subtract(buttonSize.scale(.5)), buttonSize);
     this.extractButton.addListener('click', () => {
       gameFrame.game!.encounter.rewardItems.forEach(statItem => playerData.addInventoryItem(statItem));
+      encounterData.portalEnergy += gameFrame.game!.encounter.rewardPortalEnergy;
       this.emit('extract');
     });
     this.container.addChild(this.extractButton.container);

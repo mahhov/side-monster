@@ -3,7 +3,7 @@ import {Brain} from '../../engine/game/Brain.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {TextUi} from '../../engine/ui/TextUi.js';
-import {rand, randInt} from '../../engine/util/util.js';
+import {rand, randInt, randPick} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {statIdEntries} from '../data/StatId.js';
 import {StatItem} from '../data/StatItem.js';
@@ -21,7 +21,7 @@ export class ItemDrop extends Entity {
   static generateItem(baseStatSet: StatSet): StatItem {
     let statSet = baseStatSet.copy;
     [...new Array(randInt(4) + 1)].forEach(_ =>
-      statSet.add(statIdEntries[randInt(statIdEntries.length)][1], rand(1)));
+      statSet.add(randPick(statIdEntries)[1], rand(1)));
     return new StatItem(`item ${randInt(9)}`, statSet);
   }
 

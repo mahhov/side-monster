@@ -30,7 +30,7 @@ class Main {
     let encounterData = new EncounterData();
     let gameFrame = new GameFrame();
     let pauseFrame = new PauseFrame(gameFrame);
-    let extractFrame = new ExtractFrame(input, playerData, gameFrame);
+    let extractFrame = new ExtractFrame(input, playerData, encounterData, gameFrame);
     let characterFrame = new CharacterFrame(input, playerData);
     let encounterFrame = new EncounterFrame(input, encounterData);
 
