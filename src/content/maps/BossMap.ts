@@ -21,16 +21,15 @@ export class BossMap extends Map {
     this.addBoss(game, bossPosition);
 
     game.brain2.rule
-      .then(() => this.bosses = this.bosses.filter(boss => boss.life!.value));
-    game.brain2.rule
-      .when(() => !this.bosses.length)
+      .entitiesRemoved(this.bosses)
       .delay(120, DelayRepeat.EVERY_N)
       .then(() => game.triggerExtraction())
       .then(() => this.addBoss(game, bossPosition));
   }
 
   addBoss(game: Game, position: Vector) {
-    this.bosses = [new Boss1(game, position)];
-    this.bosses.forEach(boss => game.addEntity(boss));
+    let boss = new Boss1(game, position);
+    this.bosses.push(boss);
+    game.addEntity(boss);
   }
 }

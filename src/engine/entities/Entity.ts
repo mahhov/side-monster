@@ -14,6 +14,7 @@ export abstract class Entity {
   readonly life?: Tick;
   private readonly tooltipHealth?: Bar;
   readonly brain?: Brain;
+  removed: boolean = false;
   flipped: boolean = false;
 
   constructor(hasGraphic: boolean = false, hasTooltipGraphic: boolean = false, hasUiGraphic: boolean = false, physique: Physique | undefined = undefined, life: number = 0, brain: Brain | undefined = undefined) {

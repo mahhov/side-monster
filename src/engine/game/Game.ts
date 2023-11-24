@@ -55,6 +55,7 @@ export class Game extends Emitter {
   }
 
   removeEntity(entity: Entity) {
+    entity.removed = true;
     if (entity === this.player)
       this.player = undefined;
     this.entities = this.entities.filter(e => e !== entity);

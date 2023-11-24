@@ -39,6 +39,11 @@ class Rule {
       return done;
     });
   }
+
+  entitiesRemoved(entities: Entity[]): Rule {
+    return this.when(() =>
+      entities.every(entity => entity.removed));
+  }
 }
 
 export class Brain2 extends Entity {

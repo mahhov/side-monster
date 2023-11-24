@@ -1,3 +1,4 @@
+import {DelayRepeat} from '../../engine/game/Brain.js';
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
@@ -11,6 +12,7 @@ export class LootMap extends Map {
     ProceduralChunkMap.loadWalls(game, size);
     game.addPlayer(new Player(ProceduralChunkMap.getScaledSize(size.scale(.5)), game));
 
+    let itemDrops = [];
     let margin = new Vector(.07);
     for (let x = 0; x < 2; x++)
       for (let y = 0; y < 2; y++) {
@@ -18,8 +20,15 @@ export class LootMap extends Map {
         for (let xx = 0; xx < multiplier; xx++)
           for (let yy = 0; yy < multiplier; yy++) {
             let offset = margin.add(margin.multiply(new Vector(xx, yy)));
-            game.addEntity(new ItemDrop(ProceduralChunkMap.getScaledSize(corner.add(offset)), ItemDrop.generateItem(game.encounter.lootMods)));
+            let itemDrop = new ItemDrop(ProceduralChunkMap.getScaledSize(corner.add(offset)), ItemDrop.generateItem(game.encounter.lootMods));
+            game.addEntity(itemDrop);
+            itemDrops.push(itemDrop);
           }
       }
+
+    game.brain2.rule
+      .entitiesRemoved(itemDrops)
+      .delay(100, DelayRepeat.EVERY_N)
+      .then(() => game.triggerExtraction());
   }
 }
