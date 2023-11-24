@@ -2,8 +2,8 @@ import {Entity} from '../../engine/entities/Entity.js';
 import {Game} from '../../engine/game/Game.js';
 import {rand, randPick} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {Archer} from '../entities/Archer.js';
 import {JumpyVillager} from '../entities/JumpyVillager.js';
+import {Rifle} from '../entities/Rifle.js';
 import {Spawner} from '../entities/Spawner.js';
 import {Spearman} from '../entities/Spearman.js';
 import {Villager} from '../entities/Villager.js';
@@ -49,7 +49,7 @@ export class WavesMap extends SpawningMap {
         Villager,
         JumpyVillager,
         Spearman,
-        Archer,
+        Rifle,
       ]);
       let spawned = new EntityClass(game, basePosition.add(new Vector(rand(), rand()).scale(.1)));
       this.spawned.push(spawned);

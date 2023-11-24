@@ -7,6 +7,35 @@ type Runnable<T> = () => T;
 type When = Runnable<boolean>;
 type Then = Runnable<void>;
 
+export class State {
+  private state: string = '';
+  private previousState: string = '';
+
+  update() {
+    this.previousState = this.state;
+  }
+
+  is(state: string): boolean {
+    return this.state === state;
+  }
+
+  was(state: string): boolean {
+    return this.previousState === state;
+  }
+
+  stateChangedFrom(state: string): boolean {
+    return this.previousState === state && this.state !== state;
+  }
+
+  stateChangedTo(state: string): boolean {
+    return this.previousState !== state && this.state === state;
+  }
+
+  set(state: string) {
+    this.state = state;
+  }
+}
+
 class Rule {
   private readonly whens: When[] = [];
   private readonly thens: Then[] = [];
@@ -26,6 +55,8 @@ class Rule {
     return this;
   }
 
+  // when
+
   delay(duration: number, repeat: DelayRepeat): Rule {
     let delay = Tick.countdown(duration);
     let stop = false;
@@ -43,6 +74,18 @@ class Rule {
   entitiesRemoved(entities: Entity[]): Rule {
     return this.when(() =>
       entities.every(entity => entity.removed));
+  }
+
+  near(entity1: Entity, entity2: Entity, distanceSqr: number): Rule {
+    return this.when(() =>
+      entity1.physique!.position.subtract(entity2.physique!.position).magnitudeSqr <= distanceSqr);
+  }
+
+  // then
+
+  walk(entity: Entity, speed: number): Rule {
+    return this.then(() =>
+      entity.physique!.velocity.x += speed * (entity.flipped ? -1 : 1));
   }
 }
 
