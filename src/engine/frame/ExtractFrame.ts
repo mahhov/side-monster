@@ -19,6 +19,7 @@ export class ExtractFrame extends GameOverlayFrame {
   private readonly rewardItemButtons: SelectableImageButton[];
   private readonly rewardPortalEnergyText: TextUi;
   private readonly continueButton: Button;
+  private readonly abandonButton: Button;
   private readonly extractButton: Button;
 
   constructor(input: Input, playerData: PlayerData, encounterData: EncounterData, gameFrame: GameFrame) {
@@ -60,23 +61,32 @@ export class ExtractFrame extends GameOverlayFrame {
 
     let buttonSize = new Vector(.14, .03);
     this.continueButton = new Button('Continue', buttonsPanes[0].position.add(buttonsPanes[0].size.scale(.5)).subtract(buttonSize.scale(.5)), buttonSize);
+    this.container.addChild(this.continueButton.container);
     this.continueButton.addListener('click', () => {
       gameFrame.game!.encounter.intensify();
       this.emit('continue');
     });
-    this.container.addChild(this.continueButton.container);
 
-    this.extractButton = new Button('Extract', buttonsPanes[1].position.add(buttonsPanes[0].size.scale(.5)).subtract(buttonSize.scale(.5)), buttonSize);
+    this.abandonButton = new Button('Abandon', buttonsPanes[1].position.add(buttonsPanes[1].size.scale(.5)).subtract(buttonSize.scale(.5)), buttonSize);
+    this.container.addChild(this.abandonButton.container);
+    this.abandonButton.addListener('click', () => this.emit('leave'));
+
+    this.extractButton = new Button('Extract', buttonsPanes[1].position.add(buttonsPanes[1].size.scale(.5)).subtract(buttonSize.scale(.5)), buttonSize);
+    this.container.addChild(this.extractButton.container);
     this.extractButton.addListener('click', () => {
       gameFrame.game!.encounter.rewardItems.forEach(statItem => playerData.addInventoryItem(statItem));
       encounterData.portalEnergy += gameFrame.game!.encounter.rewardPortalEnergy;
-      this.emit('extract');
+      this.emit('leave');
     });
-    this.container.addChild(this.extractButton.container);
 
     let rewardHoverTextBox = Frame.createHoverTextBox(input, this.rewardItemButtons,
       i => gameFrame.game!.encounter.rewardItems[i].lines);
     this.container.addChild(rewardHoverTextBox.container);
+  }
+
+  set extractionAllowed(allowed: boolean) {
+    this.abandonButton.container.visible = !allowed;
+    this.extractButton.container.visible = allowed;
   }
 
   override onActivate() {

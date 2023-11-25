@@ -4,7 +4,6 @@ import {EncounterFrame} from '../engine/frame/EncounterFrame.js';
 import {ExtractFrame} from '../engine/frame/ExtractFrame.js';
 import {Frame} from '../engine/frame/Frame.js';
 import {GameFrame} from '../engine/frame/GameFrame.js';
-import {PauseFrame} from '../engine/frame/PauseFrame.js';
 import {TabMenuFrame, TabMenuFrameTab} from '../engine/frame/TabMenuFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
@@ -29,18 +28,20 @@ class Main {
     let playerData = new PlayerData();
     let encounterData = new EncounterData();
     let gameFrame = new GameFrame();
-    let pauseFrame = new PauseFrame(gameFrame);
     let extractFrame = new ExtractFrame(input, playerData, encounterData, gameFrame);
     let characterFrame = new CharacterFrame(input, playerData);
     let encounterFrame = new EncounterFrame(input, encounterData);
 
-    gameFrame.addListener('pause', () => this.activateFrame(pauseFrame));
-    pauseFrame.addListener('unpause', () => this.activateFrame(gameFrame));
-    pauseFrame.addListener('leave', () => this.activateFrame(encounterFrame));
-
-    gameFrame.addListener('extractionPoint', () => this.activateFrame(extractFrame));
+    gameFrame.addListener('pause', () => {
+      extractFrame.extractionAllowed = false;
+      this.activateFrame(extractFrame);
+    });
+    gameFrame.addListener('extractionPoint', () => {
+      extractFrame.extractionAllowed = true;
+      this.activateFrame(extractFrame);
+    });
     extractFrame.addListener('continue', () => this.activateFrame(gameFrame));
-    extractFrame.addListener('extract', () => this.activateFrame(encounterFrame));
+    extractFrame.addListener('leave', () => this.activateFrame(encounterFrame));
 
     [characterFrame, encounterFrame].forEach((tabMenuFrame: TabMenuFrame, _, tabMenuFrames) =>
       tabMenuFrame.addListener('tabSwitch', (tab: TabMenuFrameTab) => this.activateFrame(tabMenuFrames[tab])));
