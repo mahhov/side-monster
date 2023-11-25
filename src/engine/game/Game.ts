@@ -9,6 +9,7 @@ import {Input} from '../input/Input.js';
 import {Map} from '../maps/Map.js';
 import {Physics} from '../physics/Physics.js';
 import {Emitter} from '../util/Emitter.js';
+import {DelayRepeat} from './Brain.js';
 import {Brain2} from './Brain2.js';
 import {GraphicsHolder} from './GraphicsHolder.js';
 
@@ -56,8 +57,12 @@ export class Game extends Emitter {
 
   removeEntity(entity: Entity) {
     entity.removed = true;
-    if (entity === this.player)
+    if (entity === this.player) {
       this.player = undefined;
+      this.brain2.rule
+        .delay(100, DelayRepeat.ONCE_AFTER_N)
+        .then(() => this.emit('pause'));
+    }
     this.entities = this.entities.filter(e => e !== entity);
     this.graphicsHolder.removeEntity(entity);
     if (entity.physique)

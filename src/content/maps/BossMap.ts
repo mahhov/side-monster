@@ -22,7 +22,7 @@ export class BossMap extends Map {
 
     game.brain2.rule
       .entitiesRemoved(this.bosses)
-      .delay(120, DelayRepeat.EVERY_N)
+      .delay(100, DelayRepeat.EVERY_N)
       .then(() => game.triggerExtraction())
       .then(() => this.addBoss(game, bossPosition));
   }
