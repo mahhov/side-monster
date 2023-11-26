@@ -7,9 +7,8 @@ import {GameFrame} from '../engine/frame/GameFrame.js';
 import {TabMenuFrame, TabMenuFrameTab} from '../engine/frame/TabMenuFrame.js';
 import {Input} from '../engine/input/Input.js';
 import {Vector} from '../engine/util/Vector.js';
+import {Data} from './data/Data.js';
 import {Encounter} from './data/Encounter.js';
-import {EncounterData} from './data/EncounterData.js';
-import {PlayerData} from './data/PlayerData.js';
 
 class Main {
   private readonly app: PIXI.Application<HTMLCanvasElement>;
@@ -25,12 +24,15 @@ class Main {
     this.app.stage.scale = new Vector(1200);
 
     let input = new Input(this.app.view);
-    let playerData = new PlayerData();
-    let encounterData = new EncounterData();
+    let data = new Data();
+    try {
+      data.read();
+    } catch (e) {
+    }
     let gameFrame = new GameFrame();
-    let extractFrame = new ExtractFrame(input, playerData, encounterData, gameFrame);
-    let characterFrame = new CharacterFrame(input, playerData);
-    let encounterFrame = new EncounterFrame(input, encounterData);
+    let extractFrame = new ExtractFrame(input, data.playerData, data.encounterData, gameFrame);
+    let characterFrame = new CharacterFrame(input, data.playerData);
+    let encounterFrame = new EncounterFrame(input, data.encounterData);
 
     gameFrame.addListener('pause', () => {
       extractFrame.extractionAllowed = false;
@@ -41,13 +43,17 @@ class Main {
       this.activateFrame(extractFrame);
     });
     extractFrame.addListener('continue', () => this.activateFrame(gameFrame));
-    extractFrame.addListener('leave', () => this.activateFrame(encounterFrame));
+    extractFrame.addListener('leave', () => {
+      data.write();
+      this.activateFrame(encounterFrame);
+    });
 
     [characterFrame, encounterFrame].forEach((tabMenuFrame: TabMenuFrame, _, tabMenuFrames) =>
       tabMenuFrame.addListener('tabSwitch', (tab: TabMenuFrameTab) => this.activateFrame(tabMenuFrames[tab])));
 
     encounterFrame.addListener('encounterStart', (encounter: Encounter) => {
-      gameFrame.init(input, playerData, encounter);
+      data.write();
+      gameFrame.init(input, data.playerData, encounter);
       this.activateFrame(gameFrame);
     });
 

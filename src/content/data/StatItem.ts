@@ -1,11 +1,13 @@
 import {randInt} from '../../engine/util/util.js';
+import {Writable} from '../../engine/util/Writable.js';
 import {StatSet} from './StatSet.js';
 
-export class StatItem {
+export class StatItem extends Writable<StatItem> {
   readonly name: string;
   statSet: StatSet;
 
   constructor(name: string, statSet: StatSet) {
+    super(['name', 'statSet']);
     this.name = name;
     this.statSet = statSet;
   }

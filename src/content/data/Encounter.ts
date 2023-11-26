@@ -1,6 +1,7 @@
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {Writable} from '../../engine/util/Writable.js';
 import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
@@ -16,7 +17,7 @@ export enum EncounterType {
   BOSS
 }
 
-export class Encounter {
+export class Encounter extends Writable<Encounter> {
   readonly name: string;
   readonly tier: number;
   readonly encounterType: EncounterType;
@@ -29,6 +30,7 @@ export class Encounter {
   enabled: boolean = true;
 
   constructor(name: string, tier: number, encounterType: EncounterType, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
+    super(['name', 'tier', 'encounterType', 'size', 'lootMods', 'playerMods', 'enemyMods', 'enabled']);
     this.name = name;
     this.tier = tier;
     this.encounterType = encounterType;

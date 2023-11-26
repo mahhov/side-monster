@@ -22,28 +22,28 @@ class Slot {
     this.button = new SelectableImageButton(pane.position, pane.size);
   }
 
-  update(playerData: PlayerData, hasSelected: boolean) {
+  update(playerData: DeepReadonlyObject<PlayerData>, hasSelected: boolean) {
     this.button.texturePath = this.getItem(playerData) ? '../../resources/images/item.png' : '';
     this.button.enabled = hasSelected || !!this.getItem(playerData);
   }
 
-  getItem(playerData: PlayerData): StatItem | undefined {
+  getItem(playerData: DeepReadonlyObject<PlayerData>): DeepReadonlyObject<StatItem> | undefined {
     return [playerData.equippedItems, playerData.inventoryItems][this.itemsIndex][this.itemIndex];
   }
 
-  setItem(playerData: PlayerData, item?: StatItem) {
+  setItem(playerData: DeepReadonlyObject<PlayerData>, item?: DeepReadonlyObject<StatItem>) {
     [playerData.equippedItems, playerData.inventoryItems][this.itemsIndex][this.itemIndex] = item;
   }
 }
 
 export class CharacterFrame extends TabMenuFrame {
-  private readonly playerData: PlayerData; // unowned
+  private readonly playerData: DeepReadonlyObject<PlayerData>;
   private readonly slots: Slot[];
   private selectedSlot?: Slot;
   private readonly trashButton: ImageButton;
   private readonly organizeButton: ImageButton;
 
-  constructor(input: Input, playerData: PlayerData) {
+  constructor(input: Input, playerData: DeepReadonlyObject<PlayerData>) {
     super(TabMenuFrameTab.Character);
 
     this.playerData = playerData;

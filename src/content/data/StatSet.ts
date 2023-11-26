@@ -1,8 +1,13 @@
 import {round} from '../../engine/util/util.js';
+import {Writable} from '../../engine/util/Writable.js';
 import {StatId} from './StatId.js';
 
-export class StatSet {
-  private readonly stats: Partial<Record<StatId, number>> = {};
+export class StatSet extends Writable<StatSet> {
+  readonly stats: Partial<Record<StatId, number>> = {};
+
+  constructor() {
+    super(['stats']);
+  }
 
   get copy() {
     return StatSet.merge(this);

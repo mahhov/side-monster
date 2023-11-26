@@ -1,15 +1,17 @@
 import {randPick} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {Writable} from '../../engine/util/Writable.js';
 import {Encounter, EncounterType} from './Encounter.js';
 import {StatSet} from './StatSet.js';
 
-export class EncounterData {
+export class EncounterData extends Writable<EncounterData> {
   static readonly encounterSlots: number = 6;
 
   encounters!: Encounter[];
   portalEnergy: number = 1000;
 
   constructor() {
+    super(['encounters', 'portalEnergy']);
     this.refresh(0);
   }
 

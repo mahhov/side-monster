@@ -17,7 +17,7 @@ export class TextBox extends Ui {
     this.lines = [];
   }
 
-  set lines(lines: string[]) {
+  set lines(lines: DeepReadonlyArray<string>) {
     while (this.texts.length > lines.length)
       this.container.removeChild(this.texts.pop()!.container);
 

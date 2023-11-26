@@ -85,6 +85,7 @@ export class ExtractFrame extends GameOverlayFrame {
   }
 
   set extractionAllowed(allowed: boolean) {
+    allowed = true;
     this.abandonButton.container.visible = !allowed;
     this.extractButton.container.visible = allowed;
   }
@@ -106,6 +107,7 @@ export class ExtractFrame extends GameOverlayFrame {
     this.rewardPortalEnergyText.string = `Portal energy collected: $${this.gameFrame.game!.encounter.rewardPortalEnergy}`;
 
     this.continueButton.state = ButtonState.UP;
+    this.abandonButton.state = ButtonState.UP;
     this.extractButton.state = ButtonState.UP;
     super.onActivate();
   }

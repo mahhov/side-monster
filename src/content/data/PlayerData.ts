@@ -1,8 +1,9 @@
+import {Writable} from '../../engine/util/Writable.js';
 import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
 
-export class PlayerData {
+export class PlayerData extends Writable<PlayerData> {
   static readonly equippedSlots: number = 6;
   static readonly inventorySlots: number = 36;
 
@@ -11,6 +12,7 @@ export class PlayerData {
   readonly inventoryItems: (StatItem | undefined)[] = [];
 
   constructor() {
+    super(['equippedItems', 'inventoryItems']);
     this.baseStats.add(StatId.LIFE, 100);
     this.baseStats.add(StatId.ATTACK_DAMAGE, 10);
     this.baseStats.add(StatId.ATTACK_DAMAGE_VELOCITY_SCALE, 1);
