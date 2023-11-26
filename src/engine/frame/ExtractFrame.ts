@@ -74,8 +74,8 @@ export class ExtractFrame extends GameOverlayFrame {
     this.extractButton = new Button('Extract', buttonsPanes[1].position.add(buttonsPanes[1].size.scale(.5)).subtract(buttonSize.scale(.5)), buttonSize);
     this.container.addChild(this.extractButton.container);
     this.extractButton.addListener('click', () => {
-      gameFrame.game!.encounter.rewardItems.forEach(statItem => playerData.addInventoryItem(statItem));
-      encounterData.portalEnergy += gameFrame.game!.encounter.rewardPortalEnergy;
+      playerData.addEncounterReward(gameFrame.game!.encounter);
+      encounterData.addEncounterReward(gameFrame.game!.encounter);
       this.emit('leave');
     });
 

@@ -78,3 +78,4 @@ new Main();
 // todo
 // animations, particles, sounds, backgrounds, parallel scrolling, other effects
 // more enemy types and player abilities
+// `| undefined`, `readonlyobject`, writable errors

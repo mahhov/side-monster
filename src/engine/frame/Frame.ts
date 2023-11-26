@@ -5,7 +5,7 @@ import {Ui} from '../ui/Ui.js';
 import {Vector} from '../util/Vector.js';
 
 export abstract class Frame extends Ui {
-  static createHoverTextBox(input: Input, buttons: Button[], getLines: (i: number) => DeepReadonlyArray<string> | undefined) {
+  static createHoverTextBox(input: Input, buttons: Button[], getLines: (i: number) => readonly string[] | undefined) {
     let textBox = new TextBox();
     textBox.container.visible = false;
 

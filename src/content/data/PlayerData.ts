@@ -1,7 +1,28 @@
 import {Writable} from '../../engine/util/Writable.js';
+import {Encounter} from './Encounter.js';
 import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
+
+export class PlayerDataIndex {
+  private readonly playerData: PlayerData;
+  private readonly itemsIndex: number;
+  private readonly itemIndex: number;
+
+  constructor(playerData: PlayerData, itemsIndex: number, itemIndex: number) {
+    this.playerData = playerData;
+    this.itemsIndex = itemsIndex;
+    this.itemIndex = itemIndex;
+  }
+
+  getItem(): StatItem | undefined {
+    return [this.playerData.equippedItems, this.playerData.inventoryItems][this.itemsIndex][this.itemIndex];
+  }
+
+  setItem(item?: StatItem) {
+    [this.playerData.equippedItems, this.playerData.inventoryItems][this.itemsIndex][this.itemIndex] = item;
+  }
+}
 
 export class PlayerData extends Writable<PlayerData> {
   static readonly equippedSlots: number = 6;
@@ -41,10 +62,24 @@ export class PlayerData extends Writable<PlayerData> {
         .map(statItem => statItem!.statSet));
   }
 
-  addInventoryItem(statItem: StatItem) {
-    let index = this.inventoryItems.findIndex(item => !item);
-    if (index === -1)
-      index = this.inventoryItems.length;
-    this.inventoryItems[index] = statItem;
+  get equippedItemsIndexes() {
+    return this.equippedItems.map((_, i) => new PlayerDataIndex(this, 0, i));
+  }
+
+  get inventoryItemsIndexes() {
+    return this.inventoryItems.map((_, i) => new PlayerDataIndex(this, 1, i));
+  }
+
+  addEncounterReward(encounter: Encounter) {
+    encounter.rewardItems.forEach(statItem => {
+      let index = this.inventoryItems.findIndex(item => !item);
+      if (index === -1)
+        index = this.inventoryItems.length;
+      this.inventoryItems[index] = statItem;
+    });
+  }
+
+  sortInventory() {
+    this.inventoryItems.sort(() => 0);
   }
 }
