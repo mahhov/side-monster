@@ -1,32 +1,31 @@
-import {Writable} from '../../engine/util/Writable.js';
+import {writableExpand} from '../../engine/util/Writable.js';
 import {EncounterData} from './EncounterData.js';
 import {PlayerData} from './PlayerData.js';
 
-export class Data extends Writable<Data> {
+export class Data {
   playerData: PlayerData;
   encounterData: EncounterData;
 
   constructor() {
-    super(['playerData', 'encounterData']);
     this.playerData = new PlayerData();
     this.encounterData = new EncounterData();
   }
 
-  write() {
+  static read(): Data {
+    let data = new Data();
     try {
-      localStorage.setItem('data', JSON.stringify(Writable.minify(this)));
+      writableExpand(JSON.parse(localStorage.getItem('data')!), this);
     } catch (e) {
-      console.log('Failed to write');
-      console.log(e);
+      console.log('Failed to read:', e);
     }
+    return data;
   }
 
-  read() {
+  write() {
     try {
-      Writable.expand(JSON.parse(localStorage.getItem('data')!), this);
+      localStorage.setItem('data', JSON.stringify(this));
     } catch (e) {
-      console.log('Failed to read');
-      console.log(e);
+      console.log('Failed to write:', e);
     }
   }
 }

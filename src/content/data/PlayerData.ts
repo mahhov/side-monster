@@ -1,3 +1,4 @@
+import {writableArray} from '../../engine/util/Writable.js';
 import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
@@ -17,7 +18,9 @@ export class PlayerData {
   static readonly inventorySlots: number = 36;
 
   private readonly baseStats: StatSet = new StatSet();
+  @writableArray(() => new StatItem('', new StatSet()))
   private readonly equippedItems: (StatItem | undefined)[];
+  @writableArray(() => new StatItem('', new StatSet()))
   private readonly inventoryItems: (StatItem | undefined)[];
 
   constructor() {

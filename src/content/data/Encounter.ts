@@ -1,6 +1,7 @@
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {writable} from '../../engine/util/Writable.js';
 import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
@@ -19,16 +20,16 @@ export enum EncounterType {
 }
 
 export class Encounter {
-  readonly name: string;
-  readonly tier: number;
-  readonly encounterType: EncounterType;
-  readonly size: Vector;
-  private readonly lootMods_;
-  private readonly playerMods_;
-  private readonly enemyMods_;
+  @writable readonly name: string;
+  @writable readonly tier: number;
+  @writable readonly encounterType: EncounterType;
+  @writable readonly size: Vector;
+  @writable private readonly lootMods_: StatSet;
+  @writable private readonly playerMods_: StatSet;
+  @writable private readonly enemyMods_: StatSet;
   private readonly rewardItems_: StatItem[] = [];
   private rewardPortalEnergy_: number = 0;
-  private enabled_: boolean = true;
+  @writable private enabled_: boolean = true;
 
   constructor(name: string, tier: number, encounterType: EncounterType, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
     this.name = name;

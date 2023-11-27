@@ -11,6 +11,7 @@
     "moduleResolution": "nodenext",
     "esModuleInterop": true,
     "outDir": "lib",
-    "sourceMap": true
+    "sourceMap": true,
+    "experimentalDecorators": true
   }
 }
