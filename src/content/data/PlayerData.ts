@@ -1,39 +1,26 @@
-import {Writable} from '../../engine/util/Writable.js';
-import {Encounter} from './Encounter.js';
 import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
 
 export class PlayerDataIndex {
-  private readonly playerData: PlayerData;
-  private readonly itemsIndex: number;
-  private readonly itemIndex: number;
+  readonly itemsIndex: number;
+  readonly itemIndex: number;
 
-  constructor(playerData: PlayerData, itemsIndex: number, itemIndex: number) {
-    this.playerData = playerData;
+  constructor(itemsIndex: number, itemIndex: number) {
     this.itemsIndex = itemsIndex;
     this.itemIndex = itemIndex;
   }
-
-  getItem(): StatItem | undefined {
-    return [this.playerData.equippedItems, this.playerData.inventoryItems][this.itemsIndex][this.itemIndex];
-  }
-
-  setItem(item?: StatItem) {
-    [this.playerData.equippedItems, this.playerData.inventoryItems][this.itemsIndex][this.itemIndex] = item;
-  }
 }
 
-export class PlayerData extends Writable<PlayerData> {
+export class PlayerData {
   static readonly equippedSlots: number = 6;
   static readonly inventorySlots: number = 36;
 
   private readonly baseStats: StatSet = new StatSet();
-  readonly equippedItems: (StatItem | undefined)[] = [];
-  readonly inventoryItems: (StatItem | undefined)[] = [];
+  private readonly equippedItems: (StatItem | undefined)[];
+  private readonly inventoryItems: (StatItem | undefined)[];
 
   constructor() {
-    super(['equippedItems', 'inventoryItems']);
     this.baseStats.add(StatId.LIFE, 100);
     this.baseStats.add(StatId.ATTACK_DAMAGE, 10);
     this.baseStats.add(StatId.ATTACK_DAMAGE_VELOCITY_SCALE, 1);
@@ -50,8 +37,8 @@ export class PlayerData extends Writable<PlayerData> {
     this.baseStats.add(StatId.HOOK_PULLBACK, .15);
     this.baseStats.add(StatId.HOOK_VELOCITY, .1);
 
-    this.equippedItems.length = PlayerData.equippedSlots;
-    this.inventoryItems.length = PlayerData.inventorySlots;
+    this.equippedItems = [...Array(PlayerData.equippedSlots)].map(() => undefined);
+    this.inventoryItems = [...Array(PlayerData.inventorySlots)].map(() => undefined);
   }
 
   get statSet(): StatSet {
@@ -63,20 +50,52 @@ export class PlayerData extends Writable<PlayerData> {
   }
 
   get equippedItemsIndexes() {
-    return this.equippedItems.map((_, i) => new PlayerDataIndex(this, 0, i));
+    return this.equippedItems.map((_, i) => new PlayerDataIndex(0, i));
   }
 
   get inventoryItemsIndexes() {
-    return this.inventoryItems.map((_, i) => new PlayerDataIndex(this, 1, i));
+    return this.inventoryItems.map((_, i) => new PlayerDataIndex(1, i));
   }
 
-  addEncounterReward(encounter: Encounter) {
-    encounter.rewardItems.forEach(statItem => {
-      let index = this.inventoryItems.findIndex(item => !item);
-      if (index === -1)
-        index = this.inventoryItems.length;
-      this.inventoryItems[index] = statItem;
-    });
+  hasItem(index: PlayerDataIndex): boolean {
+    return !!this.getItem(index);
+  }
+
+  private getItem(index: PlayerDataIndex): StatItem | undefined {
+    return [this.equippedItems, this.inventoryItems][index.itemsIndex][index.itemIndex];
+  }
+
+  getItemLines(index: PlayerDataIndex): string[] | undefined {
+    return this.getItem(index)?.lines;
+  }
+
+  private setItem(index: PlayerDataIndex, item: StatItem | undefined) {
+    [this.equippedItems, this.inventoryItems][index.itemsIndex][index.itemIndex] = item;
+  }
+
+  addInventoryItem(item: StatItem) {
+    let index = this.inventoryItems.findIndex(item => !item);
+    if (index === -1)
+      index = this.inventoryItems.length;
+    this.inventoryItems[index] = item;
+  }
+
+  moveItems(index1: PlayerDataIndex, index2: PlayerDataIndex) {
+    let item1 = this.getItem(index1);
+    let item2 = this.getItem(index2);
+    this.setItem(index1, item2);
+    this.setItem(index2, item1);
+  }
+
+  mergeItems(index1: PlayerDataIndex, index2: PlayerDataIndex) {
+    if (this.hasItem(index1) && this.hasItem(index2)) {
+      this.getItem(index1)!.merge(this.getItem(index2)!);
+      this.setItem(index2, undefined);
+    }
+  }
+
+  removeItem(index: PlayerDataIndex) {
+    this.setItem(index, undefined);
   }
 
   sortInventory() {

@@ -1,4 +1,4 @@
-import {EncounterData, EncounterDataIndex} from '../../content/data/EncounterData.js';
+import {EncounterData} from '../../content/data/EncounterData.js';
 import {Input} from '../input/Input.js';
 import {Button} from '../ui/Button.js';
 import {PaneLayout} from '../ui/PaneLayout.js';
@@ -8,17 +8,17 @@ import {Frame} from './Frame.js';
 import {TabMenuFrame, TabMenuFrameTab} from './TabMenuFrame.js';
 
 class Slot {
-  readonly index: EncounterDataIndex;
+  readonly index: number;
   readonly button: Button;
 
-  constructor(index: EncounterDataIndex, pane: PaneLayout) {
+  constructor(index: number, pane: PaneLayout) {
     this.index = index;
     this.button = new Button('', pane.position, pane.size);
   }
 
-  update() {
-    this.button.string = this.index.getEncounter().name;
-    this.button.enabled = this.index.getEncounter().enabled;
+  update(encounterData: EncounterData) {
+    this.button.string = encounterData.encounters[this.index].name;
+    this.button.enabled = encounterData.encounters[this.index].enabled;
   }
 }
 
@@ -36,16 +36,14 @@ export class EncounterFrame extends TabMenuFrame {
     let encountersPanes = encountersPane.divideGrid(TabMenuFrame.margin.scale(.5), new Vector(3, 10), false).flat();
     let refreshesPanes = refreshesPane.divideGrid(TabMenuFrame.margin, new Vector(EncounterData.costs.length, 1), false).flat();
 
-    let indexes = encounterData.encountersIndexes;
     this.slots = encountersPanes
-      .filter((_, i) => i < encounterData.encountersIndexes.length)
+      .filter((_, i) => i < encounterData.encounters.length)
       .map((pane, i) => {
-        let slot = new Slot(indexes[i], pane);
+        let slot = new Slot(i, pane);
         this.container.addChild(slot.button.container);
         slot.button.addListener('click', () => {
           slotHoverTextBox.container.visible = false;
-          slot.index.getEncounter().enabled = false;
-          this.emit('encounterStart', slot.index.getEncounter());
+          this.emit('encounterStart', encounterData.encounters[slot.index]);
         });
         return slot;
       });
@@ -64,12 +62,12 @@ export class EncounterFrame extends TabMenuFrame {
     });
 
     let slotHoverTextBox = Frame.createHoverTextBox(input, this.slots.map(slot => slot.button),
-      i => this.slots[i].index.getEncounter().lines);
+      i => encounterData.encounters[this.slots[i].index].lines);
     this.container.addChild(slotHoverTextBox.container);
   }
 
   private refresh() {
-    this.slots.forEach(slot => slot.update());
+    this.slots.forEach(slot => slot.update(this.encounterData));
     this.refreshText.string = `Travel to new zone. Available portal energy: $${this.encounterData.portalEnergy}`;
     this.refreshButtons.forEach((button, i) =>
       button.enabled = this.encounterData.portalEnergy >= EncounterData.costs[i]);

@@ -1,3 +1,4 @@
+import {Encounter} from '../../content/data/Encounter.js';
 import {EncounterData} from '../../content/data/EncounterData.js';
 import {PlayerData} from '../../content/data/PlayerData.js';
 import {StatSet} from '../../content/data/StatSet.js';
@@ -14,9 +15,24 @@ import {GameFrame} from './GameFrame.js';
 import {GameOverlayFrame} from './GameOverlayFrame.js';
 import {TabMenuFrame} from './TabMenuFrame.js';
 
+class Slot {
+  readonly index: number;
+  readonly button: SelectableImageButton;
+
+  constructor(index: number, pane: PaneLayout) {
+    this.index = index;
+    this.button = new SelectableImageButton(pane.position, pane.size);
+  }
+
+  update(encounter: Encounter) {
+    this.button.enabled = encounter.hasRewardItem(this.index);
+    this.button.texturePath = encounter.hasRewardItem(this.index) ? '../../resources/images/item.png' : '';
+  }
+}
+
 export class ExtractFrame extends GameOverlayFrame {
   private readonly modsTexts: TextUi[];
-  private readonly rewardItemButtons: SelectableImageButton[];
+  private readonly slots: Slot[];
   private readonly rewardPortalEnergyText: TextUi;
   private readonly continueButton: Button;
   private readonly abandonButton: Button;
@@ -49,11 +65,10 @@ export class ExtractFrame extends GameOverlayFrame {
     let rewardsText = new TextUi('Rewards', rewardsTextPane.position, new Vector(), {fill: '#fff'});
     this.container.addChild(rewardsText.container);
 
-    this.rewardItemButtons = rewardItemsPanes.map((pane, i) => {
-      let button = new SelectableImageButton(pane.position, pane.size);
-      button.enabled = false;
-      this.container.addChild(button.container);
-      return button;
+    this.slots = rewardItemsPanes.map((pane, i) => {
+      let slot = new Slot(i, pane);
+      this.container.addChild(slot.button.container);
+      return slot;
     });
 
     this.rewardPortalEnergyText = new TextUi('', rewardPortalEnergyPane.position, new Vector(), {fill: '#fff'});
@@ -74,37 +89,36 @@ export class ExtractFrame extends GameOverlayFrame {
     this.extractButton = new Button('Extract', buttonsPanes[1].position.add(buttonsPanes[1].size.scale(.5)).subtract(buttonSize.scale(.5)), buttonSize);
     this.container.addChild(this.extractButton.container);
     this.extractButton.addListener('click', () => {
-      playerData.addEncounterReward(gameFrame.game!.encounter);
-      encounterData.addEncounterReward(gameFrame.game!.encounter);
+      gameFrame.game!.encounter.extractEncounter(playerData, encounterData);
       this.emit('leave');
     });
 
-    let rewardHoverTextBox = Frame.createHoverTextBox(input, this.rewardItemButtons,
-      i => gameFrame.game!.encounter.rewardItems[i].lines);
+    let rewardHoverTextBox = Frame.createHoverTextBox(input, this.slots.map(slot => slot.button),
+      i => gameFrame.game!.encounter.getRewardItemsLines(i));
     this.container.addChild(rewardHoverTextBox.container);
   }
 
   set extractionAllowed(allowed: boolean) {
-    allowed = true;
     this.abandonButton.container.visible = !allowed;
     this.extractButton.container.visible = allowed;
   }
 
+  private get encounter(): Encounter {
+    return this.gameFrame.game!.encounter;
+  }
+
   override onActivate() {
     ([
-      ['Loot mods:', this.gameFrame.game!.encounter.lootMods],
-      ['Player mods:', this.gameFrame.game!.encounter.playerMods],
-      ['Enemy mods:', this.gameFrame.game!.encounter.enemyMods],
+      ['Loot mods:', this.encounter.lootMods],
+      ['Player mods:', this.encounter.playerMods],
+      ['Enemy mods:', this.encounter.enemyMods],
     ] as [string, StatSet][])
       .forEach(([title, statSet], i) =>
         this.modsTexts[i].string = [title, ...statSet.lines].join('\n'));
 
-    this.gameFrame.game!.encounter.rewardItems.forEach((statItem, i) => {
-      this.rewardItemButtons[i].enabled = true;
-      this.rewardItemButtons[i].texturePath = '../../resources/images/item.png';
-    });
+    this.slots.forEach(slot => slot.update(this.encounter));
 
-    this.rewardPortalEnergyText.string = `Portal energy collected: $${this.gameFrame.game!.encounter.rewardPortalEnergy}`;
+    this.rewardPortalEnergyText.string = `Portal energy collected: $${this.encounter.rewardPortalEnergy}`;
 
     this.continueButton.state = ButtonState.UP;
     this.abandonButton.state = ButtonState.UP;
@@ -114,6 +128,6 @@ export class ExtractFrame extends GameOverlayFrame {
 
   override update(input: Input) {
     if (controls.unpause.get(input))
-      this.emit('unpause');
+      this.emit('continue');
   }
 }

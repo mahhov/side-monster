@@ -35,7 +35,7 @@ export class Game extends Emitter {
     this.brain2 = new Brain2();
     this.camera = new FollowCamera();
     this.encounter = encounter;
-    this.map = encounter.createMap(this);
+    this.map = encounter.beginEncounter(this);
     this.addEntity(this.graphicsHolder);
     this.addEntity(this.physics);
     this.addEntity(this.brain2);

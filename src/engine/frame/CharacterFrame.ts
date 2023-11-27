@@ -19,13 +19,14 @@ class Slot {
     this.button = new SelectableImageButton(pane.position, pane.size);
   }
 
-  update(hasSelected: boolean) {
-    this.button.texturePath = this.index.getItem() ? '../../resources/images/item.png' : '';
-    this.button.enabled = hasSelected || !!this.index.getItem();
+  update(playerData: PlayerData, hasSelected: boolean) {
+    this.button.texturePath = playerData.hasItem(this.index) ? '../../resources/images/item.png' : '';
+    this.button.enabled = hasSelected || playerData.hasItem(this.index);
   }
 }
 
 export class CharacterFrame extends TabMenuFrame {
+  private readonly playerData: PlayerData;
   private readonly slots: Slot[];
   private selectedSlot?: Slot;
   private readonly trashButton: ImageButton;
@@ -33,6 +34,7 @@ export class CharacterFrame extends TabMenuFrame {
 
   constructor(input: Input, playerData: PlayerData) {
     super(TabMenuFrameTab.Character);
+    this.playerData = playerData;
 
     let [leftPane, rightPane] = this.centerPane.splitHorizontally(TabMenuFrame.margin, .4);
     let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(TabMenuFrame.margin, .2);
@@ -66,15 +68,12 @@ export class CharacterFrame extends TabMenuFrame {
               this.selectSlot(slot);
             else if (!secondary && this.selectedSlot) {
               // swap
-              let swapItem = slot.index.getItem();
-              slot.index.setItem(this.selectedSlot.index.getItem());
-              this.selectedSlot.index.setItem(swapItem);
+              playerData.moveItems(slot.index, this.selectedSlot.index);
               this.unselectSlot();
               slotHoverTextBox.container.visible = false;
-            } else if (secondary && this.selectedSlot && slot.index.getItem()) {
+            } else if (secondary && this.selectedSlot) {
               // merge
-              slot.index.getItem()!.merge(this.selectedSlot.index.getItem()!);
-              this.selectedSlot.index.setItem(undefined);
+              playerData.mergeItems(slot.index, this.selectedSlot.index);
               this.unselectSlot();
               slotHoverTextBox.container.visible = false;
             }
@@ -86,7 +85,7 @@ export class CharacterFrame extends TabMenuFrame {
     this.trashButton.texturePath = '../../resources/images/delete.png';
     this.container.addChild(this.trashButton.container);
     this.trashButton.addListener('click', () => {
-      this.selectedSlot?.index.setItem(undefined);
+      playerData.removeItem(this.selectedSlot!.index);
       this.unselectSlot();
     });
 
@@ -99,7 +98,7 @@ export class CharacterFrame extends TabMenuFrame {
     });
 
     let slotHoverTextBox = Frame.createHoverTextBox(input, this.slots.map(slot => slot.button),
-      i => this.slots[i].index.getItem()?.lines);
+      i => playerData.getItemLines(this.slots[i].index));
     this.container.addChild(slotHoverTextBox.container);
   }
 
@@ -123,7 +122,7 @@ export class CharacterFrame extends TabMenuFrame {
   }
 
   private updateButtons() {
-    this.slots.forEach(slot => slot.update(!!this.selectedSlot));
+    this.slots.forEach(slot => slot.update(this.playerData, !!this.selectedSlot));
     this.trashButton.enabled = !!this.selectedSlot;
   }
 

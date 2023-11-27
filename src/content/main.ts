@@ -24,11 +24,7 @@ class Main {
     this.app.stage.scale = new Vector(1200);
 
     let input = new Input(this.app.view);
-    let data = new Data();
-    try {
-      data.read();
-    } catch (e) {
-    }
+    let data = Data.read();
     let gameFrame = new GameFrame();
     let extractFrame = new ExtractFrame(input, data.playerData, data.encounterData, gameFrame);
     let characterFrame = new CharacterFrame(input, data.playerData);

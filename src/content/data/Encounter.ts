@@ -1,11 +1,12 @@
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {Writable} from '../../engine/util/Writable.js';
 import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {WavesMap} from '../maps/WavesMap.js';
+import {EncounterData} from './EncounterData.js';
+import {PlayerData} from './PlayerData.js';
 import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
@@ -17,27 +18,38 @@ export enum EncounterType {
   BOSS
 }
 
-export class Encounter extends Writable<Encounter> {
+export class Encounter {
   readonly name: string;
   readonly tier: number;
   readonly encounterType: EncounterType;
   readonly size: Vector;
-  readonly lootMods: StatSet;
-  readonly playerMods: StatSet;
-  readonly enemyMods: StatSet;
-  readonly rewardItems: StatItem[] = [];
-  rewardPortalEnergy: number = 0;
-  enabled: boolean = true;
+  private readonly lootMods_;
+  private readonly playerMods_;
+  private readonly enemyMods_;
+  private readonly rewardItems_: StatItem[] = [];
+  private rewardPortalEnergy_: number = 0;
+  private enabled_: boolean = true;
 
   constructor(name: string, tier: number, encounterType: EncounterType, size: Vector, lootMods: StatSet, playerMods: StatSet, enemyMods: StatSet) {
-    super(['name', 'tier', 'encounterType', 'size', 'lootMods', 'playerMods', 'enemyMods', 'enabled']);
     this.name = name;
     this.tier = tier;
     this.encounterType = encounterType;
     this.size = size;
-    this.lootMods = lootMods;
-    this.playerMods = playerMods;
-    this.enemyMods = enemyMods;
+    this.lootMods_ = lootMods;
+    this.playerMods_ = playerMods;
+    this.enemyMods_ = enemyMods;
+  }
+
+  get lootMods(): StatSet {
+    return this.lootMods_.copy;
+  }
+
+  get playerMods(): StatSet {
+    return this.playerMods_.copy;
+  }
+
+  get enemyMods(): StatSet {
+    return this.enemyMods_.copy;
   }
 
   get lines() {
@@ -52,7 +64,24 @@ export class Encounter extends Writable<Encounter> {
     ];
   }
 
-  createMap(game: Game): Map {
+  get rewardPortalEnergy(): number {
+    return this.rewardPortalEnergy_;
+  }
+
+  get enabled() {
+    return this.enabled_;
+  }
+
+  hasRewardItem(index: number): boolean {
+    return index < this.rewardItems_.length;
+  }
+
+  getRewardItemsLines(index: number): string[] {
+    return this.rewardItems_[index].lines;
+  }
+
+  beginEncounter(game: Game): Map {
+    this.enabled_ = false;
     switch (this.encounterType) {
       case EncounterType.WAVES:
         return new WavesMap(game, this.size);
@@ -66,14 +95,19 @@ export class Encounter extends Writable<Encounter> {
   }
 
   addRewardItem(statItem: StatItem) {
-    this.rewardItems.push(statItem);
+    this.rewardItems_.push(statItem);
   }
 
   addRewardPortalEnergy() {
-    this.rewardPortalEnergy += 10 ** this.tier;
+    this.rewardPortalEnergy_ += 10 ** this.tier;
   }
 
   intensify() {
     this.lootMods.add(StatId.ATTACK_DAMAGE, .1);
+  }
+
+  extractEncounter(playerData: PlayerData, encounterData: EncounterData) {
+    this.rewardItems_.forEach(item => playerData.addInventoryItem(item));
+    encounterData.addEncounterReward(this);
   }
 }
