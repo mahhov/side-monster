@@ -33,5 +33,5 @@ let writableExpandKey = (minified: any, out: any, key: string | number) => {
       writableExpandKey(minified[key], out[key], key2));
 
   else
-    console.error('Unhandled type in expandKey:', minified, out, key);
+    throw new Error(['Unhandled type in expandKey:', JSON.stringify(minified, null, 2), JSON.stringify(out, null, 2), key].join('\n'));
 };

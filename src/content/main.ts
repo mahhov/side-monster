@@ -39,16 +39,12 @@ class Main {
       this.activateFrame(extractFrame);
     });
     extractFrame.addListener('continue', () => this.activateFrame(gameFrame));
-    extractFrame.addListener('leave', () => {
-      data.write();
-      this.activateFrame(encounterFrame);
-    });
+    extractFrame.addListener('leave', () => this.activateFrame(encounterFrame));
 
     [characterFrame, encounterFrame].forEach((tabMenuFrame: TabMenuFrame, _, tabMenuFrames) =>
       tabMenuFrame.addListener('tabSwitch', (tab: TabMenuFrameTab) => this.activateFrame(tabMenuFrames[tab])));
 
     encounterFrame.addListener('encounterStart', (encounter: Encounter) => {
-      data.write();
       gameFrame.init(input, data.playerData, encounter);
       this.activateFrame(gameFrame);
     });
@@ -74,4 +70,3 @@ new Main();
 // todo
 // animations, particles, sounds, backgrounds, parallel scrolling, other effects
 // more enemy types and player abilities
-// `| undefined`, `readonlyobject`, writable errors

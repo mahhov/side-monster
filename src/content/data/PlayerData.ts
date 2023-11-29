@@ -1,3 +1,4 @@
+import {Emitter} from '../../engine/util/Emitter.js';
 import {writableArray} from '../../engine/util/Writable.js';
 import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
@@ -13,7 +14,7 @@ export class PlayerDataIndex {
   }
 }
 
-export class PlayerData {
+export class PlayerData extends Emitter {
   static readonly equippedSlots: number = 6;
   static readonly inventorySlots: number = 36;
 
@@ -24,6 +25,7 @@ export class PlayerData {
   private readonly inventoryItems: (StatItem | undefined)[];
 
   constructor() {
+    super();
     this.baseStats.add(StatId.LIFE, 100);
     this.baseStats.add(StatId.ATTACK_DAMAGE, 10);
     this.baseStats.add(StatId.ATTACK_DAMAGE_VELOCITY_SCALE, 1);
@@ -76,11 +78,14 @@ export class PlayerData {
     [this.equippedItems, this.inventoryItems][index.itemsIndex][index.itemIndex] = item;
   }
 
-  addInventoryItem(item: StatItem) {
-    let index = this.inventoryItems.findIndex(item => !item);
-    if (index === -1)
-      index = this.inventoryItems.length;
-    this.inventoryItems[index] = item;
+  addInventoryItems(items: StatItem[]) {
+    items.forEach(item => {
+      let index = this.inventoryItems.findIndex(item => !item);
+      if (index === -1)
+        index = this.inventoryItems.length;
+      this.inventoryItems[index] = item;
+    });
+    this.emit('change');
   }
 
   moveItems(index1: PlayerDataIndex, index2: PlayerDataIndex) {
@@ -88,20 +93,24 @@ export class PlayerData {
     let item2 = this.getItem(index2);
     this.setItem(index1, item2);
     this.setItem(index2, item1);
+    this.emit('change');
   }
 
   mergeItems(index1: PlayerDataIndex, index2: PlayerDataIndex) {
     if (this.hasItem(index1) && this.hasItem(index2)) {
       this.getItem(index1)!.merge(this.getItem(index2)!);
       this.setItem(index2, undefined);
+      this.emit('change');
     }
   }
 
   removeItem(index: PlayerDataIndex) {
     this.setItem(index, undefined);
+    this.emit('change');
   }
 
   sortInventory() {
     this.inventoryItems.sort(() => 0);
+    this.emit('change');
   }
 }

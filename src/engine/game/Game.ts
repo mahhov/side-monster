@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {Encounter} from '../../content/data/Encounter.js';
-import {PlayerData} from '../../content/data/PlayerData.js';
+import {StatSet} from '../../content/data/StatSet.js';
 import {Player} from '../../content/entities/Player.js';
 import {Camera} from '../camera/Camera.js';
 import {FollowCamera} from '../camera/FollowCamera.js';
@@ -15,7 +15,7 @@ import {GraphicsHolder} from './GraphicsHolder.js';
 
 export class Game extends Emitter {
   readonly input: Input; // not owned
-  readonly playerData: PlayerData; // not owned
+  readonly playerStatSet: StatSet;
   private readonly graphicsHolder: GraphicsHolder;
   private entities: Entity[] = [];
   readonly physics: Physics;
@@ -25,17 +25,17 @@ export class Game extends Emitter {
   readonly encounter: Encounter;
   player?: Player;
 
-  constructor(input: Input, playerData: PlayerData, container: PIXI.Container, encounter: Encounter) {
+  constructor(input: Input, playerStatSet: StatSet, container: PIXI.Container, encounter: Encounter) {
     super();
     this.input = input;
-    this.playerData = playerData;
+    this.playerStatSet = playerStatSet;
     this.graphicsHolder = new GraphicsHolder(container);
     this.entities = [];
     this.physics = new Physics();
     this.brain2 = new Brain2();
     this.camera = new FollowCamera();
     this.encounter = encounter;
-    this.map = encounter.beginEncounter(this);
+    this.map = encounter.createMap(this);
     this.addEntity(this.graphicsHolder);
     this.addEntity(this.physics);
     this.addEntity(this.brain2);

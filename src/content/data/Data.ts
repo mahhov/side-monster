@@ -6,22 +6,25 @@ export class Data {
   playerData: PlayerData;
   encounterData: EncounterData;
 
-  constructor() {
+  private constructor() {
     this.playerData = new PlayerData();
     this.encounterData = new EncounterData();
+    [this.playerData, this.encounterData].forEach(data =>
+      data.addListener('change', () => this.write()));
   }
 
   static read(): Data {
-    let data = new Data();
     try {
-      writableExpand(JSON.parse(localStorage.getItem('data')!), this);
+      let data = new Data();
+      writableExpand(JSON.parse(localStorage.getItem('data')!), data);
+      return data;
     } catch (e) {
       console.log('Failed to read:', e);
+      return new Data();
     }
-    return data;
   }
 
-  write() {
+  private write() {
     try {
       localStorage.setItem('data', JSON.stringify(this));
     } catch (e) {

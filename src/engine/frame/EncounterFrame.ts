@@ -43,7 +43,7 @@ export class EncounterFrame extends TabMenuFrame {
         this.container.addChild(slot.button.container);
         slot.button.addListener('click', () => {
           slotHoverTextBox.container.visible = false;
-          this.emit('encounterStart', encounterData.encounters[slot.index]);
+          this.emit('encounterStart', encounterData.beginEncounter(slot.index));
         });
         return slot;
       });

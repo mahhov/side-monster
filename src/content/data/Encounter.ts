@@ -19,6 +19,12 @@ export enum EncounterType {
   BOSS
 }
 
+export type EncounterForUi = {
+  readonly name: string;
+  readonly enabled: boolean;
+  readonly lines: string[];
+};
+
 export class Encounter {
   @writable readonly name: string;
   @writable readonly tier: number;
@@ -81,8 +87,11 @@ export class Encounter {
     return this.rewardItems_[index].lines;
   }
 
-  beginEncounter(game: Game): Map {
+  beginEncounter() {
     this.enabled_ = false;
+  }
+
+  createMap(game: Game): Map {
     switch (this.encounterType) {
       case EncounterType.WAVES:
         return new WavesMap(game, this.size);
@@ -108,7 +117,7 @@ export class Encounter {
   }
 
   extractEncounter(playerData: PlayerData, encounterData: EncounterData) {
-    this.rewardItems_.forEach(item => playerData.addInventoryItem(item));
-    encounterData.addEncounterReward(this);
+    playerData.addInventoryItems(this.rewardItems_);
+    encounterData.addPortalEnergy(this.rewardPortalEnergy_);
   }
 }

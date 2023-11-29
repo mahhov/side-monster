@@ -10,7 +10,7 @@ export class GameFrame extends Frame {
 
   init(input: Input, playerData: PlayerData, encounter: Encounter) {
     this.container.removeChildren();
-    this.game = new Game(input, playerData, this.container, encounter);
+    this.game = new Game(input, playerData.statSet, this.container, encounter);
     this.game.addListener('pause', () => this.emit('pause'));
     this.game.addListener('extractionPoint', () => this.emit('extractionPoint'));
   }

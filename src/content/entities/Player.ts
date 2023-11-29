@@ -27,7 +27,7 @@ export class Player extends Entity {
   private readonly uiExperience: Bar;
 
   constructor(position: Vector, game: Game) {
-    let statSet = StatSet.merge(game.playerData.statSet, game.encounter.playerMods);
+    let statSet = StatSet.merge(game.playerStatSet, game.encounter.playerMods);
     super(true, true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), statSet.get(StatId.LIFE), Player.initBrain());
 
     this.addSpriteAndAdjustSize('../../resources/images/man.png');
