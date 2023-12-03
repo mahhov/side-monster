@@ -4,6 +4,7 @@ import {Archer} from '../entities/Archer.js';
 import {JumpyVillager} from '../entities/JumpyVillager.js';
 import {Rifle} from '../entities/Rifle.js';
 import {Spearman} from '../entities/Spearman.js';
+import {Turret} from '../entities/Turret.js';
 import {Villager} from '../entities/Villager.js';
 import {SpawningMap} from './SpawningMap.js';
 
@@ -20,6 +21,7 @@ export class SurviveMap extends SpawningMap {
       this.addEnemy(game, Spearman, 1 + 2 * iteration);
       this.addEnemy(game, Archer, -3 + 2 * iteration);
       this.addEnemy(game, Rifle, -6 + 2 * iteration);
+      this.addEnemy(game, Turret, -6 + 2 * iteration);
     }
 
     this.text.string = round(this.timer.value / 60);
