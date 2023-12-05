@@ -2,6 +2,7 @@ import {DelayRepeat} from '../../engine/game/Brain.js';
 import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {StatItemGenerator} from '../data/StatItemGenerator.js';
 import {ItemDrop} from '../entities/ItemDrop.js';
 import {Player} from '../entities/Player.js';
 import {ProceduralChunkMap} from './ProceduralChunkMap.js';
@@ -20,7 +21,7 @@ export class LootMap extends Map {
         for (let xx = 0; xx < multiplier; xx++)
           for (let yy = 0; yy < multiplier; yy++) {
             let offset = margin.add(margin.multiply(new Vector(xx, yy)));
-            let itemDrop = new ItemDrop(ProceduralChunkMap.getScaledSize(corner.add(offset)), ItemDrop.generateItem(game.encounter.lootMods));
+            let itemDrop = new ItemDrop(ProceduralChunkMap.getScaledSize(corner.add(offset)), StatItemGenerator.generateItem(game.encounter.lootMods, 2));
             game.addEntity(itemDrop);
             itemDrops.push(itemDrop);
           }

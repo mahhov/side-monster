@@ -5,7 +5,7 @@ import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {StatId} from '../data/StatId.js';
-import {ItemDrop} from './ItemDrop.js';
+import {StatItemGenerator} from '../data/StatItemGenerator.js';
 
 export class Villager extends Entity {
   constructor(game: Game, position: Vector) {
@@ -42,7 +42,7 @@ export class Villager extends Entity {
     brain
       .when(brain.death())
       .when(brain.rand(.1))
-      .then(brain.itemDrop((game, self) => [ItemDrop.generateItem(game.encounter.lootMods)]));
+      .then(brain.itemDrop((game, self) => [StatItemGenerator.generateItem(game.encounter.lootMods, 2)]));
     return brain;
   }
 }

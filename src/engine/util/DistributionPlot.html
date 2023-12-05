@@ -1,0 +1,18 @@
+<canvas height="1000" style="outline: 1px solid;" width="1000"></canvas>
+
+<script>
+	let canvas = document.querySelector('canvas');
+	let ctx = canvas.getContext('2d');
+
+	let dot = (x, y) => ctx.fillRect(x * canvas.width, y * canvas.height, 2, 2);
+
+	let plot = f =>
+		[...Array(10000)]
+			.map(() => f())
+			.sort()
+			.forEach((v, i, a) => dot(v, 1 - i / a.length));
+
+	plot(() => Math.random() > .9 ? Math.random() * .5 + .5 : Math.random() * .5);
+	for (let i = 1; i < 10; i++)
+		plot(() => Math.min(...[...Array(i)].map(() => Math.random())));
+</script>
