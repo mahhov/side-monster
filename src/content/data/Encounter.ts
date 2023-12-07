@@ -62,12 +62,13 @@ export class Encounter {
   get lines() {
     return [
       `Type: ${EncounterType[this.encounterType]}`,
+      `Tier: ${this.tier}`,
       'Loot mods:',
-      ...this.lootMods.lines,
+      ...this.lootMods.lines.map(line => '  ' + line),
       'Player mods:',
-      ...this.playerMods.lines,
+      ...this.playerMods.lines.map(line => '  ' + line),
       'Enemy mods:',
-      ...this.enemyMods.lines,
+      ...this.enemyMods.lines.map(line => '  ' + line),
     ];
   }
 

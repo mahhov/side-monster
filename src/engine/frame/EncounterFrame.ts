@@ -33,7 +33,7 @@ export class EncounterFrame extends TabMenuFrame {
     this.encounterData = encounterData;
 
     let [encountersPane, refreshTextPane, refreshesPane] = this.centerPane.splitVertically(TabMenuFrame.margin, .76, .03);
-    let encountersPanes = encountersPane.divideGrid(TabMenuFrame.margin.scale(.5), new Vector(3, 10), false).flat();
+    let encountersPanes = encountersPane.divideGrid(TabMenuFrame.margin.scale(.5), new Vector(1, 10), false).flat();
     let refreshesPanes = refreshesPane.divideGrid(TabMenuFrame.margin, new Vector(EncounterData.costs.length, 1), false).flat();
 
     this.slots = encountersPanes
@@ -68,7 +68,7 @@ export class EncounterFrame extends TabMenuFrame {
 
   private refresh() {
     this.slots.forEach(slot => slot.update(this.encounterData));
-    this.refreshText.string = `Travel to new zone. Available portal energy: $${this.encounterData.portalEnergy}`;
+    this.refreshText.string = `Use portal energy to travel to a new zone. Available portal energy: $${this.encounterData.portalEnergy}`;
     this.refreshButtons.forEach((button, i) =>
       button.enabled = this.encounterData.portalEnergy >= EncounterData.costs[i]);
   }

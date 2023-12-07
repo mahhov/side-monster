@@ -31,6 +31,7 @@ class Slot {
 }
 
 export class ExtractFrame extends GameOverlayFrame {
+  private extractionAllowed_!: boolean;
   private readonly modsTexts: TextUi[];
   private readonly slots: Slot[];
   private readonly rewardPortalEnergyText: TextUi;
@@ -99,6 +100,7 @@ export class ExtractFrame extends GameOverlayFrame {
   }
 
   set extractionAllowed(allowed: boolean) {
+    this.extractionAllowed_ = allowed;
     this.abandonButton.container.visible = !allowed;
     this.extractButton.container.visible = allowed;
   }
@@ -127,7 +129,7 @@ export class ExtractFrame extends GameOverlayFrame {
   }
 
   override update(input: Input) {
-    if (controls.unpause.get(input))
+    if (!this.extractionAllowed_ && controls.unpause.get(input))
       this.emit('continue');
   }
 }

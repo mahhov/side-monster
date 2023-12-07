@@ -23,7 +23,7 @@ export class Button extends Ui {
   private readonly bg: Rect;
   private readonly text: TextUi;
 
-  constructor(string: string, position: Vector, size: Vector) {
+  constructor(string: string, position: Vector, size: Vector, style: Partial<PIXI.TextStyle> = {fill: '#fff'}) {
     super();
     this.position = position;
     this.size = size;
@@ -31,7 +31,7 @@ export class Button extends Ui {
     this.bg = new Rect(position, size, '#fff', Button.upColor);
     this.container.addChild(this.bg.container);
 
-    this.text = new TextUi(string, position.add(size.scale(.5)), new Vector(.5), {fill: '#fff'});
+    this.text = new TextUi(string, position.add(size.scale(.5)), new Vector(.5), style);
     this.container.addChild(this.text.container);
 
     this.container.eventMode = 'static';

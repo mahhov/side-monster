@@ -1,9 +1,8 @@
 import {Emitter} from '../../engine/util/Emitter.js';
-import {randPick} from '../../engine/util/util.js';
-import {Vector} from '../../engine/util/Vector.js';
 import {writable} from '../../engine/util/Writable.js';
-import {Encounter, EncounterForUi, EncounterType} from './Encounter.js';
-import {StatSet} from './StatSet.js';
+import {Encounter, EncounterForUi} from './Encounter.js';
+import {EncounterGenerator} from './EncounterGenerator.js';
+import {StatItemGenerator} from './StatItemGenerator.js';
 
 export class EncounterData extends Emitter {
   static readonly encounterSlots: number = 6;
@@ -36,18 +35,11 @@ export class EncounterData extends Emitter {
   }
 
   refresh(tier: number) {
-    // todo weighted encounter generation
     this.portalEnergy_ -= EncounterData.costs[tier];
-    this.encounters_ = [...Array(EncounterData.encounterSlots)].map(() => {
-      let name = randPick(['Creepy', 'Gloomy', 'Vibrant', 'Dark']) + ' ' + randPick(['Town', 'Village', 'Outpost', 'Settlement']);
-      let type = randPick([
-        EncounterType.WAVES,
-        EncounterType.SURVIVE,
-        EncounterType.LOOT,
-        EncounterType.BOSS,
-      ]);
-      return new Encounter(name, tier, type, new Vector(1), new StatSet(), new StatSet(), new StatSet());
-    });
+    let lootMods = StatItemGenerator.statMetadataSet.generate(tier + 1);
+    let enemyMods = EncounterGenerator.statMetadataSet.generate(tier + 1);
+    this.encounters_ = [...Array(EncounterData.encounterSlots)].map(() =>
+      EncounterGenerator.generateEncounter(tier, lootMods, enemyMods));
     this.emit('change');
   }
 
