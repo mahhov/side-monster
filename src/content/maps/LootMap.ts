@@ -16,7 +16,7 @@ export class LootMap extends Map {
     let itemDrops = [];
     let margin = new Vector(.07);
     for (let x = 0; x < 2; x++)
-      for (let y = 0; y < 2; y++) {
+      for (let y = 1; y < 2; y++) {
         let corner = new Vector(x, y).multiply(new Vector(1).subtract(margin.scale(multiplier + 1)));
         for (let xx = 0; xx < multiplier; xx++)
           for (let yy = 0; yy < multiplier; yy++) {
