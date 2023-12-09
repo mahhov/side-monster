@@ -6,6 +6,7 @@ import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Bar} from '../../engine/ui/Bar.js';
 import {Vector} from '../../engine/util/Vector.js';
+import {StatItemGenerator} from '../data/StatItemGenerator.js';
 import {AttackProjectile} from './AttackProjectile.js';
 
 export class Boss1 extends Entity {
@@ -82,6 +83,12 @@ export class Boss1 extends Entity {
       .then(brain.addEntity((game, self) =>
         new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self, 1.5), new Vector(1), new Vector(), 1, 20)))
       .then(brain.setState(''));
+
+    // death
+
+    brain
+      .when(brain.death())
+      .then(brain.itemDrop((game, self) => [StatItemGenerator.generateItem(game.encounter.lootMods, 4)]));
 
     return brain;
   }
