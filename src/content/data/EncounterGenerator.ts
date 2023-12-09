@@ -15,7 +15,7 @@ export class EncounterGenerator {
     new StatMetadata(StatId.HORIZ_ACC, new Distribution(0, .003, false), StatMetadataSet.uncommonWeight),
   ]);
 
-  static generateEncounter(tier: number, lootMods: StatSet, enemyMods: StatSet): Encounter {
+  static generateEncounter(tier: number): Encounter {
     let [type, namePrefix]: [EncounterType, string] = randPick([
       [EncounterType.WAVES, 'Swarms of the'],
       [EncounterType.SURVIVE, 'Wanderers of the'],
@@ -28,6 +28,8 @@ export class EncounterGenerator {
       randPick(['Town', 'Village', 'Outpost', 'Settlement', 'Hamlet', 'Camp', 'Colony', 'Fortress', 'Bastion', 'Citadel']),
     ].join(' ');
     let size = type === EncounterType.LOOT || EncounterType.BOSS ? new Vector(1) : new Vector(1 + tier);
-    return new Encounter(name, tier, type, size, lootMods, new StatSet(), enemyMods);
+    let encounter = new Encounter(name, tier, type, size, new StatSet(), new StatSet(), new StatSet());
+    encounter.intensify();
+    return encounter;
   }
 }

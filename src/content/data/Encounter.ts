@@ -7,9 +7,10 @@ import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {WavesMap} from '../maps/WavesMap.js';
 import {EncounterData} from './EncounterData.js';
+import {EncounterGenerator} from './EncounterGenerator.js';
 import {PlayerData} from './PlayerData.js';
-import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
+import {StatItemGenerator} from './StatItemGenerator.js';
 import {StatSet} from './StatSet.js';
 
 export enum EncounterType {
@@ -30,9 +31,9 @@ export class Encounter {
   @writable readonly tier: number;
   @writable readonly encounterType: EncounterType;
   @writable readonly size: Vector;
-  @writable private readonly lootMods_: StatSet;
-  @writable private readonly playerMods_: StatSet;
-  @writable private readonly enemyMods_: StatSet;
+  @writable private lootMods_: StatSet;
+  @writable private playerMods_: StatSet;
+  @writable private enemyMods_: StatSet;
   private readonly rewardItems_: StatItem[] = [];
   private rewardPortalEnergy_: number = 0;
   @writable private enabled_: boolean = true;
@@ -114,7 +115,8 @@ export class Encounter {
   }
 
   intensify() {
-    this.lootMods.add(StatId.ATTACK_DAMAGE, .1);
+    this.lootMods_ = StatSet.merge(this.lootMods_, StatItemGenerator.statMetadataSet.generate(this.tier + 1));
+    this.enemyMods_ = StatSet.merge(this.enemyMods_, EncounterGenerator.statMetadataSet.generate(this.tier + 1));
   }
 
   extractEncounter(playerData: PlayerData, encounterData: EncounterData) {
