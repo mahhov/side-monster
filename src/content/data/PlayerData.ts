@@ -110,7 +110,7 @@ export class PlayerData extends Emitter {
   }
 
   sortInventory() {
-    this.inventoryItems.sort(() => 0);
+    this.inventoryItems.sort();
     this.emit('change');
   }
 }

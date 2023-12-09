@@ -31,6 +31,7 @@ export class CharacterFrame extends TabMenuFrame {
   private selectedSlot?: Slot;
   private readonly trashButton: ImageButton;
   private readonly organizeButton: ImageButton;
+  private readonly mergeAllButton: ImageButton;
 
   constructor(input: Input, playerData: PlayerData) {
     super(TabMenuFrameTab.Character);
@@ -94,6 +95,18 @@ export class CharacterFrame extends TabMenuFrame {
     this.container.addChild(this.organizeButton.container);
     this.organizeButton.addListener('click', () => {
       playerData.sortInventory();
+      this.maybeUnselectSlot();
+    });
+
+    this.mergeAllButton = new ImageButton(extraButtonsPanes[2].position, extraButtonsPanes[2].size);
+    this.mergeAllButton.texturePath = '../../resources/images/merge.png';
+    this.container.addChild(this.mergeAllButton.container);
+    this.mergeAllButton.addListener('click', () => {
+      let first = playerData.inventoryItemsIndexes.find(index => playerData.hasItem(index));
+      if (first)
+        playerData.inventoryItemsIndexes
+          .filter(index => index.itemIndex !== first!.itemIndex)
+          .forEach(index => playerData.mergeItems(first!, index));
       this.maybeUnselectSlot();
     });
 
