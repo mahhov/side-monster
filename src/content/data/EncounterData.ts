@@ -1,7 +1,7 @@
 import {Emitter} from '../../engine/util/Emitter.js';
 import {writable} from '../../engine/util/Writable.js';
+import {EncounterGenerator} from '../generators/EncounterGenerator.js';
 import {Encounter, EncounterForUi} from './Encounter.js';
-import {EncounterGenerator} from './EncounterGenerator.js';
 
 export class EncounterData extends Emitter {
   static readonly encounterSlots: number = 6;
@@ -36,7 +36,7 @@ export class EncounterData extends Emitter {
   refresh(tier: number) {
     this.portalEnergy_ -= EncounterData.costs[tier];
     this.encounters_ = [...Array(EncounterData.encounterSlots)].map(() =>
-      EncounterGenerator.generateEncounter(tier));
+      EncounterGenerator.generate(tier));
     this.emit('change');
   }
 

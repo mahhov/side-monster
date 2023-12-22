@@ -6,7 +6,7 @@ import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Bar} from '../../engine/ui/Bar.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {StatItemGenerator} from '../data/StatItemGenerator.js';
+import {StatItemGenerator} from '../generators/StatItemGenerator.js';
 import {AttackProjectile} from './AttackProjectile.js';
 
 export class Boss1 extends Entity {
@@ -88,7 +88,7 @@ export class Boss1 extends Entity {
 
     brain
       .when(brain.death())
-      .then(brain.itemDrop((game, self) => [StatItemGenerator.generateItem(game.encounter.lootMods, 4)]));
+      .then(brain.itemDrop((game, self) => [StatItemGenerator.generate(game.encounter.lootMods, 4)]));
 
     return brain;
   }

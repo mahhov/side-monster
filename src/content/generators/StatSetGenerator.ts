@@ -1,7 +1,7 @@
 import {Distribution} from '../../engine/util/Distribution.js';
 import {randWeightedPick} from '../../engine/util/util.js';
-import {StatId} from './StatId.js';
-import {StatSet} from './StatSet.js';
+import {StatId} from '../data/StatId.js';
+import {StatSet} from '../data/StatSet.js';
 
 export class StatMetadata {
   readonly statId: StatId;
@@ -15,7 +15,7 @@ export class StatMetadata {
   }
 }
 
-export class StatMetadataSet {
+export class StatSetGenerator {
   static readonly commonWeight = 1;
   static readonly uncommonWeight = .6;
   static readonly rareWeight = .1;

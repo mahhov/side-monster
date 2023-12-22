@@ -2,15 +2,15 @@ import {Game} from '../../engine/game/Game.js';
 import {Map} from '../../engine/maps/Map.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {writable} from '../../engine/util/Writable.js';
+import {EncounterGenerator} from '../generators/EncounterGenerator.js';
+import {StatItemGenerator} from '../generators/StatItemGenerator.js';
 import {BossMap} from '../maps/BossMap.js';
 import {LootMap} from '../maps/LootMap.js';
 import {SurviveMap} from '../maps/SurviveMap.js';
 import {WavesMap} from '../maps/WavesMap.js';
 import {EncounterData} from './EncounterData.js';
-import {EncounterGenerator} from './EncounterGenerator.js';
 import {PlayerData} from './PlayerData.js';
 import {StatItem} from './StatItem.js';
-import {StatItemGenerator} from './StatItemGenerator.js';
 import {StatSet} from './StatSet.js';
 
 export enum EncounterType {
@@ -115,8 +115,8 @@ export class Encounter {
   }
 
   intensify() {
-    this.lootMods_ = StatSet.merge(this.lootMods_, StatItemGenerator.statMetadataSet.generate(this.tier + 1));
-    this.enemyMods_ = StatSet.merge(this.enemyMods_, EncounterGenerator.statMetadataSet.generate(this.tier + 1));
+    this.lootMods_ = StatSet.merge(this.lootMods_, StatItemGenerator.StatSetGenerator.generate(this.tier + 1));
+    this.enemyMods_ = StatSet.merge(this.enemyMods_, EncounterGenerator.StatSetGenerator.generate(this.tier + 1));
   }
 
   extractEncounter(playerData: PlayerData, encounterData: EncounterData) {
