@@ -57,5 +57,4 @@ export class HookAndSlam extends Ability {
 }
 
 // todo add other abilities:
-//   engulf
 //   searing bonds
