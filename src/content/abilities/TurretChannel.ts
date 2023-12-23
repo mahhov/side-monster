@@ -13,7 +13,7 @@ export class TurretChannel extends Ability {
   private readonly rate = new Tick(0, 1, 0, 0);
 
   override runAfter(game: Game, player: Player): void {
-    if (!controls.hook.get(game.input)) {
+    if (!controls.ability.get(game.input)) {
       this.channel.update(-Infinity);
       return;
     }

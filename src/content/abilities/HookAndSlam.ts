@@ -23,7 +23,7 @@ export class HookAndSlam extends Ability {
     let velocityChange = player.physique!.velocity.subtract(this.lastVelocity);
 
     // hook
-    if (controls.hook.get(game.input)) {
+    if (controls.ability.get(game.input)) {
       if (!this.hook) {
         this.hook = new HookProjectile(player, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(hookVelocity));
         game.addEntity(this.hook);
