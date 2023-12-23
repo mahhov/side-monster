@@ -10,7 +10,7 @@ import {Tick} from '../../engine/util/Tick.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Ability} from '../abilities/Ability.js';
-import {HookAndSlam} from '../abilities/HookAndSlam.js';
+import {TurretChannel} from '../abilities/TurretChannel.js';
 import {StatId} from '../data/StatId.js';
 import {StatSet} from '../data/StatSet.js';
 import {controls} from '../input/Control.js';
@@ -21,7 +21,7 @@ export class Player extends Entity {
   private readonly ability: Ability;
   private readonly uiHealth: Bar;
 
-  constructor(position: Vector, game: Game, ability: Ability = new HookAndSlam()) {
+  constructor(position: Vector, game: Game, ability: Ability = new TurretChannel()) {
     let statSet = StatSet.merge(game.playerStatSet, game.encounter.playerMods);
     super(true, true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), statSet.get(StatId.LIFE), Player.initBrain());
 
@@ -64,7 +64,7 @@ export class Player extends Entity {
     let hoverPower = this.statSet.get(StatId.HOVER_POWER);
     let downHoverPower = this.statSet.get(StatId.DOWN_HOVER_POWER);
 
-    this.ability.run(game, this);
+    this.ability.runBefore(game, this);
 
     // walk
     if (controls.moveLeft.get(game.input))
@@ -92,6 +92,8 @@ export class Player extends Entity {
     }
     if (controls.hoverDown.get(game.input))
       this.physique!.velocity.y += downHoverPower;
+
+    this.ability.runAfter(game, this);
 
     this.uiHealth.fill = this.life!.value / this.life!.max;
     super.update(game);

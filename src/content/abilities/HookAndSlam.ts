@@ -15,7 +15,7 @@ export class HookAndSlam extends Ability {
   private lastVelocity: Vector = new Vector();
   private hook?: HookProjectile;
 
-  run(game: Game, player: Player): void {
+  override runBefore(game: Game, player: Player): void {
     let hookPower = player.statSet.get(StatId.HOOK_POWER);
     let hookPullback = player.statSet.get(StatId.HOOK_PULLBACK);
     let hookVelocity = player.statSet.get(StatId.HOOK_VELOCITY);
@@ -55,3 +55,7 @@ export class HookAndSlam extends Ability {
     this.lastVelocity = player.physique!.velocity;
   }
 }
+
+// todo add other abilities:
+//   engulf
+//   searing bonds
