@@ -55,6 +55,3 @@ export class HookAndSlam extends Ability {
     this.lastVelocity = player.physique!.velocity;
   }
 }
-
-// todo add other abilities:
-//   searing bonds
