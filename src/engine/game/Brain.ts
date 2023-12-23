@@ -383,10 +383,8 @@ export class Brain {
   }
 
   bleed(bloodCount: number): Then {
-    return (game, self) => {
+    return (game, self) =>
       [...Array(bloodCount)].forEach(() => game.addEntity(new BloodProjectile(self.physique!.position)));
-      game.player?.addExperience(bloodCount);
-    };
   }
 
   itemDrop(statItemFetcher: StatItemFetcher): Then {
