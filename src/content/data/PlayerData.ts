@@ -1,5 +1,5 @@
 import {Emitter} from '../../engine/util/Emitter.js';
-import {writableArray} from '../../engine/util/Writable.js';
+import {writable, writableArray} from '../../engine/util/Writable.js';
 import {StatId} from './StatId.js';
 import {StatItem} from './StatItem.js';
 import {StatSet} from './StatSet.js';
@@ -23,6 +23,7 @@ export class PlayerData extends Emitter {
   private readonly equippedItems: (StatItem | undefined)[];
   @writableArray(() => new StatItem('', new StatSet()))
   private readonly inventoryItems: (StatItem | undefined)[];
+  @writable private craftingEnergy_: number = 1000;
 
   constructor() {
     super();
@@ -62,6 +63,10 @@ export class PlayerData extends Emitter {
     return this.inventoryItems.map((_, i) => new PlayerDataIndex(1, i));
   }
 
+  get craftingEnergy(): number {
+    return this.craftingEnergy_;
+  }
+
   hasItem(index: PlayerDataIndex): boolean {
     return !!this.getItem(index);
   }
@@ -96,15 +101,14 @@ export class PlayerData extends Emitter {
     this.emit('change');
   }
 
-  mergeItems(index1: PlayerDataIndex, index2: PlayerDataIndex) {
-    if (this.hasItem(index1) && this.hasItem(index2)) {
-      this.getItem(index1)!.merge(this.getItem(index2)!);
-      this.setItem(index2, undefined);
-      this.emit('change');
-    }
+  empowerItem(index: PlayerDataIndex) {
+    this.craftingEnergy_ -= 4;
+    this.getItem(index)!.empower();
+    this.emit('change');
   }
 
   removeItem(index: PlayerDataIndex) {
+    this.craftingEnergy_ += this.getItem(index)!.statCount;
     this.setItem(index, undefined);
     this.emit('change');
   }

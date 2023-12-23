@@ -29,9 +29,10 @@ export class CharacterFrame extends TabMenuFrame {
   private readonly playerData: PlayerData;
   private readonly slots: Slot[];
   private selectedSlot?: Slot;
+  private readonly craftingText: TextUi;
   private readonly trashButton: ImageButton;
   private readonly organizeButton: ImageButton;
-  private readonly mergeAllButton: ImageButton;
+  private readonly craftButton: ImageButton;
 
   constructor(input: Input, playerData: PlayerData) {
     super(TabMenuFrameTab.Character);
@@ -39,7 +40,7 @@ export class CharacterFrame extends TabMenuFrame {
 
     let [leftPane, rightPane] = this.centerPane.splitHorizontally(TabMenuFrame.margin, .4);
     let [statNamesPane, statValuesPane] = leftPane.splitHorizontally(TabMenuFrame.margin, .2);
-    let [equipmentPane, inventoryPane, extraButtonsPane] = rightPane.splitVertically(TabMenuFrame.margin, .1, .55);
+    let [equipmentPane, inventoryPane, craftingTextPane, extraButtonsPane] = rightPane.splitVertically(TabMenuFrame.margin, .073, .513, .03);
     let slotMargin = TabMenuFrame.margin.scale(.5);
     let equipmentSlotPanes = equipmentPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, 1), true).flat();
     let inventorySlotPanes = inventoryPane.divideGrid(slotMargin, new Vector(PlayerData.equippedSlots, Math.ceil(PlayerData.inventorySlots / PlayerData.equippedSlots)), true).flat();
@@ -64,30 +65,31 @@ export class CharacterFrame extends TabMenuFrame {
           this.container.addChild(slot.button.container);
           slot.button.addListener('click', (secondary: boolean) => {
             if (slot === this.selectedSlot)
-              this.unselectSlot();
+              this.selectedSlot = undefined;
             else if (!secondary && !this.selectedSlot)
-              this.selectSlot(slot);
+              this.selectedSlot = slot;
             else if (!secondary && this.selectedSlot) {
               // swap
               playerData.moveItems(slot.index, this.selectedSlot.index);
-              this.unselectSlot();
+              this.selectedSlot = undefined;
               slotHoverTextBox.container.visible = false;
-            } else if (secondary && this.selectedSlot) {
-              // merge
-              playerData.mergeItems(slot.index, this.selectedSlot.index);
-              this.unselectSlot();
-              slotHoverTextBox.container.visible = false;
-            }
+            } else
+              return;
+            this.refresh();
           });
           return slot;
         }));
+
+    this.craftingText = new TextUi('', craftingTextPane.position, new Vector(), {fill: '#fff'});
+    this.container.addChild(this.craftingText.container);
 
     this.trashButton = new ImageButton(extraButtonsPanes[0].position, extraButtonsPanes[0].size);
     this.trashButton.texturePath = '../../resources/images/delete.png';
     this.container.addChild(this.trashButton.container);
     this.trashButton.addListener('click', () => {
       playerData.removeItem(this.selectedSlot!.index);
-      this.unselectSlot();
+      this.selectedSlot = undefined;
+      this.refresh();
     });
 
     this.organizeButton = new ImageButton(extraButtonsPanes[1].position, extraButtonsPanes[1].size);
@@ -95,19 +97,16 @@ export class CharacterFrame extends TabMenuFrame {
     this.container.addChild(this.organizeButton.container);
     this.organizeButton.addListener('click', () => {
       playerData.sortInventory();
-      this.maybeUnselectSlot();
+      this.selectedSlot = undefined;
+      this.refresh();
     });
 
-    this.mergeAllButton = new ImageButton(extraButtonsPanes[2].position, extraButtonsPanes[2].size);
-    this.mergeAllButton.texturePath = '../../resources/images/merge.png';
-    this.container.addChild(this.mergeAllButton.container);
-    this.mergeAllButton.addListener('click', () => {
-      let first = playerData.inventoryItemsIndexes.find(index => playerData.hasItem(index));
-      if (first)
-        playerData.inventoryItemsIndexes
-          .filter(index => index.itemIndex !== first!.itemIndex)
-          .forEach(index => playerData.mergeItems(first!, index));
-      this.maybeUnselectSlot();
+    this.craftButton = new ImageButton(extraButtonsPanes[2].position, extraButtonsPanes[2].size);
+    this.craftButton.texturePath = '../../resources/images/craft.png';
+    this.container.addChild(this.craftButton.container);
+    this.craftButton.addListener('click', () => {
+      playerData.empowerItem(this.selectedSlot!.index);
+      this.refresh();
     });
 
     let slotHoverTextBox = Frame.createHoverTextBox(input, this.slots.map(slot => slot.button),
@@ -115,32 +114,19 @@ export class CharacterFrame extends TabMenuFrame {
     this.container.addChild(slotHoverTextBox.container);
   }
 
-  private selectSlot(slot: Slot) {
-    this.selectedSlot = slot;
-    this.selectedSlot.button.selected = true;
-    this.updateButtons();
-  }
-
-  private maybeUnselectSlot() {
-    if (this.selectedSlot)
-      this.unselectSlot();
-    else
-      this.updateButtons();
-  }
-
-  private unselectSlot() {
-    this.selectedSlot!.button.selected = false;
-    this.selectedSlot = undefined;
-    this.updateButtons();
-  }
-
-  private updateButtons() {
-    this.slots.forEach(slot => slot.update(this.playerData, !!this.selectedSlot));
+  private refresh() {
+    this.slots.forEach(slot => {
+      slot.update(this.playerData, !!this.selectedSlot);
+      slot.button.selected = slot === this.selectedSlot;
+    });
+    this.craftingText.string = `Crafting energy: $${this.playerData.craftingEnergy}`;
+    this.craftButton.enabled = !!this.selectedSlot && this.playerData.craftingEnergy > 4;
     this.trashButton.enabled = !!this.selectedSlot;
   }
 
   override onActivate() {
-    this.maybeUnselectSlot();
+    this.selectedSlot = undefined;
+    this.refresh();
     super.onActivate();
   }
 }

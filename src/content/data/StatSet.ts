@@ -28,11 +28,6 @@ export class StatSet {
     return this.stats[statId] || 0;
   }
 
-  set(statId: StatId, value: number) {
-    this.stats[statId] = value;
-    this.deleteIf0(statId);
-  }
-
   add(statId: StatId, value: number) {
     this.stats[statId] ||= 0;
     this.stats[statId]! += value;
