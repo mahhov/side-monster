@@ -13,12 +13,11 @@ export class Physics extends Entity {
   private readonly physiques: Record<PhysicsLayer, Physique[]> = {
     [PhysicsLayer.PASSIVE]: [],
     [PhysicsLayer.FRIENDLY_PROJECTILE]: [],
-    [PhysicsLayer.FRIENDLY_STILL_PROJECTILE]: [],
     [PhysicsLayer.FRIENDLY_UNIT]: [],
     [PhysicsLayer.HOSTILE_PROJECTILE]: [],
-    [PhysicsLayer.HOSTILE_STILL_PROJECTILE]: [],
     [PhysicsLayer.HOSTILE_UNIT]: [],
     [PhysicsLayer.NEUTRAL_PROJECTILE]: [],
+    [PhysicsLayer.NEUTRAL_AREA]: [],
     [PhysicsLayer.PARTICLE]: [],
   };
 
@@ -76,18 +75,16 @@ export class Physics extends Entity {
     // Clear intersectingPhysiques
     [
       PhysicsLayer.FRIENDLY_PROJECTILE,
-      PhysicsLayer.FRIENDLY_STILL_PROJECTILE,
       PhysicsLayer.FRIENDLY_UNIT,
       PhysicsLayer.HOSTILE_PROJECTILE,
-      PhysicsLayer.HOSTILE_STILL_PROJECTILE,
       PhysicsLayer.HOSTILE_UNIT,
       PhysicsLayer.NEUTRAL_PROJECTILE,
+      PhysicsLayer.NEUTRAL_AREA,
     ].forEach(layer => this.physiques[layer].forEach(physique => physique.intersectingPhysiques = []));
 
     // Check still positions of projectiles
     [
-      PhysicsLayer.FRIENDLY_STILL_PROJECTILE,
-      PhysicsLayer.HOSTILE_STILL_PROJECTILE,
+      PhysicsLayer.NEUTRAL_AREA,
     ].forEach(layer =>
       this.physiques[layer].forEach(physique => {
         let intersections = this.findIntersectionAndPartiallyMove(physique, 0, true);

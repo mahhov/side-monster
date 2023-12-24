@@ -7,7 +7,7 @@ import {Physique} from '../../engine/physics/Physique.js';
 import {Bar} from '../../engine/ui/Bar.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {StatItemGenerator} from '../generators/StatItemGenerator.js';
-import {AttackProjectile} from './AttackProjectile.js';
+import {AreaDamage} from './AreaDamage.js';
 
 export class Boss1 extends Entity {
   private readonly bossLifeBar: Bar;
@@ -62,7 +62,7 @@ export class Boss1 extends Entity {
       .when(brain.isState('under-smash'))
       .when(brain.delay(100, DelayRepeat.EVERY_N))
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, self.physique!.position, new Vector(3, 1), new Vector(), 1, 20)))
+        new AreaDamage(PhysicsLayer.FRIENDLY_UNIT, self.physique!.position, new Vector(3, 1), 1, 20)))
       .then(brain.setState(''));
 
     // forward-smash
@@ -81,7 +81,7 @@ export class Boss1 extends Entity {
       .when(brain.isState('forward-smash'))
       .when(brain.delay(100, DelayRepeat.EVERY_N))
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self, 1.5), new Vector(1), new Vector(), 1, 20)))
+        new AreaDamage(PhysicsLayer.FRIENDLY_UNIT, Brain.inFront(self, 1.5), new Vector(1), 1, 20)))
       .then(brain.setState(''));
 
     // death

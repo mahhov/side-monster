@@ -6,23 +6,11 @@ import {Vector} from '../../engine/util/Vector.js';
 
 export class AttackProjectile extends Entity {
   constructor(layer: PhysicsLayer, position: Vector, size: Vector, velocity: Vector, duration: number, damage: number) {
-    super(true, false, false, new Physique(layer, position, size, velocity), 0, AttackProjectile.initBrain(duration, damage, AttackProjectile.getDamagingLayers(layer)));
+    super(true, false, false, new Physique(layer, position, size, velocity), 0, AttackProjectile.initBrain(duration, damage));
     this.addSpriteAndAdjustSize('../../resources/images/explosion.png');
   }
 
-  static getDamagingLayers(layer: PhysicsLayer): PhysicsLayer[] {
-    switch (layer) {
-      case PhysicsLayer.FRIENDLY_PROJECTILE:
-      case PhysicsLayer.FRIENDLY_STILL_PROJECTILE:
-        return [PhysicsLayer.HOSTILE_UNIT];
-      case PhysicsLayer.HOSTILE_PROJECTILE:
-      case PhysicsLayer.HOSTILE_STILL_PROJECTILE:
-        return [PhysicsLayer.FRIENDLY_UNIT];
-    }
-    return [];
-  }
-
-  static initBrain(duration: number, damage: number, damagingLayers: PhysicsLayer[]) {
+  static initBrain(duration: number, damage: number) {
     let brain = new Brain();
     brain
       .when(brain.isState('done'))
@@ -33,8 +21,8 @@ export class AttackProjectile extends Entity {
       .then(brain.friction());
     brain
       .when(brain.not(brain.isState('done')))
-      .when(brain.entityExists(brain.getIntersectionsWithLife(false, damagingLayers)))
-      .then(brain.updateLife(brain.getIntersectionsWithLife(false, damagingLayers), -damage))
+      .when(brain.entityExists(brain.getIntersectionsWithLife(false)))
+      .then(brain.updateLife(brain.getIntersectionsWithLife(false), -damage))
       .then(brain.setState('done'));
     brain
       .when(brain.delay(duration, DelayRepeat.ONCE_AFTER_N))

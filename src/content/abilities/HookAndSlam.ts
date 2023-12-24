@@ -4,7 +4,7 @@ import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {clamp, rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {StatId} from '../data/StatId.js';
-import {AttackProjectile} from '../entities/AttackProjectile.js';
+import {AreaDamage} from '../entities/AreaDamage.js';
 import {HookProjectile} from '../entities/HookProjectile.js';
 import {Player} from '../entities/Player.js';
 import {controls} from '../input/Control.js';
@@ -48,7 +48,7 @@ export class HookAndSlam extends Ability {
       let range = player.statSet.get(StatId.ATTACK_RANGE) * (1 + player.statSet.get(StatId.ATTACK_RANGE_VELOCITY_SCALE) * scale);
       [...Array(Math.ceil(50 * scale))].forEach(() =>
         game.addEntity(new Particle('../../resources/images/blueBlood.png', player.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(range), 100)));
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, player.physique!.position, player.physique!.size.multiply(new Vector(range, 1.5)), new Vector(), 1, damage));
+      game.addEntity(new AreaDamage(PhysicsLayer.HOSTILE_UNIT, player.physique!.position, player.physique!.size.multiply(new Vector(range, 1.5)), 1, damage));
     }
 
     this.wasGrounded = !!player.physique!.grounded;

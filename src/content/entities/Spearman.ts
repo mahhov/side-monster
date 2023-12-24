@@ -4,7 +4,7 @@ import {Game} from '../../engine/game/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {AttackProjectile} from './AttackProjectile.js';
+import {AreaDamage} from './AreaDamage.js';
 
 export class Spearman extends Entity {
   constructor(game: Game, position: Vector) {
@@ -39,7 +39,7 @@ export class Spearman extends Entity {
       .when(brain.isState('attack'))
       .when(brain.isGrounded())
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_STILL_PROJECTILE, Brain.inFront(self, 1), new Vector(.1), new Vector(), 1, 1)));
+        new AreaDamage(PhysicsLayer.FRIENDLY_UNIT, Brain.inFront(self, 1), new Vector(.1), 1, 1)));
     brain
       .when(brain.isState('attack'))
       .when(brain.isGrounded())

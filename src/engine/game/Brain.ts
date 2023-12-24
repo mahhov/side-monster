@@ -156,13 +156,14 @@ export class Brain {
       [self];
   }
 
-  getIntersections(firstIntersectionOnly: boolean): EntityFetcher {
+  getIntersections(firstIntersectionOnly: boolean, layers: PhysicsLayer[] = AllPhysicsLayers): EntityFetcher {
     return (game, self) =>
       self.physique!.intersectingPhysiques
-        .filter((physique, i) => !i || !firstIntersectionOnly)
+        .filter((physique, i) => (!i || !firstIntersectionOnly) && layers.includes(physique.layer))
         .map(physique => physique.owner!);
   }
 
+  // todo replace with getIntersections
   getIntersectionsWithLife(firstIntersectionOnly: boolean, layers: PhysicsLayer[] = AllPhysicsLayers): EntityFetcher {
     return (game, self) =>
       self.physique!.intersectingPhysiques

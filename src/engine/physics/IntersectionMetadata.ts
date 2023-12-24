@@ -3,13 +3,12 @@ import {enumEntries} from '../util/util.js';
 export enum PhysicsLayer {
   PASSIVE,                   // intersects with everything
   FRIENDLY_PROJECTILE,       // intersects with hostile units and passives
-  FRIENDLY_STILL_PROJECTILE, // intersects with hostile units and passives
   FRIENDLY_UNIT,             // intersects with hostile units, hostile projectiles, and passives
   HOSTILE_PROJECTILE,        // intersects with friendly units and passives
-  HOSTILE_STILL_PROJECTILE,  // intersects with friendly units and passives
   HOSTILE_UNIT,              // intersects with friendly units, hostile units, friendly projectiles, and passives
-  NEUTRAL_PROJECTILE,
-  PARTICLE,
+  NEUTRAL_PROJECTILE,        // intersects with passives
+  NEUTRAL_AREA,              // intersects with friendly and hostile units
+  PARTICLE,                  // intersects with nothing
 }
 
 export const AllPhysicsLayers = enumEntries(PhysicsLayer).map(v => v[1]);
@@ -31,11 +30,6 @@ export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteract
     [IntersectionInteraction.SLIDE]: [],
     [IntersectionInteraction.NOTIFY_ONLY]: [],
   },
-  [PhysicsLayer.FRIENDLY_STILL_PROJECTILE]: {
-    [IntersectionInteraction.STOP]: [],
-    [IntersectionInteraction.SLIDE]: [],
-    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.FRIENDLY_UNIT, PhysicsLayer.HOSTILE_UNIT],
-  },
   [PhysicsLayer.FRIENDLY_UNIT]: {
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [PhysicsLayer.PASSIVE],
@@ -46,11 +40,6 @@ export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteract
     [IntersectionInteraction.SLIDE]: [],
     [IntersectionInteraction.NOTIFY_ONLY]: [],
   },
-  [PhysicsLayer.HOSTILE_STILL_PROJECTILE]: {
-    [IntersectionInteraction.STOP]: [],
-    [IntersectionInteraction.SLIDE]: [],
-    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.FRIENDLY_UNIT],
-  },
   [PhysicsLayer.HOSTILE_UNIT]: {
     [IntersectionInteraction.STOP]: [],
     [IntersectionInteraction.SLIDE]: [PhysicsLayer.PASSIVE],
@@ -60,6 +49,11 @@ export const layerInteractions: Record<PhysicsLayer, Record<IntersectionInteract
     [IntersectionInteraction.STOP]: [PhysicsLayer.PASSIVE],
     [IntersectionInteraction.SLIDE]: [],
     [IntersectionInteraction.NOTIFY_ONLY]: [],
+  },
+  [PhysicsLayer.NEUTRAL_AREA]: {
+    [IntersectionInteraction.STOP]: [],
+    [IntersectionInteraction.SLIDE]: [],
+    [IntersectionInteraction.NOTIFY_ONLY]: [PhysicsLayer.FRIENDLY_UNIT, PhysicsLayer.HOSTILE_UNIT],
   },
   [PhysicsLayer.PARTICLE]: {
     [IntersectionInteraction.STOP]: [],

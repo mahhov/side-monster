@@ -1,7 +1,7 @@
 import {Game} from '../../engine/game/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
 import {Vector} from '../../engine/util/Vector.js';
-import {AttackProjectile} from '../entities/AttackProjectile.js';
+import {AreaDamage} from '../entities/AreaDamage.js';
 import {Player} from '../entities/Player.js';
 import {controls} from '../input/Control.js';
 import {Ability} from './Ability.js';
@@ -15,6 +15,6 @@ export class Engulf extends Ability {
     player.physique!.velocity = velocity.scale(.04);
 
     player.life!.update(-.1);
-    game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, player.physique!.position, new Vector(.2), new Vector(), 0, .2));
+    game.addEntity(new AreaDamage(PhysicsLayer.HOSTILE_UNIT, player.physique!.position, new Vector(.2), 0, .2));
   }
 }
