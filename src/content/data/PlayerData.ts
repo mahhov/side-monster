@@ -39,10 +39,10 @@ export class PlayerData extends Emitter {
     this.baseStats.add(StatId.JUMP_HORIZONTAL_BOOST, 1.5);
     this.baseStats.add(StatId.HOVER_POWER, .00135);
     this.baseStats.add(StatId.DOWN_HOVER_POWER, .00405);
-    this.baseStats.add(StatId.ABILITY_POWER, 5);
-    this.baseStats.add(StatId.ABILITY_RANGE, 5);
-    this.baseStats.add(StatId.ABILITY_DURATION, 5);
-    this.baseStats.add(StatId.ABILITY_COOLDOWN, 5);
+    this.baseStats.add(StatId.ABILITY_POWER, 1);
+    this.baseStats.add(StatId.ABILITY_RANGE, 1);
+    this.baseStats.add(StatId.ABILITY_DURATION, 1);
+    this.baseStats.add(StatId.ABILITY_COOLDOWN, 1);
     this.baseStats.add(StatId.HOOK_POWER, .0015);
     this.baseStats.add(StatId.HOOK_PULLBACK, .15);
     this.baseStats.add(StatId.HOOK_VELOCITY, .1);
