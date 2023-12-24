@@ -10,7 +10,7 @@ import {Tick} from '../../engine/util/Tick.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Ability} from '../abilities/Ability.js';
-import {Cloud} from '../abilities/Cloud.js';
+import {Blast} from '../abilities/Blast.js';
 import {StatId} from '../data/StatId.js';
 import {StatSet} from '../data/StatSet.js';
 import {controls} from '../input/Control.js';
@@ -21,7 +21,7 @@ export class Player extends Entity {
   private readonly ability: Ability;
   private readonly uiHealth: Bar;
 
-  constructor(position: Vector, game: Game, ability: Ability = new Cloud()) {
+  constructor(position: Vector, game: Game) {
     let statSet = StatSet.merge(game.playerStatSet, game.encounter.playerMods);
     super(true, true, true, new Physique(PhysicsLayer.FRIENDLY_UNIT, position, new Vector(.1)), statSet.get(StatId.LIFE), Player.initBrain());
 
@@ -32,7 +32,7 @@ export class Player extends Entity {
 
     this.statSet = statSet;
     this.jumps = Tick.countdown(statSet.get(StatId.JUMP_COUNT));
-    this.ability = ability;
+    this.ability = new Blast(this);
   }
 
   static initBrain() {
