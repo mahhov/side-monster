@@ -4,7 +4,7 @@ import {ItemDrop} from '../../content/entities/ItemDrop.js';
 import {Player} from '../../content/entities/Player.js';
 import {Entity} from '../entities/Entity.js';
 import {Particle} from '../entities/Particle.js';
-import {PhysicsLayer} from '../physics/IntersectionMetadata.js';
+import {AllPhysicsLayers, PhysicsLayer} from '../physics/IntersectionMetadata.js';
 import {GroundedType} from '../physics/Physique.js';
 import {Rect} from '../physics/Rect.js';
 import {Tick} from '../util/Tick.js';
@@ -163,10 +163,10 @@ export class Brain {
         .map(physique => physique.owner!);
   }
 
-  getIntersectionsWithLife(firstIntersectionOnly: boolean): EntityFetcher {
+  getIntersectionsWithLife(firstIntersectionOnly: boolean, layers: PhysicsLayer[] = AllPhysicsLayers): EntityFetcher {
     return (game, self) =>
       self.physique!.intersectingPhysiques
-        .filter((physique, i) => physique.owner!.life && (!i || !firstIntersectionOnly))
+        .filter((physique, i) => physique.owner!.life && (!i || !firstIntersectionOnly) && layers.includes(physique.layer))
         .map(physique => physique.owner!);
   }
 

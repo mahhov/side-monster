@@ -17,7 +17,7 @@ export class Physique {
   velocity: Vector;
   grounded: GroundedType = GroundedType.FALSE;
   intersectingPhysiques: Physique[] = [];
-  rect_?: Rect;
+  private rect_?: Rect;
 
   constructor(layer: PhysicsLayer, position: Vector = new Vector(), size: Vector = new Vector(), velocity = new Vector()) {
     this.layer = layer;

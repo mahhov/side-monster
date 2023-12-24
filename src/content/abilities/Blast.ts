@@ -21,6 +21,7 @@ export class Blast extends Ability {
       game.addEntity(new Particle('../../resources/images/warning.png', player.physique!.position, this.size, new Vector(), 1, ParticleEffect.NONE));
     } else if (this.charge.value) {
       game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_STILL_PROJECTILE, player.physique!.position, this.size, new Vector(), 0, this.charge.value * 50));
+      player.physique!.velocity = player.physique!.velocity.subtract(new Vector(0, .03).scale(this.charge.value));
       this.charge.update(-Infinity);
     }
   }
