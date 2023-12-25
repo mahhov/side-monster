@@ -10,9 +10,9 @@ export class EncounterGenerator {
   static readonly StatSetGenerator = new StatSetGenerator([
     new StatMetadata(StatId.LIFE, new Distribution(0, 1000, false), StatSetGenerator.commonWeight),
     new StatMetadata(StatId.ARMOR, new Distribution(0, 5, false), StatSetGenerator.uncommonWeight),
-    new StatMetadata(StatId.ATTACK_DAMAGE, new Distribution(0, 100, false), StatSetGenerator.commonWeight),
-    new StatMetadata(StatId.ATTACK_RANGE, new Distribution(0, 4, false), StatSetGenerator.uncommonWeight),
     new StatMetadata(StatId.HORIZ_ACC, new Distribution(0, .003, false), StatSetGenerator.uncommonWeight),
+    new StatMetadata(StatId.ABILITY_POWER, new Distribution(0, 100, false), StatSetGenerator.commonWeight),
+    new StatMetadata(StatId.ABILITY_RANGE, new Distribution(0, 4, false), StatSetGenerator.uncommonWeight),
   ]);
 
   static generate(tier: number): Encounter {

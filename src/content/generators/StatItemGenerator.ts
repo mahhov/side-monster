@@ -11,11 +11,11 @@ export class StatItemGenerator {
     new StatMetadata(StatId.LIFE_REGEN_OVER_TIME, new Distribution(0, 100, false), StatSetGenerator.uncommonWeight),
     new StatMetadata(StatId.LIFE_REGEN_PER_BLOOD, new Distribution(0, 10, false), StatSetGenerator.uncommonWeight),
     new StatMetadata(StatId.ARMOR, new Distribution(0, 1, false), StatSetGenerator.uncommonWeight),
-    new StatMetadata(StatId.ATTACK_DAMAGE, new Distribution(0, 1, false), StatSetGenerator.commonWeight),
-    new StatMetadata(StatId.ATTACK_RANGE, new Distribution(0, .25, false), StatSetGenerator.uncommonWeight),
     new StatMetadata(StatId.JUMP_COUNT, new Distribution(0, 1, false), StatSetGenerator.rareWeight),
     new StatMetadata(StatId.JUMP_POWER, new Distribution(0, .0195, false), StatSetGenerator.rareWeight),
     new StatMetadata(StatId.HOVER_POWER, new Distribution(0, .0002, false), StatSetGenerator.rareWeight),
+    new StatMetadata(StatId.ABILITY_POWER, new Distribution(0, 1, false), StatSetGenerator.commonWeight),
+    new StatMetadata(StatId.ABILITY_RANGE, new Distribution(0, .25, false), StatSetGenerator.uncommonWeight),
   ]);
 
   static generate(baseStatSet: StatSet, additionalCount: number): StatItem {

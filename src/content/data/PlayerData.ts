@@ -28,10 +28,6 @@ export class PlayerData extends Emitter {
   constructor() {
     super();
     this.baseStats.add(StatId.LIFE, 100);
-    this.baseStats.add(StatId.ATTACK_DAMAGE, 10);
-    this.baseStats.add(StatId.ATTACK_DAMAGE_VELOCITY_SCALE, 1);
-    this.baseStats.add(StatId.ATTACK_RANGE, 4);
-    this.baseStats.add(StatId.ATTACK_RANGE_VELOCITY_SCALE, 1);
     this.baseStats.add(StatId.HORIZ_ACC, .003);
     this.baseStats.add(StatId.HORIZ_ACC_AIR, .0014);
     this.baseStats.add(StatId.JUMP_COUNT, 3);
