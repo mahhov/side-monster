@@ -43,9 +43,6 @@ export class PlayerData extends Emitter {
     this.baseStats.add(StatId.ABILITY_RANGE, 1);
     this.baseStats.add(StatId.ABILITY_DURATION, 1);
     this.baseStats.add(StatId.ABILITY_COOLDOWN, 1);
-    this.baseStats.add(StatId.HOOK_POWER, .0015);
-    this.baseStats.add(StatId.HOOK_PULLBACK, .15);
-    this.baseStats.add(StatId.HOOK_VELOCITY, .1);
 
     this.equippedItems = [...Array(PlayerData.equippedSlots)].map(() => undefined);
     this.inventoryItems = [...Array(PlayerData.inventorySlots)].map(() => undefined);

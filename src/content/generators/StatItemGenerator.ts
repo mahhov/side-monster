@@ -16,7 +16,6 @@ export class StatItemGenerator {
     new StatMetadata(StatId.JUMP_COUNT, new Distribution(0, 1, false), StatSetGenerator.rareWeight),
     new StatMetadata(StatId.JUMP_POWER, new Distribution(0, .0195, false), StatSetGenerator.rareWeight),
     new StatMetadata(StatId.HOVER_POWER, new Distribution(0, .0002, false), StatSetGenerator.rareWeight),
-    new StatMetadata(StatId.HOOK_VELOCITY, new Distribution(0, .03, false), StatSetGenerator.rareWeight),
   ]);
 
   static generate(baseStatSet: StatSet, additionalCount: number): StatItem {

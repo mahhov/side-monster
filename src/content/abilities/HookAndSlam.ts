@@ -1,7 +1,6 @@
-import {Particle} from '../../engine/entities/Particle.js';
 import {Game} from '../../engine/game/Game.js';
 import {PhysicsLayer} from '../../engine/physics/IntersectionMetadata.js';
-import {clamp, rand} from '../../engine/util/util.js';
+import {clamp} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {StatId} from '../data/StatId.js';
 import {AreaDamage} from '../entities/AreaDamage.js';
@@ -11,21 +10,31 @@ import {controls} from '../input/Control.js';
 import {Ability} from './Ability.js';
 
 export class HookAndSlam extends Ability {
+  private readonly stats: ReturnType<typeof HookAndSlam.getStats>;
   private wasGrounded: boolean = false;
   private lastVelocity: Vector = new Vector();
   private hook?: HookProjectile;
 
-  override runBefore(game: Game, player: Player): void {
-    let hookPower = player.statSet.get(StatId.HOOK_POWER);
-    let hookPullback = player.statSet.get(StatId.HOOK_PULLBACK);
-    let hookVelocity = player.statSet.get(StatId.HOOK_VELOCITY);
+  constructor(player: Player) {
+    super();
+    this.stats = HookAndSlam.getStats(player);
+  }
 
+  private static getStats(player: Player) {
+    return {
+      hookSpeed: .1 * player.statSet.get(StatId.ABILITY_POWER),
+      bonusDamage: 100 * player.statSet.get(StatId.ABILITY_POWER),
+      bonusWidth: 40 * player.statSet.get(StatId.ABILITY_RANGE),
+    };
+  }
+
+  override runBefore(game: Game, player: Player): void {
     let velocityChange = player.physique!.velocity.subtract(this.lastVelocity);
 
     // hook
     if (controls.ability.get(game.input)) {
       if (!this.hook) {
-        this.hook = new HookProjectile(player, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(hookVelocity));
+        this.hook = new HookProjectile(player, game.input.mousePosition.subtract(new Vector(.5)).unit.scale(this.stats.hookSpeed));
         game.addEntity(this.hook);
       }
     } else if (this.hook) {
@@ -37,18 +46,16 @@ export class HookAndSlam extends Ability {
       let dot = player.physique!.velocity.multiply(delta);
       let project = dot.x + dot.y;
       if (project < 0)
-        player.physique!.velocity = player.physique!.velocity.subtract(delta.scale(project * hookPullback));
-      player.physique!.velocity = player.physique!.velocity.add(delta.scale(hookPower));
+        player.physique!.velocity = player.physique!.velocity.subtract(delta.scale(project * .15));
+      player.physique!.velocity = player.physique!.velocity.add(delta.scale(.0015));
     }
 
     // attack
     if (player.physique!.grounded && !this.wasGrounded) {
-      let scale = clamp(-velocityChange.y * 100 - 5, 0, 10);
-      let damage = player.statSet.get(StatId.ATTACK_DAMAGE) * (1 + player.statSet.get(StatId.ATTACK_DAMAGE_VELOCITY_SCALE) * scale);
-      let range = player.statSet.get(StatId.ATTACK_RANGE) * (1 + player.statSet.get(StatId.ATTACK_RANGE_VELOCITY_SCALE) * scale);
-      [...Array(Math.ceil(50 * scale))].forEach(() =>
-        game.addEntity(new Particle('../../resources/images/blueBlood.png', player.physique!.position, new Vector(.01), new Vector(rand(-.001, .001), rand(0, .001)).scale(range), 100)));
-      game.addEntity(new AreaDamage(PhysicsLayer.HOSTILE_UNIT, player.physique!.position, player.physique!.size.multiply(new Vector(range, 1.5)), 1, damage));
+      let scale = clamp(-velocityChange.y * 10 - .5, 0, 1);
+      let damage = 10 + this.stats.bonusDamage * scale;
+      let width = 4 + this.stats.bonusWidth * scale;
+      game.addEntity(new AreaDamage(PhysicsLayer.HOSTILE_UNIT, player.physique!.position, player.physique!.size.multiply(new Vector(width, 1.5)), 0, damage));
     }
 
     this.wasGrounded = !!player.physique!.grounded;

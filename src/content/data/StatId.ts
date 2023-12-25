@@ -23,10 +23,6 @@ export enum StatId {
   ABILITY_RANGE,
   ABILITY_DURATION,
   ABILITY_COOLDOWN,
-
-  HOOK_POWER,
-  HOOK_PULLBACK,
-  HOOK_VELOCITY,
 }
 
 export const statIdEntries = enumEntries<StatId>(StatId);
