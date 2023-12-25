@@ -5,8 +5,8 @@ import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
 
 export class DotCloud extends Entity {
-  constructor(position: Vector) {
-    super(true, false, false, new Physique(PhysicsLayer.NEUTRAL_AREA, position, new Vector(), new Vector()), 0, DotCloud.initBrain(250, 50, new Vector(1), .2));
+  constructor(position: Vector, growDuration: number, holdDuration: number, maxSize: Vector, damage: number) {
+    super(true, false, false, new Physique(PhysicsLayer.NEUTRAL_AREA, position, new Vector(), new Vector()), 0, DotCloud.initBrain(growDuration, holdDuration, maxSize, damage));
     this.addSpriteAndAdjustSize('../../resources/images/explosion.png');
   }
 

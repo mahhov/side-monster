@@ -10,7 +10,7 @@ import {Tick} from '../../engine/util/Tick.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Ability} from '../abilities/Ability.js';
-import {Blast} from '../abilities/Blast.js';
+import {Cloud} from '../abilities/Cloud.js';
 import {StatId} from '../data/StatId.js';
 import {StatSet} from '../data/StatSet.js';
 import {controls} from '../input/Control.js';
@@ -32,7 +32,7 @@ export class Player extends Entity {
 
     this.statSet = statSet;
     this.jumps = Tick.countdown(statSet.get(StatId.JUMP_COUNT));
-    this.ability = new Blast(this);
+    this.ability = new Cloud(this);
   }
 
   static initBrain() {
