@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "map": "node ./src/mapEditer/convertMaps.js"
+    "convertMaps": "node src/engine/util/convertMaps.js",
+    "imageTransparency": "node src/engine/util/imageTransparency.js"
   },
   "keywords": [],
   "author": "",

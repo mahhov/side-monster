@@ -15,10 +15,12 @@ class Main {
   private activeFrame!: Frame;
 
   constructor() {
+    PIXI.BaseTexture.defaultOptions.scaleMode = PIXI.SCALE_MODES.NEAREST;
     this.app = new PIXI.Application<HTMLCanvasElement>({
       width: 1200,
       height: 1200,
       eventMode: 'passive',
+      backgroundColor: '#091d14',
     });
     document.body.appendChild(this.app.view);
     this.app.stage.scale = new Vector(1200);

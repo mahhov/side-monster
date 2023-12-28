@@ -1,0 +1,69 @@
+gorilla mech, side view, game art, line art, simple, solid background
+
+gorilla mech, side view, game art, line art, simple, solid background,
+side view profile portrait, full body, (((side))), reference sheet, sprite sheet, pixel art
+
+
+mech, gorilla, mechanical, reference sheet, side view, side, side profile, sprite sheet, flat, simple, pixel art
+line art, 2d, 2 dimensional, flat, game art,
+
+gorilla mech
+2d game reference sheet
+pixel art
+8 bit
+
+gorilla mech
+side view, reference sheet, 2d
+2d, flat, game art, reference sheet, lines, corners
+pixel art
+2bit
+
+gorilla mech
+side view, reference sheet, 2d
+illustrated, minimalist, simple,
+flat, game art, reference sheet, lines, corners, blocks, vector art, line art
+pixel art
+2bit
+
+gorilla mech
+side view, reference sheet, 2d, side profile,
+arcade plattformer
+illustrated, minimalist, simple, minimalism
+flat, game art, reference sheet, lines, corners, blocks, vector art, line art
+pixel art
+2bit
+
+
+
+<lora:剪纸:1>
+<lora:Pixhell_15:1>
+<lora:pixel art xl v1.1:1>
+<lora:pixel-art-xl-v1.1:1>
+
+
+projectile
+projectile explodes aoe
+laser
+
+aoe single
+aoe duration
+aoe duration moving
+
+
+
+gorilla mech side view, reference sheet, 2d, side profile, pixelsprite arcade plattformer illustrated, minimalist, simple, minimalism flat, game art, reference sheet, lines, corners, blocks, vector art, line art pixel art 2bit <lora:Pixhell_Lora_SD21:1>
+
+
+machine gorilla mecha (side view:1.5), (flat:1.5), 2bit, reference sheet, parallel, sprite sheet <lora:Pixhell_Lora_SD21:1>
+
+gorilla, machine, mecha (side view:1.5), (flat:1.5), 2bit, cartoon, reference sheet, parallel, sprite sheet <lora:pixel sprites:1>  21charturnerv2 <lora:MarketingFlat:1> <lora:minimalism:1> <lora:Pixhell_Lora_SD21:1>
+
+
+shadow, shading, lighting, blurry, high-quality, rendered, detailed, 3d, 3-dimensional, mosaic, over-saturated, grid, tetris
+
+
+artillery vehicle,
+side view, side profile,
+concept art, game art, simple, flat, 2d, 2-dimensional, line-art
+sprite sheet, reference sheet, pixel art <lora:剪纸:1> pixelart-1 <lora:PlatformGame:1>
+clean

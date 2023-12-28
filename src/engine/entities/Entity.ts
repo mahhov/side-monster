@@ -49,6 +49,18 @@ export abstract class Entity {
       this.physique.size = this.physique.size.multiply(new Vector(1).ratio(new Vector(texture.width, texture.height)));
   }
 
+  protected async addSpriteAndAdjustSize2(texturePath: string, centerAnchor: boolean = true, scale = 1 / 160) {
+    let texture = await PIXI.Assets.load(texturePath);
+    texture;
+    let sprite = new PIXI.Sprite(texture);
+    if (centerAnchor)
+      sprite.anchor.set(.5);
+    this.container!.addChild(sprite);
+    this.container!.visible = false;
+    if (this.physique)
+      this.physique.size = new Vector(texture.width, texture.height).scale(scale);
+  }
+
   update(game: Game) {
     if (this.brain)
       this.brain.run(game, this);

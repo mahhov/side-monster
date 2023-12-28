@@ -9,7 +9,7 @@ import {AreaDamage} from './AreaDamage.js';
 export class Spearman extends Entity {
   constructor(game: Game, position: Vector) {
     super(true, false, false, new Physique(PhysicsLayer.HOSTILE_UNIT, position, new Vector(.1)), 3, Spearman.initBrain());
-    this.addSpriteAndAdjustSize('../../resources/images/spearman.png');
+    this.addSpriteAndAdjustSize2('../../resources/images2/transparent/spearman.png');
   }
 
   static initBrain() {

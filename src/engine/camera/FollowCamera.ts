@@ -6,7 +6,7 @@ export class FollowCamera extends Camera {
   private zoom: Vector;
 
   constructor() {
-    super(new Vector(), new Vector(3), new Vector(1));
+    super(new Vector(), new Vector(2), new Vector(1));
     this.zoom = this.worldSize;
   }
 
