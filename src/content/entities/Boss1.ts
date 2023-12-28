@@ -95,7 +95,7 @@ export class Boss1 extends Entity {
   }
 
   override update(game: Game) {
-    this.bossLifeBar.fill = this.life!.value / this.life!.max;
+    this.bossLifeBar.fill = this.life!.ratio;
     super.update(game);
   }
 }

@@ -10,15 +10,20 @@ import {Tick} from '../../engine/util/Tick.js';
 import {rand} from '../../engine/util/util.js';
 import {Vector} from '../../engine/util/Vector.js';
 import {Ability} from '../abilities/Ability.js';
-import {HookAndSlam} from '../abilities/HookAndSlam.js';
+import {TurretChannel} from '../abilities/TurretChannel.js';
 import {StatId} from '../data/StatId.js';
 import {StatSet} from '../data/StatSet.js';
 import {controls} from '../input/Control.js';
 
 export class Player extends Entity {
   readonly statSet: StatSet;
-  private readonly jumps: Tick;
+  readonly jumps: Tick;
   private readonly ability: Ability;
+
+  private readonly tooltipHealth: Bar;
+  private readonly tooltipJump: Bar;
+  private readonly tooltipAbility: Bar;
+
   private readonly uiHealth: Bar;
 
   constructor(position: Vector, game: Game) {
@@ -27,12 +32,21 @@ export class Player extends Entity {
 
     this.addSpriteAndAdjustSize2('../../resources/images2/transparent/player.png');
 
+    this.tooltipHealth = new Bar(new Vector(), new Vector(.1, .02), '#c44', '#300', '#c44');
+    this.tooltipContainer!.addChild(this.tooltipHealth.container);
+
+    this.tooltipJump = new Bar(new Vector(0, .025), new Vector(.1, .02), '#44b', '#003', '#44b');
+    this.tooltipContainer!.addChild(this.tooltipJump.container);
+
+    this.tooltipAbility = new Bar(new Vector(0, .05), new Vector(.1, .02), '#4cc', '#033', '#4cc');
+    this.tooltipContainer!.addChild(this.tooltipAbility.container);
+
     this.uiHealth = Player.createUiBar(1, '#c00', '#300');
     this.uiContainer!.addChild(this.uiHealth.container);
 
     this.statSet = statSet;
     this.jumps = Tick.countdown(statSet.get(StatId.JUMP_COUNT));
-    this.ability = new HookAndSlam(this);
+    this.ability = new TurretChannel(this);
   }
 
   static initBrain() {
@@ -95,7 +109,12 @@ export class Player extends Entity {
 
     this.ability.runAfter(game, this);
 
-    this.uiHealth.fill = this.life!.value / this.life!.max;
+    this.tooltipHealth.fill = this.life!.ratio;
+    this.tooltipJump.fill = this.jumps.ratio;
+    this.tooltipAbility.fill = this.ability.tooltipFill;
+
+    this.uiHealth.fill = this.life!.ratio;
+
     super.update(game);
   }
 }

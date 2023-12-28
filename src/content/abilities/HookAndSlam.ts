@@ -20,6 +20,10 @@ export class HookAndSlam extends Ability {
     this.stats = HookAndSlam.getStats(player);
   }
 
+  override get tooltipFill(): number {
+    return clamp(this.lastVelocity.y * 10 - .5, 0, 1);
+  }
+
   private static getStats(player: Player) {
     return {
       hookSpeed: .1 * player.statSet.get(StatId.ABILITY_POWER),

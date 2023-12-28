@@ -13,6 +13,10 @@ export class Tick {
     this.value = initial;
   }
 
+  get ratio(): number {
+    return this.value / this.max;
+  }
+
   static countdown(amount: number) {
     return new Tick(0, amount, -1, amount);
   }

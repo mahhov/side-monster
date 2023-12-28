@@ -19,6 +19,10 @@ export class Blast extends Ability {
     this.charge = new Tick(0, 1, this.stats.chargeRate, 0);
   }
 
+  override get tooltipFill(): number {
+    return this.charge.ratio;
+  }
+
   private static getStats(player: Player) {
     return {
       maxDamage: 50 * player.statSet.get(StatId.ABILITY_POWER),
@@ -26,10 +30,6 @@ export class Blast extends Ability {
       maxRange: new Vector(player.statSet.get(StatId.ABILITY_RANGE)),
       maxUpwardVelocity: new Vector(0, .03),
     };
-  }
-
-  private getSize(player: Player): Vector {
-    return this.stats.maxRange.scale(this.charge.value);
   }
 
   override runAfter(game: Game, player: Player): void {
@@ -42,5 +42,9 @@ export class Blast extends Ability {
       player.physique!.velocity = player.physique!.velocity.subtract(this.stats.maxUpwardVelocity.scale(this.charge.value));
       this.charge.update(-Infinity);
     }
+  }
+
+  private getSize(player: Player): Vector {
+    return this.stats.maxRange.scale(this.charge.value);
   }
 }

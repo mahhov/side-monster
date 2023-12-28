@@ -15,6 +15,10 @@ export class Engulf extends Ability {
     this.stats = Engulf.getStats(player);
   }
 
+  get tooltipFill(): number {
+    return 1;
+  }
+
   private static getStats(player: Player) {
     return {
       size: new Vector(.2).scale(player.statSet.get(StatId.ABILITY_RANGE)),

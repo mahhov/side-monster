@@ -17,6 +17,10 @@ export class Cloud extends Ability {
     this.cooldown = Tick.countdown(this.stats.cooldown);
   }
 
+  override get tooltipFill(): number {
+    return 1 - this.cooldown.ratio;
+  }
+
   private static getStats(player: Player) {
     return {
       cooldown: 100 / player.statSet.get(StatId.ABILITY_COOLDOWN),

@@ -2,7 +2,6 @@ import * as PIXI from 'pixi.js';
 import {Brain} from '../game/Brain.js';
 import {Game} from '../game/Game.js';
 import {Physique} from '../physics/Physique.js';
-import {Bar} from '../ui/Bar.js';
 import {Tick} from '../util/Tick.js';
 import {Vector} from '../util/Vector.js';
 
@@ -12,7 +11,6 @@ export abstract class Entity {
   readonly uiContainer?: PIXI.Container;
   readonly physique?: Physique;
   readonly life?: Tick;
-  private readonly tooltipHealth?: Bar;
   readonly brain?: Brain;
   removed: boolean = false;
   flipped: boolean = false;
@@ -29,11 +27,6 @@ export abstract class Entity {
       this.physique.owner = this;
     if (life)
       this.life = new Tick(0, life, 0, life);
-    if (hasTooltipGraphic && life) {
-      let size = new Vector(.1, .02);
-      this.tooltipHealth = new Bar(new Vector(), size, '#c00', '#300', '#c00');
-      this.tooltipContainer!.addChild(this.tooltipHealth.container);
-    }
     this.brain = brain;
   }
 
@@ -68,9 +61,6 @@ export abstract class Entity {
     // todo make life & graphic update a part of brain
     if (this.life?.value === 0)
       game.removeEntity(this);
-
-    if (this.tooltipHealth)
-      this.tooltipHealth.fill = this.life!.value / this.life!.max;
 
     if (this.container && this.physique) {
       this.container.position = this.physique.position;

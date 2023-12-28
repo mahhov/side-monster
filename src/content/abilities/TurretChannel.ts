@@ -20,6 +20,10 @@ export class TurretChannel extends Ability {
     this.chargeUp = new Tick(0, 1, this.stats.chargeUpRate, 0);
   }
 
+  override get tooltipFill(): number {
+    return this.chargeUp.ratio;
+  }
+
   private static getStats(player: Player) {
     return {
       chargeUpRate: .004 * player.statSet.get(StatId.ABILITY_COOLDOWN),
@@ -30,7 +34,6 @@ export class TurretChannel extends Ability {
 
   override runAfter(game: Game, player: Player): void {
     if (!controls.ability.get(game.input)) {
-        player.jumps.update(Infinity);
       this.chargeUp.update(-Infinity);
       this.cooldown.update(-Infinity);
       return;
@@ -41,6 +44,9 @@ export class TurretChannel extends Ability {
 
     this.chargeUp.update();
     this.cooldown.update(this.chargeUp.value);
+
+    if (this.chargeUp.value > this.chargeUp.max / 2)
+      player.jumps.update(Infinity);
 
     if (this.cooldown.value === this.cooldown.max) {
       this.cooldown.update(-Infinity);
