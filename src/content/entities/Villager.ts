@@ -14,7 +14,8 @@ export class Villager extends Entity {
   }
 
   static initBrain(game: Game) {
-    let brain = Brain.baseUnit(3);
+    let brain = new Brain();
+    brain.brain(brain.baseUnit(3));
     brain
       .when(brain.zeroXVelocity())
       .then(brain.turn());

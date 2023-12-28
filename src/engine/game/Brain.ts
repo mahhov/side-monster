@@ -74,21 +74,6 @@ export class Brain {
 
   // helpers
 
-  static baseUnit(bleedCount: number): Brain {
-    let brain = new Brain();
-    brain
-      .then(brain.gravity())
-      .then(brain.friction());
-    brain
-      .when(brain.death())
-      .then(brain.bleed(bleedCount))
-      .then(brain.removeSelf());
-    brain
-      .when(brain.outOfBounds())
-      .then(brain.removeSelf());
-    return brain;
-  }
-
   static deltaFrom(entityFetcher: EntityFetcher, game: Game, self: Entity): Vector {
     let entity = entityFetcher(game, self)[0];
     return entity ? entity.physique!.position.subtract(self!.physique!.position) : new Vector(Infinity);
@@ -180,6 +165,24 @@ export class Brain {
   getPlayerPositionBuilder(): FetcherBuilder<Vector> {
     return new FetcherBuilder<Vector>(this.getPlayerPosition());
   }
+
+  // Brains
+  baseUnit(bleedCount: number): Brain {
+    let brain = new Brain();
+    brain
+      .then(brain.gravity())
+      .then(brain.friction());
+    brain
+      .when(brain.death())
+      .then(brain.bleed(bleedCount))
+      .then(brain.removeSelf());
+    brain
+      .when(brain.outOfBounds())
+      .then(brain.removeSelf());
+    return brain;
+  }
+
+  // Rules
 
   // Whens
 

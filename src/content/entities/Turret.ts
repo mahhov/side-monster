@@ -13,7 +13,8 @@ export class Turret extends Entity {
   }
 
   static initBrain() {
-    let brain = Brain.baseUnit(6);
+    let brain = new Brain();
+    brain.brain(brain.baseUnit(6));
     brain
       .when(brain.isState(''))
       .when(brain.delay(200, DelayRepeat.EVERY_N))

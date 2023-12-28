@@ -13,7 +13,8 @@ export class Spearman extends Entity {
   }
 
   static initBrain() {
-    let brain = Brain.baseUnit(6);
+    let brain = new Brain();
+    brain.brain(brain.baseUnit(6));
     brain
       .when(brain.isState(''))
       .when(brain.not(brain.stateChangeFrom('attack')))

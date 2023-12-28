@@ -15,7 +15,8 @@ export class Rifle extends Entity {
   static initBrain() {
     let aim: Vector = new Vector();
 
-    let brain = Brain.baseUnit(6);
+    let brain = new Brain();
+    brain.brain(brain.baseUnit(6));
     brain
       .when(brain.isState(''))
       .when(brain.not(brain.stateChangeFrom('aim')))
