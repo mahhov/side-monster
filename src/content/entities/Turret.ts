@@ -24,11 +24,11 @@ export class Turret extends Entity {
       .when(brain.isState('firing'))
       .when(brain.delay(50, DelayRepeat.EVERY_N))
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), new Vector(-.1, -.001), 100, 6)))
+        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), new Vector(-.1, -.001), false, 100, 6)))
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), new Vector(.1, -.001), 100, 6)))
+        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), new Vector(.1, -.001), false, 100, 6)))
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), new Vector(0, -.1), 100, 6)));
+        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), new Vector(0, -.1), false, 100, 6)));
 
     brain
       .when(brain.isState('firing'))

@@ -34,7 +34,7 @@ export class Archer extends Entity {
       .when(brain.isState('aim'))
       .when(brain.delay(100, DelayRepeat.EVERY_N))
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.1), new Vector(self.flipped ? -1 : 1, -1).unit.scale(.05), 100, 6)));
+        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.1), new Vector(self.flipped ? -1 : 1, -1).unit.scale(.05), true, 100, 6)));
     brain
       .when(brain.isState('aim'))
       .when(brain.delay(100, DelayRepeat.EVERY_N))

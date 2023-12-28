@@ -36,7 +36,7 @@ export class Rifle extends Entity {
       .when(brain.isState('aim'))
       .when(brain.delay(20, DelayRepeat.EVERY_N))
       .then(brain.addEntity((game, self) =>
-        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), aim, 100, 6)))
+        new AttackProjectile(PhysicsLayer.HOSTILE_PROJECTILE, self.physique!.position, new Vector(.05), aim, true, 100, 6)))
       .then(brain.setState(''));
     return brain;
   }

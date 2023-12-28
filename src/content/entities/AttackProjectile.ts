@@ -5,20 +5,21 @@ import {Physique} from '../../engine/physics/Physique.js';
 import {Vector} from '../../engine/util/Vector.js';
 
 export class AttackProjectile extends Entity {
-  constructor(layer: PhysicsLayer, position: Vector, size: Vector, velocity: Vector, duration: number, damage: number) {
-    super(true, false, false, new Physique(layer, position, size, velocity), 0, AttackProjectile.initBrain(duration, damage));
+  constructor(layer: PhysicsLayer, position: Vector, size: Vector, velocity: Vector, gravity: boolean, duration: number, damage: number) {
+    super(true, false, false, new Physique(layer, position, size, velocity), 0, AttackProjectile.initBrain(gravity, duration, damage));
     this.addSpriteAndAdjustSize('../../resources/images/explosion.png');
   }
 
-  static initBrain(duration: number, damage: number) {
+  static initBrain(gravity: boolean, duration: number, damage: number) {
     let brain = new Brain();
     brain
       .when(brain.isState('done'))
       .then(brain.removeSelf());
-    brain
-      .when(brain.not(brain.isState('done')))
-      .then(brain.gravity())
-      .then(brain.friction());
+    if (gravity)
+      brain
+        .when(brain.not(brain.isState('done')))
+        .then(brain.gravity())
+        .then(brain.friction());
     brain
       .when(brain.not(brain.isState('done')))
       .when(brain.entityExists(brain.getIntersectionsWithLife(false)))

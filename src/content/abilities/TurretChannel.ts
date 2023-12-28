@@ -30,6 +30,7 @@ export class TurretChannel extends Ability {
 
   override runAfter(game: Game, player: Player): void {
     if (!controls.ability.get(game.input)) {
+        player.jumps.update(Infinity);
       this.chargeUp.update(-Infinity);
       this.cooldown.update(-Infinity);
       return;
@@ -44,7 +45,7 @@ export class TurretChannel extends Ability {
     if (this.cooldown.value === this.cooldown.max) {
       this.cooldown.update(-Infinity);
       let noiseVelocity = velocity.scale(.06).add(new Vector(rand(-1, 1), rand(-1, 1)).scale(.01));
-      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_PROJECTILE, player.physique!.position, this.stats.projectileSize, noiseVelocity, 100, this.stats.damage));
+      game.addEntity(new AttackProjectile(PhysicsLayer.FRIENDLY_PROJECTILE, player.physique!.position, this.stats.projectileSize, noiseVelocity, true, 100, this.stats.damage));
     }
   }
 }
