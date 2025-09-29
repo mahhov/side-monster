@@ -44,7 +44,6 @@ export abstract class Entity {
 
   protected async addSpriteAndAdjustSize2(texturePath: string, centerAnchor: boolean = true, scale = 1 / 160) {
     let texture = await PIXI.Assets.load(texturePath);
-    texture;
     let sprite = new PIXI.Sprite(texture);
     if (centerAnchor)
       sprite.anchor.set(.5);

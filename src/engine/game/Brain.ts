@@ -168,6 +168,7 @@ export class Brain {
 
   // Brains
   baseUnit(bleedCount: number): Brain {
+    // baseUnit(bleedCount: number, walkState: string, walkSpeed: number, activeDistance: number, activeState: string): Brain {
     let brain = new Brain();
     brain
       .then(brain.gravity())
@@ -343,7 +344,7 @@ export class Brain {
   gravitateTowards(entityFetcher: EntityFetcher, speed: number): Then {
     return (game, self) => {
       let delta = Brain.deltaFrom(entityFetcher, game, self);
-      self.physique!.velocity = self.physique!.velocity.add(delta.scale(speed / Math.max(delta.magnitudeSqr, .05)));
+      self.physique!.velocity = self.physique!.velocity.add(delta.scale(speed / Math.max(delta.magnitudeSqr, .15)));
     };
   }
 

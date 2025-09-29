@@ -1,3 +1,4 @@
+import {randWeightedPick} from '../../engine/util/util.js';
 import {Archer} from '../entities/Archer.js';
 import {JumpyVillager} from '../entities/JumpyVillager.js';
 import {Rifle} from '../entities/Rifle.js';
